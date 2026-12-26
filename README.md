@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> 面向 Lazarus 4.8 + FPC 3.2.2（LCL）的 UI 控件实证与研究型项目：24 个可编译的 `.lfm + .pas` 实验工程与 88 张实跑截图，沉淀高级控件的属性、事件、可复用写法与踩坑。
+> 面向 Lazarus 4.8 + FPC 3.2.2（LCL）的 UI 控件实证与研究型项目：25 个可编译的 `.lfm + .pas` 实验工程与 94 张实跑截图，沉淀高级控件的属性、事件、可复用写法与踩坑。
 
 中文版：[README.md](README.md) ｜ English: [README_en.md](README_en.md)
 
@@ -11,19 +11,19 @@
 
 ## 它能做什么
 
-- 给 Lazarus/FPC 开发者提供 24 个直接可编译、可改、可复制的 LCL 高级控件实验工程。
+- 给 Lazarus/FPC 开发者提供 25 个直接可编译、可改、可复制的 LCL 高级控件实验工程。
 - 每个实验都用 `.lfm` 设计文件与 `.pas` 逻辑成对实现，并配 2~5 张真实运行截图和逐条实测结论。
-- 覆盖树/列表/表格、虚拟树与 5 万条虚拟列表、TAChart 图表、文件过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、AnchorDocking 停靠与拖放、LazReport 报表与 TTaskDialog 原生任务对话框。
+- 覆盖树/列表/表格、虚拟树与 5 万条虚拟列表、TAChart 图表与交互工具集、文件过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、AnchorDocking 停靠与拖放、LazReport 报表、TTaskDialog 原生任务对话框与 TAChart 图表工具集。
 - 适合谁：准备做 Lazarus/FPC 桌面 UI 的开发者、需要给 AI 或新人一套可接手 UI 范本的团队。
 
 ## 快速开始
 
 ```powershell
-# 1. 预览 PascalMake 将管理的 24 个工程
+# 1. 预览 PascalMake 将管理的 25 个工程
 pmmake pmmake.pms --dry-run
 # 2. 由 pmmake.pms 生成/矫正 .lpi 工程文件
 pmmake pmmake.pms
-# 3. Release 模式全量重建全部 24 个实验
+# 3. Release 模式全量重建全部 25 个实验
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. 运行任一实验并切换截图状态
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -33,13 +33,13 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 
 ## 仓库结构
 
-- `demos/` — 24 个独立实验工程（`.lpr`、`.lfm`、`.pas`、由 pmmake 生成的 `.lpi`）与实验 07 使用的 `SampleFiles/`。
-- `docs/screenshots/` — 88 张真实运行截图。
+- `demos/` — 25 个独立实验工程（`.lpr`、`.lfm`、`.pas`、由 pmmake 生成的 `.lpi`）与实验 07 使用的 `SampleFiles/`。
+- `docs/screenshots/` — 94 张真实运行截图。
 - `docs/UI_DESIGN.md` — 实验方法、界面用途、点击路径与设计经验。
-- `docs/EXPERIMENTS.md` — 24 个实验的控件、事件、属性与踩坑清单。
+- `docs/EXPERIMENTS.md` — 25 个实验的控件、事件、属性与踩坑清单。
 - `docs/PLATFORM_COMPATIBILITY.md` — 已验证与未验证平台边界。
 - `source-data/lab-manifest.json` — 实验与截图说明的结构化清单。
-- `pmmake.pms` — 全部 24 个工程的唯一构建源头。
+- `pmmake.pms` — 全部 25 个工程的唯一构建源头。
 - `llms.txt` — 面向大语言模型的项目速查入口。
 
 ## 实验一览
@@ -68,13 +68,14 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 - **22 AnchorDocking 浮动与布局持久化**：在实验 14 基础上验证 `ManualFloat` 手动浮动属性面板、`SaveLayoutToConfig`/`LoadLayoutFromConfig` 读写 XML 布局、浮动状态保存后重新加载恢复、重新停靠与重置布局。 控件：TAnchorDockPanel、TAnchorDockMaster、TXMLConfigStorage、TButton、TStatusBar。实测要点：`ManualFloat(AControl)` 内部 `GetAnchorSite` 后 `Site.Undock`，浮动站点是 `TAnchorDockHostSite`（TCustomForm）独立顶层窗口；保存需同时调 `SaveLayoutToConfig` 与 `SaveSettingsToConfig`，再 `WriteToDisk`；加载需 `TXMLConfigStorage.Create(File, True)`，调 `LoadLayoutFromConfig(XMLConfig, True)` 与 `LoadSettingsFromConfig`；`OnCreateControl` 需按 Name 返回已有存活窗体；重新停靠用 `ManualDock(GetAnchorSite(Ctl), AnchorDockPanel1, alRight)`；运行时改的浮动窗口 Caption/BorderStyle 不随布局 XML 自动恢复。 工程：`demos/22_AnchorFloatPersistEx/LCLAdv_22_AnchorFloat.lpr`。
 - **23 LazReport 报表多带与内嵌预览**：以 `.lrf` 模板（标题/页头/主数据/汇总 4 个 band）绑定运行时 `TBufDataset`，在 `TfrPreview` 内嵌预览，支持 6/8 行刷新、PageWidth/OnePage 缩放与 HTML 导出。 控件：TfrReport、TfrBandView、TfrMemoView、TfrDBDataSet、TfrPreview、TBufDataset、TfrHTMExportFilter。实测要点：本机首次 `TfrReport.Create` 可能在资源初始化处报 OS Code 6，须在 `Application.Initialize` 后预热创建并释放一个实例；`TBufDataset.FieldDefs` 不走 LFM，运行时 `FieldDefs.Add`；`TfrPreview.Zoom` 是百分比；A4 按 794x1123（96dpi）坐标设计。 工程：`demos/23_LazReportEx/LCLAdv_23_LazReport.lpr`。
 - **24 TTaskDialog 原生任务对话框**：六个场景集中验证信息确认（展开详情 + 页脚）、警告与验证复选框、自定义命令链接（标题 + CommandLinkHint 说明）、单选任务按钮组、OnTimer 驱动的进度条，以及 SimpleQuery 查询输入。 控件：TTaskDialog、TTaskDialogButtons、TTaskDialogProgressBar、TTaskDialogRadioButtonItem、TTimer、TStatusBar。实测要点：必须给可执行文件嵌入 Common Controls v6 manifest（本工程 `LCLAdv_24_TaskDialog.manifest/.rc/.res` 并在 `.lpr` 用 `{$R ...res}` 引入），否则 `TaskDialogIndirect(nil,...)` 返回非 E_INVALIDARG，LCL 会静默回退到仿真实现；原生模式下命令链接说明由 `CommandLinkHint` 提供，`tfExpandedByDefault` 对应旧文档的 tfExpandByDefault；`SimpleQuery` 会按源码判断强制走仿真对话框；`OnButtonClicked` 事件签名为 `(Sender: TObject; AModalResult: TModalResult; var ACanClose: Boolean)`，`OnTimer` 为 `(Sender: TObject; TickCount: Cardinal; var Reset: Boolean)`；`Execute(Handle)` 传父窗口句柄。 工程：`demos/24_TaskDialogEx/LCLAdv_24_TaskDialog.lpr`。
+- **25 TAChart 交互分析工具集：数据点、缩放、图例切换与位图导出**：24 小时 CPU / 内存双曲线，左侧操作面板（全景、定位峰值、隐藏内存、导出 BMP 预览、清除标记），右侧 `TChart` 与底部状态栏；`TChartToolset` 声明 `TDataPointClickTool`、`TDataPointHintTool`、`TZoomDragTool`、`TPanDragTool`。 控件：TChart、TLineSeries、TChartToolset、TDataPointClickTool、TDataPointHintTool、TZoomDragTool、TPanDragTool、TImage、TTimer、TStatusBar。实测要点：数据点点击工具必须显式设置 `Shift = [ssLeft]`，默认空集合不触发 `OnPointClick`；程序化缩放要设置 `Chart1.LogicalExtent := DoubleRect(xmin, ymin, xmax, ymax)`，直接设置 `Axis.Range.Min/Max` 不会裁剪曲线；悬停提示由 `TDataPointHintTool.OnHint` 返回文本，`TZoomDragTool` 用 `Shift=[ssShift, ssLeft]`、`TPanDragTool` 用 `[ssCtrl, ssLeft]`；`TChart.SaveToBitmapFile` 导出位图到 `TImage` 预览；`TLineSeries.Active=False` 可隐藏图例系列。 工程：`demos/25_ChartToolsEx/LCLAdv_25_ChartTools.lpr`。
 
 ## 构建与验证
 
-- Windows x64 + Lazarus 4.8 / FPC 3.2.2：`pmmake pmmake.pms --dry-run` 输出 `projects=24 dproj=0 lpi=24 failed=0 warnings=0`，退出码 0。
-- `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=24 buildfailed=0`，退出码 0。
-- UI 合规：24 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
-- 截图：88 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2：`pmmake pmmake.pms --dry-run` 输出 `projects=25 dproj=0 lpi=25 failed=0 warnings=0`，退出码 0。
+- `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=25 buildfailed=0`，退出码 0。
+- UI 合规：25 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
+- 截图：94 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
 - 未验证：Linux / macOS / Delphi、高 DPI 与多显示器回归。详见 `docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 许可证
@@ -91,24 +92,24 @@ MIT，详见 [`LICENSE`](LICENSE)。第三方 LCL 组件说明见 [`THIRD_PARTY_
 ## 技术体系构成
 
 - 语言与框架：Object Pascal（`{$mode objfpc}`）、Lazarus 4.8 LCL、FPC 3.2.2。
-- 组织形式：24 个独立 `.lfm + .pas` 实验工程，统一由 `pmmake.pms` 生成 `.lpi` 并驱动构建。
+- 组织形式：25 个独立 `.lfm + .pas` 实验工程，统一由 `pmmake.pms` 生成 `.lpi` 并驱动构建。
 - 覆盖主题：树/列表/表格、输入与布局、虚拟树与虚拟列表、图表、文件与过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、停靠、拖放、函数绘图与表达式解析。
 - 实验记录：`docs/EXPERIMENTS.md`、`docs/UI_DESIGN.md`、`docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 代码量统计
 
-- 源码与工程文件：30 个 `.pas`、24 个 `.lpr`、30 个 `.lfm`、24 个 `.lpi`、1 个 `.pms`，另有实验 24 的 `.manifest`、`.rc`、`.res` 清单资源。
-- 行数：Pascal 代码（`.pas` + `.lpr`）约 8440 行，`.lfm` 设计文件约 5058 行，全部受控文本约 1.9 万行。
-- 截图：88 张真实运行窗口 JPG（`docs/screenshots/`）。
+- 源码与工程文件：31 个 `.pas`、25 个 `.lpr`、31 个 `.lfm`、25 个 `.lpi`、1 个 `.pms`，另有实验 24 的 `.manifest`、`.rc`、`.res` 清单资源。
+- 行数：Pascal 代码（`.pas` + `.lpr`）约 8783 行，`.lfm` 设计文件约 5267 行，全部受控文本约 1.9 万行。
+- 截图：94 张真实运行窗口 JPG（`docs/screenshots/`）。
 
 ## AI 重生成成本假设估算
 
-- 假设性估算：若由 AI 从零重写同等规模实验工程与文档，按约 2 万行级文本与 88 张截图复核计，属于中等规模；实际 token 消耗取决于模型与迭代次数。
+- 假设性估算：若由 AI 从零重写同等规模实验工程与文档，按约 2 万行级文本与 94 张截图复核计，属于中等规模；实际 token 消耗取决于模型与迭代次数。
 - 以上为假设性估算，不代表实际发生费用，代码也不一定全部由 AI 生成；仓库不提供费用承诺。
 
 ## Demo 截图
 
-以下 88 张截图均由本仓库实验程序实际运行产生，按实验分组排列，每张图上方一行说明其用途。
+以下 94 张截图均由本仓库实验程序实际运行产生，按实验分组排列，每张图上方一行说明其用途。
 
 ### 实验 01：TreeView / ListView / ToolBar / Splitter
 
@@ -557,6 +558,36 @@ XML 只读面板获得焦点（`09_SynEditEx`）。
 主窗口：六个任务对话框场景入口、运行日志与状态栏（无参数启动）。
 
 ![主窗口：六个任务对话框场景与运行日志](docs/screenshots/24_TaskDialog_7.jpg)
+
+
+### 实验 25：TAChart 交互工具集 / 视口缩放 / 位图导出
+
+工程：`demos/25_ChartToolsEx/LCLAdv_25_ChartTools.lpr`，启动 `bin/LCLAdv_25_ChartTools.exe`。
+
+状态 1：24 小时 CPU / 内存全景图，`TChartToolset` 与双曲线系列就绪（`25_ChartToolsEx`，`--state=1`）。
+
+![状态 1：TAChart 全景监控视图](docs/screenshots/25_ChartTools_1.jpg)
+
+状态 2：定位 CPU 峰值，`Chart1.LogicalExtent` 视口缩放到 11..19 小时、45..95%，并用红色菱形标出第 15 小时 88%（`--state=2`）。
+
+![状态 2：CPU 峰值视口缩放与红色菱形标注](docs/screenshots/25_ChartTools_2.jpg)
+
+状态 3：隐藏内存曲线，图例只保留 CPU，放大视口与选中点保留（`--state=3`）。
+
+![状态 3：图例系列切换隐藏内存曲线](docs/screenshots/25_ChartTools_3.jpg)
+
+状态 4：调用 `TChart.SaveToBitmapFile` 导出 `chart25_export.bmp`（880×698），左侧 `TImage` 显示导出预览（`--state=4`）。
+
+![状态 4：导出位图与 TImage 预览](docs/screenshots/25_ChartTools_4.jpg)
+
+状态 5：清除选中点与红色菱形标记，放大视口保留（`--state=5`）。
+
+![状态 5：清除选中点](docs/screenshots/25_ChartTools_5.jpg)
+
+真实鼠标单击曲线峰值：`TDataPointClickTool` 命中“CPU 利用率(%) 第 15 小时 = 88%”并写入日志和状态栏（`tools/realclick25.py`）。
+
+![真实鼠标单击曲线峰值并记录数据点](docs/screenshots/25_ChartTools_6_realclick.jpg)
+
 
 ## 关于作者
 

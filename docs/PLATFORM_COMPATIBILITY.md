@@ -4,9 +4,9 @@
 
 - 操作系统：Windows x64。
 - 工具链：Lazarus 4.8，FPC 3.2.2（Win64）。
-- 构建：`pmmake pmmake.pms --dry-run` 发现 24 个 LPI 工程、0 失败；`pmmake pmmake.pms --build --mode=Release --rebuild` 结果 `builds=24 buildfailed=0`。
-- 运行截图：24 个实验共 88 张 JPG 均来自本仓库实验程序实际运行窗口；全部逐张目检。
-- 依赖包：LCL、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、LazReport、laz.virtualtreeview_package、lazplotfunction（均为 Lazarus 4.8 自带包；lazplotfunction 需先用 lazbuild 编译该包）；实验 24 另用 `windres` 预编译 Common Controls v6 清单资源，`.manifest/.rc/.res` 随仓库提供。
+- 构建：`pmmake pmmake.pms --dry-run` 发现 25 个 LPI 工程、0 失败；`pmmake pmmake.pms --build --mode=Release --rebuild` 结果 `builds=25 buildfailed=0`。
+- 运行截图：25 个实验共 94 张 JPG 均来自本仓库实验程序实际运行窗口；全部逐张目检。
+- 依赖包：LCL、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、LazReport、laz.virtualtreeview_package、lazplotfunction（均为 Lazarus 4.8 自带包；lazplotfunction 需先用 lazbuild 编译该包）；实验 24 另用 `windres` 预编译 Common Controls v6 清单资源，`.manifest/.rc/.res` 随仓库提供；实验 25 依赖 TAChart 的 `TChartToolset` 交互工具（`TDataPointClickTool`/`TDataPointHintTool`/`TZoomDragTool`/`TPanDragTool`），Windows x64 实测通过；Linux/macOS 未验证。
 
 ## 未验证
 

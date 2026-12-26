@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 24 compilable `.lfm + .pas` lab projects and 88 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
+> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 25 compilable `.lfm + .pas` lab projects and 94 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
 
 Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
@@ -11,7 +11,7 @@ Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
 ## What It Does
 
-- Gives Lazarus/FPC developers 24 compilable, editable and copyable LCL advanced-control labs.
+- Gives Lazarus/FPC developers 25 compilable, editable and copyable LCL advanced-control labs.
 - Every lab pairs a real `.lfm` form design file with `.pas` event logic and ships 2-5 real runtime screenshots plus measured findings.
 - Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop.
 - For Lazarus/FPC desktop UI developers and teams who need UI examples that both humans and AI can pick up and maintain.
@@ -19,11 +19,11 @@ Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 ## Quick Start
 
 ```powershell
-# 1. Preview the 24 projects managed by PascalMake
+# 1. Preview the 25 projects managed by PascalMake
 pmmake pmmake.pms --dry-run
 # 2. Generate or correct .lpi files from pmmake.pms
 pmmake pmmake.pms
-# 3. Rebuild all 24 labs in Release mode
+# 3. Rebuild all 25 labs in Release mode
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. Run a lab and switch its screenshot state
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -33,13 +33,13 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 
 ## Repository Layout
 
-- `demos/` — 24 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
-- `docs/screenshots/` — 88 real runtime screenshots.
+- `demos/` — 25 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
+- `docs/screenshots/` — 94 real runtime screenshots.
 - `docs/UI_DESIGN.md` — lab method, purpose, click paths and design lessons.
-- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 24 labs.
+- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 25 labs.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platform boundaries.
 - `source-data/lab-manifest.json` — structured lab and screenshot metadata.
-- `pmmake.pms` — single build source of truth for all 24 projects.
+- `pmmake.pms` — single build source of truth for all 25 projects.
 - `llms.txt` — compact entry point for large language models.
 
 ## Labs at a Glance
@@ -68,13 +68,14 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 - **22 AnchorDocking manual float and layout persistence**: Builds on Lab 14 to verify `ManualFloat` on the properties panel, `SaveLayoutToConfig`/`LoadLayoutFromConfig` XML persistence, restoring the floating state after reload, redocking and layout reset. Controls: TAnchorDockPanel, TAnchorDockMaster, TXMLConfigStorage, TButton, TStatusBar. Finding: `ManualFloat(AControl)` calls `GetAnchorSite` then `Site.Undock`, producing a top-level `TAnchorDockHostSite` (TCustomForm) window; saving needs both `SaveLayoutToConfig` and `SaveSettingsToConfig` followed by `WriteToDisk`; loading uses `TXMLConfigStorage.Create(File, True)` with `LoadLayoutFromConfig(XMLConfig, True)` and `LoadSettingsFromConfig`; `OnCreateControl` must return the existing live form by Name; redocking uses `ManualDock(GetAnchorSite(Ctl), AnchorDockPanel1, alRight)`; runtime Caption/BorderStyle changes on floating windows are not restored from the layout XML. Project: `demos/22_AnchorFloatPersistEx/LCLAdv_22_AnchorFloat.lpr`.
 - **23 LazReport report bands and embedded preview**: A `.lrf` template (title/header/master data/summary bands) bound to a runtime `TBufDataset` renders into an embedded `TfrPreview`; supports 6/8-row refresh, PageWidth/OnePage zoom and HTML export. Controls: TfrReport, TfrBandView, TfrMemoView, TfrDBDataSet, TfrPreview, TBufDataset, TfrHTMExportFilter. Findings: on this machine the first `TfrReport.Create` can raise OS Code 6 during resource initialization, so pre-create and free one instance after `Application.Initialize`; create `TBufDataset.FieldDefs` at runtime instead of streaming from LFM; `TfrPreview.Zoom` is a percentage; design A4 at 794x1123 (96 dpi). Project: `demos/23_LazReportEx/LCLAdv_23_LazReport.lpr`.
 - **24 TTaskDialog native task dialogs**: six scenarios cover an information prompt with expanded details and footer, warning with verification checkbox, custom command links with captions plus CommandLinkHint descriptions, a radio button task group, an OnTimer-driven progress bar, and SimpleQuery input. Controls: TTaskDialog, TTaskDialogButtons, TTaskDialogProgressBar, TTaskDialogRadioButtonItem, TTimer, TStatusBar. Findings: the executable must embed a Common Controls v6 manifest (`LCLAdv_24_TaskDialog.manifest/.rc/.res`, included via `{$R ...res}` in `.lpr`); otherwise `TaskDialogIndirect(nil,...)` does not return E_INVALIDARG and LCL silently falls back to its emulated task dialog. In native mode command-link descriptions come from `CommandLinkHint`; `tfExpandedByDefault` is the LCL 4.8 name; `SimpleQuery` forces the emulated dialog by design; `OnButtonClicked` uses `(Sender: TObject; AModalResult: TModalResult; var ACanClose: Boolean)` and `OnTimer` uses `(Sender: TObject; TickCount: Cardinal; var Reset: Boolean)`; `Execute(Handle)` takes a parent window handle. Project: `demos/24_TaskDialogEx/LCLAdv_24_TaskDialog.lpr`.
+- **25 TAChart interactive analysis toolset: datapoints, viewport zoom, legend toggle and bitmap export**: 24-hour CPU / memory dual series, a left action panel (overview, locate peak, hide memory, export BMP preview, clear marker), a right `TChart` and a bottom status bar; `TChartToolset` declares `TDataPointClickTool`, `TDataPointHintTool`, `TZoomDragTool` and `TPanDragTool`. Controls: TChart, TLineSeries, TChartToolset, TDataPointClickTool, TDataPointHintTool, TZoomDragTool, TPanDragTool, TImage, TTimer, TStatusBar. Findings: the datapoint click tool must explicitly set `Shift = [ssLeft]`; with the default empty set `OnPointClick` does not fire. Programmatic zoom requires `Chart1.LogicalExtent := DoubleRect(xmin, ymin, xmax, ymax)`; assigning `Axis.Range.Min/Max` does not clip the curves. Hover hints come from `TDataPointHintTool.OnHint`; `TZoomDragTool` uses `Shift=[ssShift, ssLeft]` and `TPanDragTool` uses `[ssCtrl, ssLeft]`; `TChart.SaveToBitmapFile` exports the bitmap for `TImage` preview; `TLineSeries.Active=False` hides a legend series. Project: `demos/25_ChartToolsEx/LCLAdv_25_ChartTools.lpr`.
 
 ## Build and Verification
 
-- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=24 dproj=0 lpi=24 failed=0 warnings=0`, exit code 0.
-- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=24 buildfailed=0`, exit code 0.
-- UI compliance: all 24 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
-- Screenshots: 88 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=25 dproj=0 lpi=25 failed=0 warnings=0`, exit code 0.
+- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=25 buildfailed=0`, exit code 0.
+- UI compliance: all 25 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
+- Screenshots: 94 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
 - Not verified: Linux / macOS / Delphi, high-DPI and multi-monitor regression. See `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## License
@@ -91,24 +92,24 @@ MIT. See [`LICENSE`](LICENSE). Third-party LCL package notes: [`THIRD_PARTY_NOTI
 ## Technology Systems
 
 - Language and framework: Object Pascal (`{$mode objfpc}`), Lazarus 4.8 LCL, FPC 3.2.2.
-- Structure: 24 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
+- Structure: 25 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
 - Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop; function plotting and expression parsing.
 - Notes: `docs/EXPERIMENTS.md`, `docs/UI_DESIGN.md`, `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## Code Statistics
 
-- Source and project files: 30 `.pas`, 24 `.lpr`, 30 `.lfm`, 24 `.lpi`, 1 `.pms`, plus the `.manifest`, `.rc` and `.res` resources for lab 24.
-- Lines: about 8440 lines of Pascal code (`.pas` + `.lpr`), about 5058 lines of `.lfm` design files, about 19000 lines of controlled text in total.
-- Screenshots: 88 real runtime window JPGs under `docs/screenshots/`.
+- Source and project files: 31 `.pas`, 25 `.lpr`, 31 `.lfm`, 25 `.lpi`, 1 `.pms`, plus the `.manifest`, `.rc` and `.res` resources for lab 24.
+- Lines: about 8783 lines of Pascal code (`.pas` + `.lpr`), about 5267 lines of `.lfm` design files, about 19000 lines of controlled text in total.
+- Screenshots: 94 real runtime window JPGs under `docs/screenshots/`.
 
 ## Hypothetical AI Regeneration Cost Estimate
 
-- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 88 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
+- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 94 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
 - This is a hypothetical estimate, not an actual incurred cost; the code is not guaranteed to be entirely AI-generated, and no cost commitment is made.
 
 ## Demo Screenshots
 
-All 88 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
+All 94 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
 
 ### Lab 01: TreeView / ListView / ToolBar / Splitter
 
@@ -558,8 +559,39 @@ Main window: six scenario buttons, runtime log and status bar (no arguments).
 
 ![Main window: six task dialog scenarios and log](docs/screenshots/24_TaskDialog_7.jpg)
 
+
+### Lab 25: TAChart interactive toolset / viewport zoom / bitmap export
+
+Project: `demos/25_ChartToolsEx/LCLAdv_25_ChartTools.lpr`; executable `bin/LCLAdv_25_ChartTools.exe`.
+
+State 1: 24-hour CPU / memory overview with the `TChartToolset` and both line series ready (`25_ChartToolsEx`, `--state=1`).
+
+![State 1: TAChart overview](docs/screenshots/25_ChartTools_1.jpg)
+
+State 2: CPU peak located; `Chart1.LogicalExtent` zooms to hours 11..19 and 45..95%, with a red diamond at hour 15 / 88% (`--state=2`).
+
+![State 2: CPU peak viewport zoom with red diamond marker](docs/screenshots/25_ChartTools_2.jpg)
+
+State 3: memory series hidden from the legend while the zoomed viewport and selected point remain (`--state=3`).
+
+![State 3: legend series toggle hides the memory curve](docs/screenshots/25_ChartTools_3.jpg)
+
+State 4: `TChart.SaveToBitmapFile` exports `chart25_export.bmp` (880×698) and the left `TImage` shows the preview (`--state=4`).
+
+![State 4: bitmap export and TImage preview](docs/screenshots/25_ChartTools_4.jpg)
+
+State 5: selected point and red diamond marker cleared while the zoomed viewport remains (`--state=5`).
+
+![State 5: clear selected point](docs/screenshots/25_ChartTools_5.jpg)
+
+Real mouse click on the curve peak: `TDataPointClickTool` hits "CPU 利用率(%) 第 15 小时 = 88%" and logs it in the memo and status bar (`tools/realclick25.py`).
+
+![Real mouse click on the curve peak](docs/screenshots/25_ChartTools_6_realclick.jpg)
+
+
 ## About the Author
 
 Lao Zhang (QQ: 600585), GitHub: [PassByYou888](https://github.com/PassByYou888).
 
 This repository records reproducible evidence for advanced Lazarus/FPC LCL controls. Issues and pull requests are welcome; please build and verify locally before use.
+

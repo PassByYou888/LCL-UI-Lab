@@ -327,3 +327,17 @@
 - 控件：TTaskDialog、TTaskDialogButtons、TTaskDialogProgressBar、TTaskDialogRadioButtonItem、TTimer、TStatusBar。
 - 展示内容：六个任务对话框场景——信息确认（展开详情与页脚）、警告与验证复选框、带 `CommandLinkHint` 的自定义命令链接、单选任务按钮组、`OnTimer` 驱动的进度条、`SimpleQuery` 查询输入。
 - 实测要点：必须给 exe 嵌入 Common Controls v6 manifest（`windres -i .rc -o .res --target=pe-x86-64 --output-format=coff`，`.lpr` 中 `{$R '...res'}`）。没有 manifest 时 `TaskDialogIndirect(nil,nil,nil,nil)` 不返回 `E_INVALIDARG`，`TaskDialogIndirectAvailable` 为 False，LCL 静默改用仿真任务对话框（`taskdlgemulation.pp`）：仿真的命令链接是 TBitBtn，标题被截断且 `CommandLinkHint` 只作为悬浮 Hint，不显示第二行说明。嵌入后原生命令链接可显示说明、按钮套用 Windows 主题、`tfVerificationFlagChecked` 可回读复选框状态。`SimpleQuery` 在 LCL 4.8 源码中被强制走仿真分支。标志名是 `tfExpandedByDefault`（不是 tfExpandByDefault）；`TTaskDialog.RadioButton` 只读，默认单选需 `RadioButtons[0].Default := True`；`OnButtonClicked` 签名 `(Sender: TObject; AModalResult: TModalResult; var ACanClose: Boolean)`；`OnTimer` 签名 `(Sender: TObject; TickCount: Cardinal; var Reset: Boolean)`；调用 `Execute(Handle)` 传父窗口句柄。
+
+### 25 TAChart interactive toolset: datapoint tools, viewport zoom and bitmap export
+
+- Folder: `demos/25_ChartToolsEx`; project entry: `LCLAdv_25_ChartTools.lpr`; executable: `bin/LCLAdv_25_ChartTools.exe`.
+- Controls: TChart, TLineSeries, TChartToolset, TDataPointClickTool, TDataPointHintTool, TZoomDragTool, TPanDragTool, TImage, TTimer, TStatusBar.
+- What it shows: 24-hour CPU/memory dual series; buttons reset the overview, locate the CPU peak (zoom to hours 11..19 and 45..95%), toggle the memory series through `Active`, export `chart25_export.bmp` into a `TImage` preview, and clear the selected marker. `--state=1..5` reproduces the screenshots; a real mouse click on the peak verifies the datapoint tool.
+- Findings: `TDataPointClickTool` must set `Shift = [ssLeft]` explicitly; with the default `[]` the click does not reach `OnPointClick`. Programmatic zoom must assign `Chart1.LogicalExtent := DoubleRect(xmin, ymin, xmax, ymax)` (`TAGeometry`); setting `BottomAxis.Range`/`LeftAxis.Range` did not clip the curves in LCL 4.8. `TZoomDragTool` uses `Shift=[ssShift, ssLeft]`, `TPanDragTool` uses `[ssCtrl, ssLeft]`. Hover text is returned via `TDataPointHintTool.OnHint(ATool, APoint, var AHint)`. `TLineSeries.Active := False` hides a legend series; `ShowInLegend` controls legend visibility. `TChart.SaveToBitmapFile` exports the current chart, load it with `TImage.Picture.LoadFromFile`. Reader callbacks: `OnPointClick(ATool: TChartTool; APoint: TPoint)`; cast `TDatapointTool(ATool)` for `Series` and `PointIndex`.
+
+### 25 TAChart 交互工具集：数据点工具、视口缩放与位图导出
+
+- 目录：`demos/25_ChartToolsEx`；工程入口：`LCLAdv_25_ChartTools.lpr`；可执行文件 `bin/LCLAdv_25_ChartTools.exe`。
+- 控件：TChart、TLineSeries、TChartToolset、TDataPointClickTool、TDataPointHintTool、TZoomDragTool、TPanDragTool、TImage、TTimer、TStatusBar。
+- 展示内容：24 小时 CPU/内存双曲线；按钮覆盖全景重置、定位 CPU 峰值（视口缩放到 11..19 小时、45..95%）、`Active` 切换内存曲线、`chart25_export.bmp` 导出到 `TImage` 预览、清除选中点；`--state=1..5` 复现截图，真实鼠标单击曲线峰值验证数据点工具。
+- 实测要点：`TDataPointClickTool` 必须显式设置 `Shift = [ssLeft]`，默认空集合不会触发 `OnPointClick`；程序化缩放必须赋值 `Chart1.LogicalExtent := DoubleRect(xmin, ymin, xmax, ymax)`（`TAGeometry` 单元），直接改 `BottomAxis.Range`/`LeftAxis.Range` 在 LCL 4.8 中不会裁剪曲线；`TZoomDragTool` 用 `Shift=[ssShift, ssLeft]`、`TPanDragTool` 用 `[ssCtrl, ssLeft]`；悬停文本在 `TDataPointHintTool.OnHint(ATool, APoint, var AHint)` 返回；`TLineSeries.Active := False` 隐藏图例系列，`ShowInLegend` 控制是否进图例；`TChart.SaveToBitmapFile` 导出后用 `TImage.Picture.LoadFromFile` 加载；点击回调 `OnPointClick(ATool: TChartTool; APoint: TPoint)` 中转换 `TDatapointTool(ATool)` 取 `Series` 与 `PointIndex`。

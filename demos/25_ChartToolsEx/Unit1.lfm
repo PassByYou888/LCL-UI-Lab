@@ -1,0 +1,209 @@
+object Form1: TForm1
+  Left = 220
+  Top = 120
+  Width = 1160
+  Height = 800
+  Caption = 'LCL 高级控件实验 25 - TAChart 交互分析工具集'
+  ClientHeight = 800
+  ClientWidth = 1160
+  Color = clBtnFace
+  Font.Height = -15
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PanelHeader: TPanel
+    Left = 0
+    Height = 72
+    Top = 0
+    Width = 1160
+    Anchors = [akTop, akLeft, akRight]
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object LabelTitle: TLabel
+      Left = 20
+      Height = 30
+      Top = 10
+      Width = 760
+      Caption = 'TAChart 交互分析台：数据点工具 · 框选缩放 · 图例切换 · 位图导出'
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object LabelSub: TLabel
+      Left = 22
+      Height = 21
+      Top = 44
+      Width = 900
+      Caption = '左键单击数据点记录数值；Shift + 左键拖拽框选缩放；Ctrl + 左键拖拽平移；鼠标悬停查看数据提示'
+      Font.Color = 6710886
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object PanelLeft: TPanel
+    Left = 0
+    Height = 698
+    Top = 72
+    Width = 280
+    Anchors = [akTop, akLeft]
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object BtnReset: TButton
+      Left = 16
+      Height = 34
+      Top = 12
+      Width = 248
+      Caption = '全景视图（重置缩放）'
+      OnClick = BtnResetClick
+      TabOrder = 0
+    end
+    object BtnPeak: TButton
+      Left = 16
+      Height = 34
+      Top = 54
+      Width = 248
+      Caption = '定位 CPU 峰值区间'
+      OnClick = BtnPeakClick
+      TabOrder = 1
+    end
+    object BtnToggleMem: TButton
+      Left = 16
+      Height = 34
+      Top = 96
+      Width = 248
+      Caption = '隐藏 / 显示 内存曲线'
+      OnClick = BtnToggleMemClick
+      TabOrder = 2
+    end
+    object BtnExport: TButton
+      Left = 16
+      Height = 34
+      Top = 138
+      Width = 248
+      Caption = '导出 BMP 并预览'
+      OnClick = BtnExportClick
+      TabOrder = 3
+    end
+    object BtnClear: TButton
+      Left = 16
+      Height = 34
+      Top = 180
+      Width = 248
+      Caption = '清除选中点'
+      OnClick = BtnClearClick
+      TabOrder = 4
+    end
+    object LabelTip: TLabel
+      Left = 16
+      Height = 78
+      Top = 226
+      Width = 248
+      AutoSize = False
+      Caption = '提示：点击曲线附近即可命中最近数据点（GrabRadius=16）；块选缩放后可用“全景视图”恢复；导出预览来自 TChart.SaveToBitmapFile。'
+      WordWrap = True
+    end
+    object LabelPreviewTitle: TLabel
+      Left = 16
+      Height = 21
+      Top = 314
+      Width = 220
+      Caption = '导出预览（TImage）'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object ImagePreview: TImage
+      Left = 16
+      Height = 150
+      Top = 340
+      Width = 248
+      Proportional = True
+      Stretch = True
+    end
+    object LabelExportInfo: TLabel
+      Left = 16
+      Height = 38
+      Top = 496
+      Width = 248
+      AutoSize = False
+      Caption = '尚未导出位图'
+      WordWrap = True
+    end
+    object LogMemo: TMemo
+      Left = 16
+      Height = 130
+      Top = 544
+      Width = 248
+      Font.Height = -13
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 5
+    end
+  end
+  object Chart1: TChart
+    Left = 280
+    Height = 698
+    Top = 72
+    Width = 880
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    AntialiasingMode = amOn
+    BackColor = clWhite
+    Toolset = ChartToolset1
+    Legend.Visible = True
+    Title.Visible = True
+  end
+  object ChartToolset1: TChartToolset
+    Left = 32
+    Top = 12
+    object ClickTool: TDataPointClickTool
+      Shift = [ssLeft]
+      GrabRadius = 16
+      OnPointClick = ClickToolPointClick
+    end
+    object ZoomDragTool: TZoomDragTool
+      Shift = [ssShift, ssLeft]
+    end
+    object PanDragTool: TPanDragTool
+      Shift = [ssCtrl, ssLeft]
+    end
+    object HintTool: TDataPointHintTool
+      GrabRadius = 16
+      OnHint = HintToolHint
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 30
+    Top = 770
+    Width = 1160
+    Anchors = [akLeft, akBottom, akRight]
+    Panels = <
+      item
+        Width = 420
+      end
+      item
+        Width = 520
+      end
+      item
+        Width = 160
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+  object Timer1: TTimer
+    Enabled = False
+    Interval = 500
+    OnTimer = Timer1Timer
+    Left = 96
+    Top = 12
+  end
+end

@@ -204,6 +204,15 @@
 - 点击路径：点击任一场景按钮弹出模态任务对话框；关闭后日志显示 `Execute` 返回值、`ModalResult`、验证复选框状态与单选结果；`--state=1..6` 用 600ms 定时器自动触发对应场景复现截图。
 - 实测要点：原生与仿真两套外观差异很大，务必嵌入 Common Controls v6 manifest 并在真机截图确认；命令链接描述放 `CommandLinkHint`（不要拼进 Caption，否则原生会用换行拼接且仿真会截断）；进度条用 `tfCallbackTimer + OnTimer`；查询输入 `SimpleQuery` 会走仿真 UI。
 
+### 25 · 25_ChartToolsEx — TAChart 交互分析工具集
+
+- 工程入口：`demos/25_ChartToolsEx/LCLAdv_25_ChartTools.lpr`；可执行文件：`bin/LCLAdv_25_ChartTools.exe`。
+- 涉及的控件：TChart、TLineSeries、TChartToolset、TDataPointClickTool、TDataPointHintTool、TZoomDragTool、TPanDragTool、TImage、TTimer、TStatusBar。
+- 界面用途：顶部白色标题栏 + 左侧 280px 操作面板（全景重置 / 定位 CPU 峰值 / 隐藏显示内存曲线 / 导出 BMP 并预览 / 清除选中点，下方 TImage 导出预览与等宽日志 TMemo）+ 右侧 880×698 TChart（CPU 蓝线、内存绿线、4 个 ChartTool 在 `.lfm` 的 `TChartToolset` 中声明）+ 底部 3 段状态栏。
+- 点击路径：启动后看 24 小时全景；点击“定位 CPU 峰值”视口缩放到 11..19 小时并在 15 小时 88% 画红菱形；点击“隐藏 / 显示 内存曲线”切换 `FSeriesMem.Active`；点击“导出 BMP 并预览”生成 `chart25_export.bmp` 并加载到左侧 `TImage`；点击“清除选中点”移除红菱形；在图中左键单击曲线数据点可写入日志与状态栏；Shift+左键拖拽框选缩放，Ctrl+左键拖拽平移。`--state=1..5` 自动复现前五个状态。
+- 实测要点：`TDataPointClickTool` 必须在 `.lfm` 显式 `Shift = [ssLeft]`；程序化视口缩放用 `Chart1.LogicalExtent := DoubleRect(...)` 而不是 `Axis.Range`；`TChart.SaveToBitmapFile` 导出位图；点击工具中 `TDataPointTool(ATool).PointIndex` 与 `TChartSeries(Series).XValue/YValue` 取数据；`TLineSeries.ShowInLegend=False` 可让辅助标记点不进图例。
+
+
 ## 设计经验总结
 
 - **设计文件优先**：先在 `.lfm` 写完整控件树与事件名，再写 `.pas`；每个事件对象名必须在 `TForm1` 的 published 字段中同名声明。
@@ -213,4 +222,5 @@
 - **编辑器组合**：SynEdit 的高亮器、搜索、书签、代码折叠可组合；多栏时应使用两个 TSynMemo 与独立折叠槽。
 - **布局与停靠**：常规页面用 `TPageControl` / `TFlowPanel` / `TScrollBox`；类 IDE 工作区用 `AnchorDocking`。
 - **任务对话框与对话框体系**：系统级确认/警告/进度交互优先 `TTaskDialog`（原生 TaskDialog）：标题用 `Title`、正文用 `Text`、补充说明用 `ExpandedText`、底部提示用 `FooterText`；必须带 Common Controls v6 manifest 才能启用原生外观和命令链接说明，否则会静默回退到 LCL 仿真版本。
+- **图表交互**：`TChart` 只用基础系列不够，交互分析优先在 `.lfm` 声明 `TChartToolset` 并挂 `TDataPointClickTool`（记得 `Shift=[ssLeft]`）、`TDataPointHintTool`、`TZoomDragTool`、`TPanDragTool`；程序化缩放用 `LogicalExtent := DoubleRect(...)`，导出用 `SaveToBitmapFile`；选中的点可用单独 `TLineSeries`（`ShowLines=False`、红色菱形、`ShowInLegend=False`）叠加显示。
 - **报表与打印**：LazReport 用 `TfrReport` + `.lrf`（`TfrBandView` band + `TfrMemoView` 文本/字段）+ `TfrDBDataSet` 绑定数据集 + `TfrPreview` 内嵌预览，`ExportTo` 可导 HTML 等；本机注意 `TfrReport` 首次创建预热与 `TBufDataset` 字段运行时建。

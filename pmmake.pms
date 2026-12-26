@@ -178,3 +178,9 @@ project LCLAdv_24_TaskDialog begin
   intdir = '..\..\Temp\dcu\24_TaskDialogEx';
 end;
 
+project LCLAdv_25_ChartTools begin
+  source = 'demos\25_ChartToolsEx\LCLAdv_25_ChartTools.lpr';
+  unit = 'demos\25_ChartToolsEx\Unit1.pas';
+  requires = 'TAChartLazarusPkg';
+  intdir = '..\..\Temp\dcu\25_ChartToolsEx';
+end;

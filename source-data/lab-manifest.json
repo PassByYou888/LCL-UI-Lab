@@ -1,6 +1,6 @@
 {
   "project": "LCL-UI-Lab",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "toolchain": "Lazarus 4.8 / FPC 3.2.2 Win64",
   "labs": [
     {
@@ -289,6 +289,21 @@
       "project": "LCLAdv_24_TaskDialog",
       "exe": "LCLAdv_24_TaskDialog.exe",
       "controls": "TTaskDialog, TTaskDialogButtons, TTaskDialogProgressBar, TTaskDialogRadioButtonItem, TTimer, TStatusBar",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3",
+        "--state=4",
+        "--state=5",
+        "--state=6"
+      ]
+    },
+    {
+      "id": "25",
+      "dir": "25_ChartToolsEx",
+      "project": "LCLAdv_25_ChartTools",
+      "exe": "LCLAdv_25_ChartTools.exe",
+      "controls": "TChart, TLineSeries, TChartToolset, TDataPointClickTool, TDataPointHintTool, TZoomDragTool, TPanDragTool, TImage, TTimer, TStatusBar",
       "state_args": [
         "--state=1",
         "--state=2",
@@ -827,6 +842,42 @@
       "lab": "24",
       "caption_zh": "主窗口：六个任务对话框场景入口与运行日志",
       "caption_en": "Main window: six task dialog scenarios with the runtime log"
+    },
+    {
+      "file": "docs/screenshots/25_ChartTools_1.jpg",
+      "lab": "25",
+      "caption_zh": "状态 1：全景监控视图，CPU 与内存两条曲线 + TChartToolset 就绪",
+      "caption_en": "State 1: full 24h overview with CPU and memory series and the chart toolset ready"
+    },
+    {
+      "file": "docs/screenshots/25_ChartTools_2.jpg",
+      "lab": "25",
+      "caption_zh": "状态 2：定位 CPU 峰值，LogicalExtent 视口缩放到 11..19 小时并标注 88% 红菱形",
+      "caption_en": "State 2: CPU peak located, viewport zoomed to hours 11..19 with a red diamond marker at 88%"
+    },
+    {
+      "file": "docs/screenshots/25_ChartTools_3.jpg",
+      "lab": "25",
+      "caption_zh": "状态 3：图例系列切换，隐藏内存曲线、仅保留 CPU 峰值视图",
+      "caption_en": "State 3: legend series toggled, memory curve hidden while CPU peak view remains"
+    },
+    {
+      "file": "docs/screenshots/25_ChartTools_4.jpg",
+      "lab": "25",
+      "caption_zh": "状态 4：导出位图并显示 TImage 预览（chart25_export.bmp 880×698）",
+      "caption_en": "State 4: bitmap export with TImage preview (chart25_export.bmp 880×698)"
+    },
+    {
+      "file": "docs/screenshots/25_ChartTools_5.jpg",
+      "lab": "25",
+      "caption_zh": "状态 5：清除选中点与红色菱形标记，保留放大视口",
+      "caption_en": "State 5: selected point and red diamond cleared while zoomed viewport remains"
+    },
+    {
+      "file": "docs/screenshots/25_ChartTools_6_realclick.jpg",
+      "lab": "25",
+      "caption_zh": "真实鼠标单击曲线峰值：数据点工具命中第 15 小时 88% 并写入日志",
+      "caption_en": "Real mouse click on the curve peak: datapoint tool hit hour 15 at 88% and logged it"
     }
   ]
 }
