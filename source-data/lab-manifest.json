@@ -981,6 +981,42 @@
       "lab": "27",
       "caption_zh": "状态 5：关键路径 10 条边高亮并选中发布节点「Gitee」",
       "caption_en": "State 5: critical path of 10 edges highlighted with release node Gitee selected"
+    },
+    {
+      "file": "docs/screenshots/28_ToolFlow_1.jpg",
+      "lab": "28",
+      "caption_zh": "状态 1：默认 7 节点 / 8 连线工作流，选中“LLM 摘要”并同步检查器",
+      "caption_en": "State 1: default 7-node / 8-edge workflow with LLM Summary selected and inspector synced"
+    },
+    {
+      "file": "docs/screenshots/28_ToolFlow_2.jpg",
+      "lab": "28",
+      "caption_zh": "状态 2：125% 缩放聚焦“条件分支”节点",
+      "caption_en": "State 2: 125% zoom focused on Condition Branch"
+    },
+    {
+      "file": "docs/screenshots/28_ToolFlow_3.jpg",
+      "lab": "28",
+      "caption_zh": "状态 3：运行中，手动触发 / HTTP 请求完成，LLM 摘要 62% 与连线流光",
+      "caption_en": "State 3: running, Manual Trigger and HTTP Request done, LLM Summary at 62% with active edge flow"
+    },
+    {
+      "file": "docs/screenshots/28_ToolFlow_4.jpg",
+      "lab": "28",
+      "caption_zh": "状态 4：运行完成，7 步全部完成并选中“发布站点”",
+      "caption_en": "State 4: run completed, all 7 steps done with Publish Site selected"
+    },
+    {
+      "file": "docs/screenshots/28_ToolFlow_5.jpg",
+      "lab": "28",
+      "caption_zh": "状态 5：搜索“通知”并添加“发送通知”节点（8 节点 / 9 连线）",
+      "caption_en": "State 5: search Notification and add Send Notification (8 nodes / 9 edges)"
+    },
+    {
+      "file": "docs/screenshots/28_ToolFlow_6.jpg",
+      "lab": "28",
+      "caption_zh": "状态 6：Ctrl 多选“HTTP 请求”与“LLM 摘要”及多选摘要检查器",
+      "caption_en": "State 6: Ctrl multi-select HTTP Request and LLM Summary with multi-select summary inspector"
     }
   ]
 }
