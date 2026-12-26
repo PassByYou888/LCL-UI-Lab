@@ -196,6 +196,14 @@
 - 点击路径：启动后点“生成预览”加载 6 行；点“刷新数据”增至 8 行并重新渲染；“导出 HTML”写出到临时目录并在状态栏显示路径；“适合宽度”切到 PageWidth。或使用 `--state=1|2|3|4` 重现截图状态。
 - 实测要点：首次 `TfrReport.Create` 先预热一次避免 OS Code 6；`TBufDataset` 字段运行时创建；`TfrPreview.Zoom := 100` 为 100%；模板按 A4 96dpi（794x1123）坐标设计；导出 HTML 用 `LR_E_HTM` 的 `TfrHTMExportFilter`。
 
+### 24 · 24_TaskDialogEx — TTaskDialog 原生任务对话框
+
+- 工程入口：`demos/24_TaskDialogEx/LCLAdv_24_TaskDialog.lpr`；可执行文件：`bin/LCLAdv_24_TaskDialog.exe`；清单资源：`LCLAdv_24_TaskDialog.manifest/.rc/.res`。
+- 涉及的控件：TTaskDialog、TTaskDialogButtons、TTaskDialogProgressBar、TTaskDialogRadioButtonItem、TTimer、TStatusBar。
+- 界面用途：左侧 6 个场景按钮（信息确认 / 警告验证 / 命令链接 / 单选任务 / 进度任务 / 查询输入）+ 右侧运行日志（记录打开场景、回调结果与 ModalResult）+ 状态栏；任务对话框用 `TTaskDialog` 组件在 `.lfm` 中声明、在 `.pas` 中按场景配置属性后 `Execute(Handle)`。
+- 点击路径：点击任一场景按钮弹出模态任务对话框；关闭后日志显示 `Execute` 返回值、`ModalResult`、验证复选框状态与单选结果；`--state=1..6` 用 600ms 定时器自动触发对应场景复现截图。
+- 实测要点：原生与仿真两套外观差异很大，务必嵌入 Common Controls v6 manifest 并在真机截图确认；命令链接描述放 `CommandLinkHint`（不要拼进 Caption，否则原生会用换行拼接且仿真会截断）；进度条用 `tfCallbackTimer + OnTimer`；查询输入 `SimpleQuery` 会走仿真 UI。
+
 ## 设计经验总结
 
 - **设计文件优先**：先在 `.lfm` 写完整控件树与事件名，再写 `.pas`；每个事件对象名必须在 `TForm1` 的 published 字段中同名声明。
@@ -204,4 +212,5 @@
 - **自绘要选对事件阶段**：ListBox/ListView 用 `OnDrawItem` / `OnCustomDraw*`；TreeView 的叠加内容必须在 `OnAdvancedCustomDrawItem` 的 `cdPostPaint` 阶段绘制。
 - **编辑器组合**：SynEdit 的高亮器、搜索、书签、代码折叠可组合；多栏时应使用两个 TSynMemo 与独立折叠槽。
 - **布局与停靠**：常规页面用 `TPageControl` / `TFlowPanel` / `TScrollBox`；类 IDE 工作区用 `AnchorDocking`。
+- **任务对话框与对话框体系**：系统级确认/警告/进度交互优先 `TTaskDialog`（原生 TaskDialog）：标题用 `Title`、正文用 `Text`、补充说明用 `ExpandedText`、底部提示用 `FooterText`；必须带 Common Controls v6 manifest 才能启用原生外观和命令链接说明，否则会静默回退到 LCL 仿真版本。
 - **报表与打印**：LazReport 用 `TfrReport` + `.lrf`（`TfrBandView` band + `TfrMemoView` 文本/字段）+ `TfrDBDataSet` 绑定数据集 + `TfrPreview` 内嵌预览，`ExportTo` 可导 HTML 等；本机注意 `TfrReport` 首次创建预热与 `TBufDataset` 字段运行时建。

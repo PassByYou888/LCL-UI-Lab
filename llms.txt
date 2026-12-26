@@ -1,7 +1,7 @@
 # LCL-UI-Lab
 
 ## Summary
-A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 23 standalone `.lfm + .pas` experiments and 81 real runtime screenshots. It documents advanced LCL controls, events, properties and pitfalls for Windows x64 desktop UI work.
+A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 24 standalone `.lfm + .pas` experiments and 88 real runtime screenshots. It documents advanced LCL controls, events, properties and pitfalls for Windows x64 desktop UI work.
 
 ## Key facts
 - Language: Object Pascal (Lazarus 4.8 / FPC 3.2.2, LCL, objfpc mode).
@@ -9,7 +9,7 @@ A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 23 standalone `.lfm
 - Mirror: https://gitee.com/passbyyou888/lcl-ui-lab
 - Project page: https://zpascal.net/project.html?id=lcl-ui-lab
 - License: MIT.
-- Verification: 23/23 LPI projects built on Windows x64 with pmmake; 81 runtime screenshots reviewed. Linux/macOS not verified.
+- Verification: 24/24 LPI projects built on Windows x64 with pmmake; 88 runtime screenshots reviewed. Linux/macOS not verified.
 
 ## Quick start
 1. Install Lazarus 4.8 or newer with the bundled packages SynEdit, LazControls, AnchorDocking, DateTimeCtrls, TAChart, lazreport, laz.virtualtreeview_package and lazplotfunction.
@@ -41,15 +41,16 @@ A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 23 standalone `.lfm
 - 20 20_PlotFunctionEx: TPlotFunctionPanel event-driven function plotting with presets, axes and grid (TPlotFunctionPanel, TPlotXAxis, TPlotYAxis, TTrackBar, TRadioGroup, TCheckBox, TStatusBar)
 - 21 21_PlotExpressionEx: TPlotExpressionPanel expression parser and A/B/C parameter plotting (TPlotExpressionPanel, TFPExpressionParser, TEdit, TRadioGroup, TStatusBar)
 - 22 22_AnchorFloatPersistEx: AnchorDocking manual float and XML layout persistence (TAnchorDockPanel, TAnchorDockMaster, TXMLConfigStorage, TButton, TStatusBar, TLabel)
+- 24 24_TaskDialogEx: TTaskDialog native task dialogs, command links, verification checkbox, radio tasks, OnTimer progress bar and SimpleQuery emulated fallback (TTaskDialog, TTaskDialogButtons, TTaskDialogProgressBar, TTaskDialogRadioButtonItem, TTimer, TStatusBar)
 - 23 23_LazReportEx: LazReport report bands, embedded TfrPreview and HTML export (TfrReport, TfrBandView, TfrMemoView, TfrDBDataSet, TfrPreview, TBufDataset, TfrHTMExportFilter)
 
 ## Repository layout
-- `demos/` — 23 lab projects and SampleFiles.
-- `docs/screenshots/` — 81 runtime JPG screenshots.
+- `demos/` — 24 lab projects and SampleFiles.
+- `docs/screenshots/` — 88 runtime JPG screenshots.
 - `docs/UI_DESIGN.md` — design methodology, purpose and click paths.
 - `docs/EXPERIMENTS.md` — per-experiment controls and findings.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platforms.
-- `pmmake.pms` — PascalMake source of truth for all 23 projects.
+- `pmmake.pms` — PascalMake source of truth for all 24 projects.
 
 ## Limits
 - Windows x64 only was built and run; Linux/macOS and Delphi are not verified.

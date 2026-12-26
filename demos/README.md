@@ -1,6 +1,6 @@
 # 实验工程目录 / Demo Projects
 
-本目录包含 23 个独立 Lazarus 4.8/FPC 3.2.2 实验工程，全部以 `.lfm` 窗体设计文件 + `.pas` 事件逻辑成对实现。`SampleFiles/` 是实验 07 的示例文件目录，程序按可执行文件相对路径读取。
+本目录包含 24 个独立 Lazarus 4.8/FPC 3.2.2 实验工程，全部以 `.lfm` 窗体设计文件 + `.pas` 事件逻辑成对实现。`SampleFiles/` 是实验 07 的示例文件目录，程序按可执行文件相对路径读取。
 
 ## 目录说明
 
@@ -51,3 +51,5 @@ This folder contains 21 standalone Lazarus 4.8 / FPC 3.2.2 lab projects. Each us
 - `19_TreeCustomDrawEx/` — TreeView advanced custom draw: progress bars, status chips and custom arrows; entry `LCLAdv_19_TreeCustomDraw.lpr`, executable `bin/LCLAdv_19_TreeCustomDraw.exe`.
 - `22_AnchorFloatPersistEx/` — AnchorDocking `ManualFloat` 浮动与 XML 布局持久化；入口 `LCLAdv_22_AnchorFloat.lpr`，可执行文件 `bin/LCLAdv_22_AnchorFloat.exe`。
 - `23_LazReportEx/` — LazReport 报表模板、多带内嵌预览与 HTML 导出（含 `report23.lrf`）；入口 `LCLAdv_23_LazReport.lpr`，可执行文件 `bin/LCLAdv_23_LazReport.exe`。
+- `24_TaskDialogEx/` — TTaskDialog 原生任务对话框：命令链接、验证复选框、单选任务、进度条与 SimpleQuery（含 Common Controls v6 manifest/rc/res）；入口 `LCLAdv_24_TaskDialog.lpr`，可执行文件 `bin/LCLAdv_24_TaskDialog.exe`。
+- `24_TaskDialogEx/` — TTaskDialog native task dialogs: command links, verification checkbox, radio tasks, progress bar and SimpleQuery (with Common Controls v6 manifest/rc/res); entry `LCLAdv_24_TaskDialog.lpr`, executable `bin/LCLAdv_24_TaskDialog.exe`.
