@@ -299,3 +299,17 @@
 - 控件：TAnchorDockPanel、TAnchorDockMaster、TXMLConfigStorage、TButton、TStatusBar、TLabel。
 - 展示内容：三栏停靠工作区；`ManualFloat` 把属性面板弹出为顶层浮动窗口；保存 XML 布局后重新停靠再加载可恢复浮动状态；重置按钮恢复全部面板。
 - 实测要点：`ManualFloat` 内部 `GetAnchorSite(AControl).Undock`，产出顶层 `TAnchorDockHostSite`（TCustomForm）窗口；保存需 `SaveLayoutToConfig` + `SaveSettingsToConfig` 后再 `WriteToDisk`；加载用 `TXMLConfigStorage.Create(File, True)` 与 `LoadLayoutFromConfig(XMLConfig, True)`、`LoadSettingsFromConfig`；`OnCreateControl` 按 Name 返回已有存活窗体；浮动宿主运行时设置的 `Caption`/`BorderStyle` 不会由布局 XML 恢复。
+
+### 23 LazReport bands, embedded preview and HTML export
+
+- Folder: `demos/23_LazReportEx`; project entry: `LCLAdv_23_LazReport.lpr`; executable: `bin/LCLAdv_23_LazReport.exe`; report template: `demos/23_LazReportEx/report23.lrf`.
+- Controls: TfrReport, TfrBandView (btReportTitle / btPageHeader / btMasterData / btReportSummary), TfrMemoView, TfrDBDataSet, TfrPreview, TBufDataset, TfrHTMExportFilter.
+- What it shows: A `.lrf` report template bound to a runtime-created TBufDataset through TfrDBDataSet, rendered into an embedded TfrPreview; states cover 6/8 rows, PageWidth/OnePage zoom and ExportTo HTML.
+- Findings: On this machine (FPC 3.2.2 / Lazarus 4.8) the first `TfrReport.Create` can raise `EOSError: System error, (OS Code 6)` inside `UpdateObjectStringResources`; pre-creating and freeing one `TfrReport` after `Application.Initialize` warms the resource path so later creates succeed. `TBufDataset.FieldDefs` streamed from LFM also raises OS Code 6, so create fields at runtime with `FieldDefs.Add` + `CreateDataset`. `TfrPreview.Zoom` is a percentage (100 = 100%, 1.0 shrinks to 1%). LazReport renders A4 at 794x1123 px (96 dpi); designing at 1900x2770 pushes columns/text outside the page and they disappear. `OnGetValue` uses `procedure(const ParName: string; var ParValue: Variant)`. Export uses `ExportTo(TfrHTMExportFilter, FileName)` from `LR_E_HTM`.
+
+### 23 LazReport 报表多带、内嵌预览与 HTML 导出
+
+- 目录：`demos/23_LazReportEx`；工程入口：`LCLAdv_23_LazReport.lpr`；可执行文件 `bin/LCLAdv_23_LazReport.exe`；报表模板 `demos/23_LazReportEx/report23.lrf`。
+- 控件：TfrReport、TfrBandView（btReportTitle / btPageHeader / btMasterData / btReportSummary）、TfrMemoView、TfrDBDataSet、TfrPreview、TBufDataset、TfrHTMExportFilter。
+- 展示内容：`.lrf` 模板经 TfrDBDataSet 绑定运行时创建的 TBufDataset，渲染到内嵌 TfrPreview；状态覆盖 6/8 行数据、PageWidth/OnePage 缩放与 HTML 导出。
+- 实测要点：本机（FPC 3.2.2 / Lazarus 4.8）首次 `TfrReport.Create` 可能在 `UpdateObjectStringResources` 内抛 `EOSError: System error, (OS Code 6)`，在 `Application.Initialize` 后先创建并释放一个 TfrReport 预热即可正常；`TBufDataset.FieldDefs` 写在 LFM 里也报 OS Code 6，改为运行时 `FieldDefs.Add` + `CreateDataset`；`TfrPreview.Zoom` 是百分比（100 才是 100%，1.0 会缩成 1%）；LazReport 的 A4 实际按 794x1123（96 dpi）渲染，按 1900x2770 设计会让右侧列和文字越界不显示；`OnGetValue` 签名为 `procedure(const ParName: string; var ParValue: Variant)`；导出用 `ExportTo(TfrHTMExportFilter, 文件名)`。

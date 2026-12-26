@@ -164,3 +164,10 @@ project LCLAdv_22_AnchorFloat begin
   requires = 'AnchorDocking';
   intdir = '..\..\Temp\dcu\22_AnchorFloatPersistEx';
 end;
+
+project LCLAdv_23_LazReport begin
+  source = 'demos\23_LazReportEx\LCLAdv_23_LazReport.lpr';
+  unit = 'demos\23_LazReportEx\Unit1.pas';
+  requires = 'lazreport';
+  intdir = '..\..\Temp\dcu\23_LazReportEx';
+end;

@@ -1,6 +1,6 @@
 {
   "project": "LCL-UI-Lab",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "toolchain": "Lazarus 4.8 / FPC 3.2.2 Win64",
   "labs": [
     {
@@ -263,6 +263,19 @@
       "project": "LCLAdv_22_AnchorFloat",
       "exe": "LCLAdv_22_AnchorFloat.exe",
       "controls": "TAnchorDockPanel, TAnchorDockMaster, TXMLConfigStorage, TStatusBar, TButton, TLabel",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3",
+        "--state=4"
+      ]
+    },
+    {
+      "id": "23",
+      "dir": "23_LazReportEx",
+      "project": "LCLAdv_23_LazReport",
+      "exe": "LCLAdv_23_LazReport.exe",
+      "controls": "TfrReport, TfrBandView, TfrMemoView, TfrDBDataSet, TfrPreview, TBufDataset, TfrHTMExportFilter",
       "state_args": [
         "--state=1",
         "--state=2",
@@ -733,6 +746,30 @@
       "lab": "22",
       "caption_zh": "状态 4：从 XML 恢复的浮动属性面板",
       "caption_en": "State 4: floating properties panel restored from XML"
+    },
+    {
+      "file": "docs/screenshots/23_LazReport_1.jpg",
+      "lab": "23",
+      "caption_zh": "状态 1：加载 6 行数据并生成内嵌预览，标题/表头/数据带/汇总带完整显示",
+      "caption_en": "State 1: 6 rows loaded, embedded preview with title, header, data band and summary"
+    },
+    {
+      "file": "docs/screenshots/23_LazReport_2.jpg",
+      "lab": "23",
+      "caption_zh": "状态 2：刷新为 8 行数据后重新生成，PageWidth 适合宽度",
+      "caption_en": "State 2: refreshed to 8 rows and re-rendered with PageWidth zoom"
+    },
+    {
+      "file": "docs/screenshots/23_LazReport_3.jpg",
+      "lab": "23",
+      "caption_zh": "状态 3：导出 HTML 到临时目录，状态栏显示输出路径",
+      "caption_en": "State 3: HTML export written to temp folder, status bar shows output path"
+    },
+    {
+      "file": "docs/screenshots/23_LazReport_4.jpg",
+      "lab": "23",
+      "caption_zh": "状态 4：OnePage 单页适配查看整张报表",
+      "caption_en": "State 4: OnePage fit shows the whole page"
     }
   ]
 }

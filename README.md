@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> 面向 Lazarus 4.8 + FPC 3.2.2（LCL）的 UI 控件实证与研究型项目：22 个可编译的 `.lfm + .pas` 实验工程与 77 张实跑截图，沉淀高级控件的属性、事件、可复用写法与踩坑。
+> 面向 Lazarus 4.8 + FPC 3.2.2（LCL）的 UI 控件实证与研究型项目：23 个可编译的 `.lfm + .pas` 实验工程与 81 张实跑截图，沉淀高级控件的属性、事件、可复用写法与踩坑。
 
 中文版：[README.md](README.md) ｜ English: [README_en.md](README_en.md)
 
@@ -11,7 +11,7 @@
 
 ## 它能做什么
 
-- 给 Lazarus/FPC 开发者提供 22 个直接可编译、可改、可复制的 LCL 高级控件实验工程。
+- 给 Lazarus/FPC 开发者提供 23 个直接可编译、可改、可复制的 LCL 高级控件实验工程。
 - 每个实验都用 `.lfm` 设计文件与 `.pas` 逻辑成对实现，并配 2~5 张真实运行截图和逐条实测结论。
 - 覆盖树/列表/表格、虚拟树与 5 万条虚拟列表、TAChart 图表、文件过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、AnchorDocking 停靠与拖放。
 - 适合谁：准备做 Lazarus/FPC 桌面 UI 的开发者、需要给 AI 或新人一套可接手 UI 范本的团队。
@@ -19,27 +19,27 @@
 ## 快速开始
 
 ```powershell
-# 1. 预览 PascalMake 将管理的 22 个工程
+# 1. 预览 PascalMake 将管理的 23 个工程
 pmmake pmmake.pms --dry-run
 # 2. 由 pmmake.pms 生成/矫正 .lpi 工程文件
 pmmake pmmake.pms
-# 3. Release 模式全量重建全部 22 个实验
+# 3. Release 模式全量重建全部 23 个实验
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. 运行任一实验并切换截图状态
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
 ```
 
-要求本机安装 Lazarus 4.8 或更新版本（含 SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、laz.virtualtreeview_package 包）及 PascalMake。
+要求本机安装 Lazarus 4.8 或更新版本（含 LazReport、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、laz.virtualtreeview_package 包）及 PascalMake。
 
 ## 仓库结构
 
-- `demos/` — 22 个独立实验工程（`.lpr`、`.lfm`、`.pas`、由 pmmake 生成的 `.lpi`）与实验 07 使用的 `SampleFiles/`。
-- `docs/screenshots/` — 77 张真实运行截图。
+- `demos/` — 23 个独立实验工程（`.lpr`、`.lfm`、`.pas`、由 pmmake 生成的 `.lpi`）与实验 07 使用的 `SampleFiles/`。
+- `docs/screenshots/` — 81 张真实运行截图。
 - `docs/UI_DESIGN.md` — 实验方法、界面用途、点击路径与设计经验。
-- `docs/EXPERIMENTS.md` — 22 个实验的控件、事件、属性与踩坑清单。
+- `docs/EXPERIMENTS.md` — 23 个实验的控件、事件、属性与踩坑清单。
 - `docs/PLATFORM_COMPATIBILITY.md` — 已验证与未验证平台边界。
 - `source-data/lab-manifest.json` — 实验与截图说明的结构化清单。
-- `pmmake.pms` — 全部 22 个工程的唯一构建源头。
+- `pmmake.pms` — 全部 23 个工程的唯一构建源头。
 - `llms.txt` — 面向大语言模型的项目速查入口。
 
 ## 实验一览
@@ -66,13 +66,14 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 - **20 TPlotFunctionPanel 事件驱动函数绘图**：三种函数预设（二次函数、正弦叠加、衰减振荡）加 Active 关闭态：OnCalcPlot 按像素采样，坐标轴、刻度、网格与线宽联动。 控件：TPlotFunctionPanel、TPlotXAxis/TPlotYAxis、TTrackBar、TRadioGroup、TCheckBox、TStatusBar。实测要点：来自 `lazplotfunction` 包；`OnCalcPlot(const X: TPlotFloat; out Y: TPlotFloat)` 是采样回调；`XAxis/YAxis` 的 `Origin/Interval/Ticks/TickMode/GridInterval/GridColor/LegendFormat` 控制轴与网格；标题是 `Caption.Title` 对象属性；`Active=False` 只画网格。 工程：`demos/20_PlotFunctionEx/LCLAdv_20_PlotFunction.lpr`。
 - **21 TPlotExpressionPanel 表达式解析与参数绘图**：可编辑表达式加 a/b/c 参数框，三种预设与手改表达式实时重绘。 控件：TPlotExpressionPanel、TFPExpressionParser、TEdit、TRadioGroup、TStatusBar。实测要点：`Identifiers.AddFloatVariable` 运行期改参；`fpexprpars` 默认未注册 `sin/cos/exp`，必须用 `Identifiers.AddFunction('sin', 'F', 'F', @cb)` 注册；非法表达式会在绘制阶段抛 `EExprParser` 并弹异常框，UI 应先校验再应用。 工程：`demos/21_PlotExpressionEx/LCLAdv_21_PlotExpression.lpr`。
 - **22 AnchorDocking 浮动与布局持久化**：在实验 14 基础上验证 `ManualFloat` 手动浮动属性面板、`SaveLayoutToConfig`/`LoadLayoutFromConfig` 读写 XML 布局、浮动状态保存后重新加载恢复、重新停靠与重置布局。 控件：TAnchorDockPanel、TAnchorDockMaster、TXMLConfigStorage、TButton、TStatusBar。实测要点：`ManualFloat(AControl)` 内部 `GetAnchorSite` 后 `Site.Undock`，浮动站点是 `TAnchorDockHostSite`（TCustomForm）独立顶层窗口；保存需同时调 `SaveLayoutToConfig` 与 `SaveSettingsToConfig`，再 `WriteToDisk`；加载需 `TXMLConfigStorage.Create(File, True)`，调 `LoadLayoutFromConfig(XMLConfig, True)` 与 `LoadSettingsFromConfig`；`OnCreateControl` 需按 Name 返回已有存活窗体；重新停靠用 `ManualDock(GetAnchorSite(Ctl), AnchorDockPanel1, alRight)`；运行时改的浮动窗口 Caption/BorderStyle 不随布局 XML 自动恢复。 工程：`demos/22_AnchorFloatPersistEx/LCLAdv_22_AnchorFloat.lpr`。
+- **23 LazReport 报表多带与内嵌预览**：以 `.lrf` 模板（标题/页头/主数据/汇总 4 个 band）绑定运行时 `TBufDataset`，在 `TfrPreview` 内嵌预览，支持 6/8 行刷新、PageWidth/OnePage 缩放与 HTML 导出。 控件：TfrReport、TfrBandView、TfrMemoView、TfrDBDataSet、TfrPreview、TBufDataset、TfrHTMExportFilter。实测要点：本机首次 `TfrReport.Create` 可能在资源初始化处报 OS Code 6，须在 `Application.Initialize` 后预热创建并释放一个实例；`TBufDataset.FieldDefs` 不走 LFM，运行时 `FieldDefs.Add`；`TfrPreview.Zoom` 是百分比；A4 按 794x1123（96dpi）坐标设计。 工程：`demos/23_LazReportEx/LCLAdv_23_LazReport.lpr`。
 
 ## 构建与验证
 
-- Windows x64 + Lazarus 4.8 / FPC 3.2.2：`pmmake pmmake.pms --dry-run` 输出 `projects=22 dproj=0 lpi=22 failed=0 warnings=0`，退出码 0。
-- `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=22 buildfailed=0`，退出码 0。
-- UI 合规：22 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
-- 截图：77 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2：`pmmake pmmake.pms --dry-run` 输出 `projects=23 dproj=0 lpi=23 failed=0 warnings=0`，退出码 0。
+- `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=23 buildfailed=0`，退出码 0。
+- UI 合规：23 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
+- 截图：81 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
 - 未验证：Linux / macOS / Delphi、高 DPI 与多显示器回归。详见 `docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 许可证
@@ -82,31 +83,31 @@ MIT，详见 [`LICENSE`](LICENSE)。第三方 LCL 组件说明见 [`THIRD_PARTY_
 ## 项目依赖关系
 
 - 构建工具：Lazarus 4.8（含 FPC 3.2.2）与 PascalMake（`pmmake`，仓库地址 https://github.com/PassByYou888/Z-PasMake ）。
-- 依赖包：LCL、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、laz.virtualtreeview_package、lazplotfunction，均为 Lazarus 发行版自带组件包，仓库不重复打包。
+- 依赖包：LCL、LazReport、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、laz.virtualtreeview_package、lazplotfunction，均为 Lazarus 发行版自带组件包，仓库不重复打包。
 - 运行环境：Windows x64 桌面；Linux/macOS 与 Delphi 未验证，详见 `docs/PLATFORM_COMPATIBILITY.md`。
 - 许可与第三方说明：MIT（`LICENSE`）；第三方组件见 `THIRD_PARTY_NOTICES.md`。
 
 ## 技术体系构成
 
 - 语言与框架：Object Pascal（`{$mode objfpc}`）、Lazarus 4.8 LCL、FPC 3.2.2。
-- 组织形式：22 个独立 `.lfm + .pas` 实验工程，统一由 `pmmake.pms` 生成 `.lpi` 并驱动构建。
+- 组织形式：23 个独立 `.lfm + .pas` 实验工程，统一由 `pmmake.pms` 生成 `.lpi` 并驱动构建。
 - 覆盖主题：树/列表/表格、输入与布局、虚拟树与虚拟列表、图表、文件与过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、停靠、拖放、函数绘图与表达式解析。
 - 实验记录：`docs/EXPERIMENTS.md`、`docs/UI_DESIGN.md`、`docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 代码量统计
 
-- 源码与工程文件：28 个 `.pas`、22 个 `.lpr`、28 个 `.lfm`、22 个 `.lpi`、1 个 `.pms`。
-- 行数：Pascal 代码（`.pas` + `.lpr`）约 7823 行，`.lfm` 设计文件约 4742 行，全部受控文本约 18198 行。
-- 截图：77 张真实运行窗口 JPG（`docs/screenshots/`）。
+- 源码与工程文件：29 个 `.pas`、23 个 `.lpr`、29 个 `.lfm`、23 个 `.lpi`、1 个 `.pms`。
+- 行数：Pascal 代码（`.pas` + `.lpr`）约 8098 行，`.lfm` 设计文件约 4866 行，全部受控文本约 18580 行。
+- 截图：81 张真实运行窗口 JPG（`docs/screenshots/`）。
 
 ## AI 重生成成本假设估算
 
-- 假设性估算：若由 AI 从零重写同等规模实验工程与文档，按约 2 万行级文本与 77 张截图复核计，属于中等规模；实际 token 消耗取决于模型与迭代次数。
+- 假设性估算：若由 AI 从零重写同等规模实验工程与文档，按约 2 万行级文本与 81 张截图复核计，属于中等规模；实际 token 消耗取决于模型与迭代次数。
 - 以上为假设性估算，不代表实际发生费用，代码也不一定全部由 AI 生成；仓库不提供费用承诺。
 
 ## Demo 截图
 
-以下 77 张截图均由本仓库实验程序实际运行产生，按实验分组排列，每张图上方一行说明其用途。
+以下 81 张截图均由本仓库实验程序实际运行产生，按实验分组排列，每张图上方一行说明其用途。
 
 ### 实验 01：TreeView / ListView / ToolBar / Splitter
 
@@ -503,6 +504,26 @@ XML 只读面板获得焦点（`09_SynEditEx`）。
 状态 4 恢复后的浮动属性面板窗口（标题恢复为控件 Caption“属性面板”，`22_AnchorFloatPersistEx`）。
 
 ![状态 4 恢复后的浮动属性面板窗口](docs/screenshots/22_AnchorFloat_4_float.jpg)
+
+### 实验 23：LazReport 报表与内嵌预览
+
+工程：`demos/23_LazReportEx/LCLAdv_23_LazReport.lpr`，启动 `bin/LCLAdv_23_LazReport.exe`；报表模板 `demos/23_LazReportEx/report23.lrf`（程序优先读 exe 同目录，其次回退到 `..\demos\23_LazReportEx\`）。
+
+状态 1：加载 6 行示例数据并生成内嵌预览，标题带、表头带、数据带与汇总带完整显示（`23_LazReportEx`）。
+
+![状态 1：LazReport 内嵌预览 6 行](docs/screenshots/23_LazReport_1.jpg)
+
+状态 2：刷新为 8 行数据后重新生成，使用 `PageWidth` 适合宽度（`23_LazReportEx`）。
+
+![状态 2：刷新 8 行并 PageWidth 适合宽度](docs/screenshots/23_LazReport_2.jpg)
+
+状态 3：`ExportTo` 导出 HTML 到临时目录，状态栏显示输出路径（`23_LazReportEx`）。
+
+![状态 3：导出 HTML](docs/screenshots/23_LazReport_3.jpg)
+
+状态 4：`OnePage` 单页适配，整张报表完整可见（`23_LazReportEx`）。
+
+![状态 4：OnePage 整页适配](docs/screenshots/23_LazReport_4.jpg)
 
 ## 关于作者
 

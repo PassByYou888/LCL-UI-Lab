@@ -188,6 +188,14 @@
 - 点击路径：启动后点“浮动属性”弹出属性面板、“保存布局”写 XML、“重新停靠”回主窗、“加载布局”从 XML 恢复浮动状态、“重置布局”恢复三栏；或使用 `--state=1|2|3|4` 重现截图状态。
 - 实测要点：`ManualFloat` 创建顶层 `TAnchorDockHostSite`；保存/加载 XML 需成对使用布局配置与设置配置；加载后状态栏需重新按 `IsFloating` 刷新；浮动窗口运行时改的 Caption/BorderStyle 不随 XML 恢复。
 
+### 23 · 23_LazReportEx — LazReport 报表与内嵌预览
+
+- 工程入口：`demos/23_LazReportEx/LCLAdv_23_LazReport.lpr`；可执行文件：`bin/LCLAdv_23_LazReport.exe`；模板：`demos/23_LazReportEx/report23.lrf`。
+- 涉及的控件：TfrReport、TfrBandView、TfrMemoView、TfrDBDataSet、TfrPreview、TBufDataset、TfrHTMExportFilter。
+- 界面用途：顶部 4 个按钮（生成预览 / 刷新数据 / 导出 HTML / 适合宽度）+ 内嵌 TfrPreview 预览区 + 3 段状态栏（当前操作、行数与合计、缩放比例）。报表含标题带、页头带、主数据带（每行一个部门）与汇总带（合计实验数、截图数、生成时间）。
+- 点击路径：启动后点“生成预览”加载 6 行；点“刷新数据”增至 8 行并重新渲染；“导出 HTML”写出到临时目录并在状态栏显示路径；“适合宽度”切到 PageWidth。或使用 `--state=1|2|3|4` 重现截图状态。
+- 实测要点：首次 `TfrReport.Create` 先预热一次避免 OS Code 6；`TBufDataset` 字段运行时创建；`TfrPreview.Zoom := 100` 为 100%；模板按 A4 96dpi（794x1123）坐标设计；导出 HTML 用 `LR_E_HTM` 的 `TfrHTMExportFilter`。
+
 ## 设计经验总结
 
 - **设计文件优先**：先在 `.lfm` 写完整控件树与事件名，再写 `.pas`；每个事件对象名必须在 `TForm1` 的 published 字段中同名声明。
@@ -196,3 +204,4 @@
 - **自绘要选对事件阶段**：ListBox/ListView 用 `OnDrawItem` / `OnCustomDraw*`；TreeView 的叠加内容必须在 `OnAdvancedCustomDrawItem` 的 `cdPostPaint` 阶段绘制。
 - **编辑器组合**：SynEdit 的高亮器、搜索、书签、代码折叠可组合；多栏时应使用两个 TSynMemo 与独立折叠槽。
 - **布局与停靠**：常规页面用 `TPageControl` / `TFlowPanel` / `TScrollBox`；类 IDE 工作区用 `AnchorDocking`。
+- **报表与打印**：LazReport 用 `TfrReport` + `.lrf`（`TfrBandView` band + `TfrMemoView` 文本/字段）+ `TfrDBDataSet` 绑定数据集 + `TfrPreview` 内嵌预览，`ExportTo` 可导 HTML 等；本机注意 `TfrReport` 首次创建预热与 `TBufDataset` 字段运行时建。
