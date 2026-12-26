@@ -1,6 +1,6 @@
 {
   "project": "LCL-UI-Lab",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "toolchain": "Lazarus 4.8 / FPC 3.2.2 Win64",
   "labs": [
     {
@@ -229,6 +229,32 @@
         "--state=1",
         "--state=2",
         "--state=3"
+      ]
+    },
+    {
+      "id": "20",
+      "dir": "20_PlotFunctionEx",
+      "project": "LCLAdv_20_PlotFunction",
+      "exe": "LCLAdv_20_PlotFunction.exe",
+      "controls": "TPlotFunctionPanel, TPlotXAxis, TPlotYAxis, TTrackBar, TRadioGroup, TCheckBox, TStatusBar",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3",
+        "--state=4"
+      ]
+    },
+    {
+      "id": "21",
+      "dir": "21_PlotExpressionEx",
+      "project": "LCLAdv_21_PlotExpression",
+      "exe": "LCLAdv_21_PlotExpression.exe",
+      "controls": "TPlotExpressionPanel, TFPExpressionParser, TEdit, TRadioGroup, TStatusBar",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3",
+        "--state=4"
       ]
     }
   ],
@@ -604,6 +630,54 @@
       "lab": "19",
       "caption_zh": "状态 3：全部任务完成 100%，满进度条与绿色徽章",
       "caption_en": "State 3: all tasks complete at 100% with full progress bars and green chips"
+    },
+    {
+      "file": "docs/screenshots/20_PlotFunction_1.jpg",
+      "lab": "20",
+      "caption_zh": "状态 1：二次函数 y=0.18x²-2.4x+1，完整网格与坐标轴",
+      "caption_en": "State 1: quadratic y=0.18x²-2.4x+1 with full grid and axes"
+    },
+    {
+      "file": "docs/screenshots/20_PlotFunction_2.jpg",
+      "lab": "20",
+      "caption_zh": "状态 2：正弦叠加，线宽 4，X [0,12] Y [-6,6]",
+      "caption_en": "State 2: sine sum, 4 px line, X [0,12] Y [-6,6]"
+    },
+    {
+      "file": "docs/screenshots/20_PlotFunction_3.jpg",
+      "lab": "20",
+      "caption_zh": "状态 3：衰减振荡，X [0,24]，阻尼曲线",
+      "caption_en": "State 3: damped oscillation over X [0,24]"
+    },
+    {
+      "file": "docs/screenshots/20_PlotFunction_4.jpg",
+      "lab": "20",
+      "caption_zh": "状态 4：Active=False，仅绘制坐标轴与网格",
+      "caption_en": "State 4: Active=False, axes and grid only"
+    },
+    {
+      "file": "docs/screenshots/21_PlotExpression_1.jpg",
+      "lab": "21",
+      "caption_zh": "状态 1：表达式二次函数，a=0.18 b=-2.4 c=1",
+      "caption_en": "State 1: quadratic expression, a=0.18 b=-2.4 c=1"
+    },
+    {
+      "file": "docs/screenshots/21_PlotExpression_2.jpg",
+      "lab": "21",
+      "caption_zh": "状态 2：sin/cos 组合，a=4.2 b=1.0 c=1.6",
+      "caption_en": "State 2: sin/cos combination, a=4.2 b=1.0 c=1.6"
+    },
+    {
+      "file": "docs/screenshots/21_PlotExpression_3.jpg",
+      "lab": "21",
+      "caption_zh": "状态 3：exp 衰减振荡，a=8 b=0.12 c=1.45",
+      "caption_en": "State 3: exp damped oscillation, a=8 b=0.12 c=1.45"
+    },
+    {
+      "file": "docs/screenshots/21_PlotExpression_4.jpg",
+      "lab": "21",
+      "caption_zh": "状态 4：手改表达式 a*x*x/10 - b*sin(c*x)",
+      "caption_en": "State 4: hand-edited expression a*x*x/10 - b*sin(c*x)"
     }
   ]
 }

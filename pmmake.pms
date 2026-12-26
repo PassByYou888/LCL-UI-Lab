@@ -144,3 +144,16 @@ project LCLAdv_19_TreeCustomDraw begin
   unit = 'demos\19_TreeCustomDrawEx\Unit1.pas';
   intdir = '..\..\Temp\dcu\19_TreeCustomDrawEx';
 end;
+project LCLAdv_20_PlotFunction begin
+  source = 'demos\20_PlotFunctionEx\LCLAdv_20_PlotFunction.lpr';
+  unit = 'demos\20_PlotFunctionEx\Unit1.pas';
+  requires = 'lazplotfunction';
+  intdir = '..\..\Temp\dcu\20_PlotFunctionEx';
+end;
+
+project LCLAdv_21_PlotExpression begin
+  source = 'demos\21_PlotExpressionEx\LCLAdv_21_PlotExpression.lpr';
+  unit = 'demos\21_PlotExpressionEx\Unit1.pas';
+  requires = 'lazplotfunction';
+  intdir = '..\..\Temp\dcu\21_PlotExpressionEx';
+end;
