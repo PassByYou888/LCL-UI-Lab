@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 28 compilable `.lfm + .pas` lab projects and 110 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
+> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 29 compilable `.lfm + .pas` lab projects and 116 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
 
 Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
@@ -11,19 +11,19 @@ Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
 ## What It Does
 
-- Gives Lazarus/FPC developers 28 compilable, editable and copyable LCL advanced-control labs.
+- Gives Lazarus/FPC developers 29 compilable, editable and copyable LCL advanced-control labs.
 - Every lab pairs a real `.lfm` form design file with `.pas` event logic and ships 2-6 real runtime screenshots plus measured findings.
-- Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop; TTaskDialog and TChartToolset; TCoolBar multi-band toolbars with embedded controls; tool-flow canvas with node palette, custom-drawn graph, inspector and run monitor.
+- Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop; TTaskDialog and TChartToolset; TCoolBar multi-band toolbars with embedded controls; tool-flow canvas with node palette, custom-drawn graph, inspector and run monitor; command palette with fuzzy search and queued toast notifications.
 - For Lazarus/FPC desktop UI developers and teams who need UI examples that both humans and AI can pick up and maintain.
 
 ## Quick Start
 
 ```powershell
-# 1. Preview the 28 projects managed by PascalMake
+# 1. Preview the 29 projects managed by PascalMake
 pmmake pmmake.pms --dry-run
 # 2. Generate or correct .lpi files from pmmake.pms
 pmmake pmmake.pms
-# 3. Rebuild all 28 labs in Release mode
+# 3. Rebuild all 29 labs in Release mode
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. Run a lab and switch its screenshot state
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -33,13 +33,13 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 
 ## Repository Layout
 
-- `demos/` — 28 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
-- `docs/screenshots/` — 110 real runtime screenshots.
+- `demos/` — 29 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
+- `docs/screenshots/` — 116 real runtime screenshots.
 - `docs/UI_DESIGN.md` — lab method, purpose, click paths and design lessons.
-- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 28 labs.
+- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 29 labs.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platform boundaries.
 - `source-data/lab-manifest.json` — structured lab and screenshot metadata.
-- `pmmake.pms` — single build source of truth for all 28 projects.
+- `pmmake.pms` — single build source of truth for all 29 projects.
 - `llms.txt` — compact entry point for large language models.
 
 ## Labs at a Glance
@@ -75,12 +75,15 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 
 - **28 Tool-flow workbench: custom-drawn node canvas, palette drag-drop, inspector and run monitor**: A 7-node / 8-edge content-production workflow is shown with a custom-drawn 13-tool palette (search filter, drag or double-click to add), a `TPaintBox` canvas (world coordinates with pan/zoom, dot grid, rounded node cards, Bezier edges, status/progress sync, port-to-port linking, rubber-band/multi-select, grid snapping, minimap jump), a `TValueListEditor` inspector, a `TListView` run list, a `TMemo` log and a run/pause/stop/undo/redo toolbar. Controls: TPaintBox, TPanel, TListBox (lbOwnerDrawFixed + OnDrawItem), TValueListEditor, TListView, TProgressBar, TMemo, TEdit, TSplitter, TStatusBar, TButton, TTimer. Findings: `TPaintBox` paints only; bind `OnDragOver/OnDragDrop` on the covering host `TPanel`, set `Accept=True` and convert screen coordinates to world coordinates; `TValueListEditor` works as a dynamic property inspector via `Strings.Values[key]`, `ItemProps[key].ReadOnly/EditStyle`, `OnGetPickList` and `OnValidate` (reject invalid input and normalize the cell text); an owner-draw `TListBox` needs `Style=lbOwnerDrawFixed` and fixed `ItemHeight`, and `AddObject` must store `index+1` because 0 is treated as nil; render `TPaintBox.OnPaint` into a `TBitmap` and draw it once to avoid flicker; wheel zoom handlers (`OnMouseWheelUp/Down`) must set `Handled=True` and map `Mouse.CursorPos` with `ScreenToClient`; run order uses Kahn topological sort and undo/redo uses snapshot stacks. Project: `demos/28_ToolFlowCanvasEx/LCLAdv_28_ToolFlow.lpr`.
 
+
+- **29 Command palette and notification center: Ctrl+K fuzzy search, custom-drawn candidates and queued toasts**: A tool-flow desktop workspace with a dark header and toolbar (open palette / toast demo / category filter / reset), a left overview panel (today runs / available commands / recent commands), recent list and quick actions, a 4-column command cheat sheet (29 commands in 6 categories, filterable by category, double-click to run), a centered 700x470 Ctrl+K command palette (search edit, hit count, owner-drawn rows with category strip / title / category+hint / shortcut, Up/Down/Enter/Esc keyboard navigation), and a top-right toast card (accent strip, title, message and countdown progress bar, fed by a queue). Controls: TPanel, TListView, TListBox (lbOwnerDrawFixed + OnDrawItem), TEdit (TextHint + OnKeyDown), TComboBox, TProgressBar, TStatusBar, TTimer, TButton, TLabel. Findings: `{$R *.lfm}` must appear before `implementation`; without it the project still compiles but the form resource is not linked, producing an empty form at runtime with no exception. `TPanel` has no `Layout` property (an LFM entry raises Unknown property). `TStatusBar.SimplePanel` defaults to True in LCL, so `Panels[].Text` stays invisible until `SimplePanel = False` is set explicitly in LFM, and the StatusBar must precede the Align=alClient panel. The palette uses `TPanel + TEdit + owner-draw TListBox` (fixed `ItemHeight=46`, invalidate after selection changes); `TEdit.TextHint` hides while the edit has focus, so move focus to the list for the empty-query screenshot; scoring covers title, category, shortcut, hint and keywords with subsequence matching, and an empty query ranks recent commands first; the toast queue stores `title#1message#1color#1autohide` in a TStringList and a TTimer decrements the progress bar, dequeuing the next toast at zero. Project: `demos/29_CommandPaletteEx/LCLAdv_29_CommandPalette.lpr`.
+
 ## Build and Verification
 
-- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=28 dproj=0 lpi=28 failed=0 warnings=0`, exit code 0.
-- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=28 buildfailed=0`, exit code 0.
-- UI compliance: all 28 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
-- Screenshots: 110 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=29 dproj=0 lpi=29 failed=0 warnings=0`, exit code 0.
+- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=29 buildfailed=0`, exit code 0.
+- UI compliance: all 29 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
+- Screenshots: 116 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
 - Not verified: Linux / macOS / Delphi, high-DPI and multi-monitor regression. See `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## License
@@ -97,24 +100,24 @@ MIT. See [`LICENSE`](LICENSE). Third-party LCL package notes: [`THIRD_PARTY_NOTI
 ## Technology Systems
 
 - Language and framework: Object Pascal (`{$mode objfpc}`), Lazarus 4.8 LCL, FPC 3.2.2.
-- Structure: 28 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
-- Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop; function plotting and expression parsing; TCoolBar multi-band toolbars with embedded controls; tool-flow canvas with node palette, custom-drawn graph, inspector and run monitor.
+- Structure: 29 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
+- Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop; function plotting and expression parsing; TCoolBar multi-band toolbars with embedded controls; tool-flow canvas with node palette, custom-drawn graph, inspector and run monitor; command palette and notification center.
 - Notes: `docs/EXPERIMENTS.md`, `docs/UI_DESIGN.md`, `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## Code Statistics
 
-- Source and project files: 34 `.pas`, 28 `.lpr`, 34 `.lfm`, 28 `.lpi`, 1 `.pms`, plus the `.manifest`, `.rc` and `.res` resources for lab 24.
-- Lines: about 9740 lines of Pascal code (`.pas` + `.lpr`), about 5920 lines of `.lfm` design files, about 20000 lines of controlled text in total.
-- Screenshots: 110 real runtime window JPGs under `docs/screenshots/`.
+- Source and project files: 35 `.pas`, 29 `.lpr`, 35 `.lfm`, 29 `.lpi`, 1 `.pms`, plus the `.manifest`, `.rc` and `.res` resources for lab 24.
+- Lines: about 12530 lines of Pascal code (`.pas` + `.lpr`), about 7000 lines of `.lfm` design files, about 20000 lines of controlled text in total.
+- Screenshots: 116 real runtime window JPGs under `docs/screenshots/`.
 
 ## Hypothetical AI Regeneration Cost Estimate
 
-- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 110 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
+- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 116 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
 - This is a hypothetical estimate, not an actual incurred cost; the code is not guaranteed to be entirely AI-generated, and no cost commitment is made.
 
 ## Demo Screenshots
 
-All 110 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
+All 116 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
 
 ### Lab 01: TreeView / ListView / ToolBar / Splitter
 
@@ -669,6 +672,36 @@ State 5: palette search for Notification returns 1 tool; adding Send Notificatio
 State 6: Ctrl multi-select of HTTP Request and LLM Summary shows both selection boxes and the multi-select summary inspector (`--state=6`).
 
 ![State 6: multi-select nodes and summary inspector](docs/screenshots/28_ToolFlow_6.jpg)
+
+
+
+### Lab 29: Command palette and notification center / Ctrl+K fuzzy search / custom-drawn candidates / toast queue
+
+Project: `demos/29_CommandPaletteEx/LCLAdv_29_CommandPalette.lpr`; executable `bin/LCLAdv_29_CommandPalette.exe`.
+
+State 1: the command cheat sheet lists 29 commands in 6 categories with Publish Site selected; overview stats and recent runs are synchronized (`--state=1`).
+
+![State 1: command cheat sheet with Publish Site selected](docs/screenshots/29_CommandPalette_1.jpg)
+
+State 2: Ctrl+K opens the command palette; an empty query lists recent commands first and selects the first item (`--state=2`).
+
+![State 2: empty-query palette with recent commands first](docs/screenshots/29_CommandPalette_2.jpg)
+
+State 3: searching Publish returns 4 commands: Publish Site, Build Package, Sync GitHub and Sync Gitee (`--state=3`).
+
+![State 3: Publish search returns four commands](docs/screenshots/29_CommandPalette_3.jpg)
+
+State 4: searching Run returns 7 commands with the second item Pause Run selected (`--state=4`).
+
+![State 4: Run search with Pause Run selected](docs/screenshots/29_CommandPalette_4.jpg)
+
+State 5: after executing Publish Site a toast appears at the top right with 68% progress while the left stats and recent list refresh (`--state=5`).
+
+![State 5: Publish Site executed with toast visible](docs/screenshots/29_CommandPalette_5.jpg)
+
+State 6: the Run category filter is active, Pause Run has executed and the toast reports 2 more notifications queued (`--state=6`).
+
+![State 6: category filter and queued notifications](docs/screenshots/29_CommandPalette_6.jpg)
 
 ## About the Author
 

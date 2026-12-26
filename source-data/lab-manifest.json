@@ -1,6 +1,6 @@
 {
   "project": "LCL-UI-Lab",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "toolchain": "Lazarus 4.8 / FPC 3.2.2 Win64",
   "labs": [
     {
@@ -347,6 +347,21 @@
       "project": "LCLAdv_28_ToolFlow",
       "exe": "LCLAdv_28_ToolFlow.exe",
       "controls": "TPaintBox, TPanel, TListBox (lbOwnerDrawFixed), TValueListEditor, TListView, TProgressBar, TMemo, TEdit, TSplitter, TStatusBar, TButton, TTimer",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3",
+        "--state=4",
+        "--state=5",
+        "--state=6"
+      ]
+    },
+    {
+      "id": "29",
+      "dir": "29_CommandPaletteEx",
+      "project": "LCLAdv_29_CommandPalette",
+      "exe": "LCLAdv_29_CommandPalette.exe",
+      "controls": "TPanel, TListView, TListBox (lbOwnerDrawFixed + OnDrawItem), TEdit (TextHint + OnKeyDown), TComboBox, TProgressBar, TStatusBar, TTimer, TButton, TLabel",
       "state_args": [
         "--state=1",
         "--state=2",
@@ -1017,6 +1032,42 @@
       "lab": "28",
       "caption_zh": "状态 6：Ctrl 多选“HTTP 请求”与“LLM 摘要”及多选摘要检查器",
       "caption_en": "State 6: Ctrl multi-select HTTP Request and LLM Summary with multi-select summary inspector"
+    },
+    {
+      "file": "docs/screenshots/29_CommandPalette_1.jpg",
+      "lab": "29",
+      "caption_zh": "状态 1：默认命令速查表，选中“发布到站点”（29 条命令 / 6 大分类）",
+      "caption_en": "State 1: command cheat sheet with Publish Site selected (29 commands in 6 categories)"
+    },
+    {
+      "file": "docs/screenshots/29_CommandPalette_2.jpg",
+      "lab": "29",
+      "caption_zh": "状态 2：Ctrl+K 命令面板空查询，最近命令置顶并选中首项",
+      "caption_en": "State 2: command palette empty query with recent commands first and the first item selected"
+    },
+    {
+      "file": "docs/screenshots/29_CommandPalette_3.jpg",
+      "lab": "29",
+      "caption_zh": "状态 3：搜索“发布”命中 4 条命令（发布到站点 / 构建发布包 / 同步 GitHub / Gitee）",
+      "caption_en": "State 3: searching Publish returns 4 commands (Publish Site / Build Package / Sync GitHub / Sync Gitee)"
+    },
+    {
+      "file": "docs/screenshots/29_CommandPalette_4.jpg",
+      "lab": "29",
+      "caption_zh": "状态 4：搜索“运行”命中 7 条并选中第 2 条“暂停运行”",
+      "caption_en": "State 4: searching Run returns 7 commands with Pause Run selected"
+    },
+    {
+      "file": "docs/screenshots/29_CommandPalette_5.jpg",
+      "lab": "29",
+      "caption_zh": "状态 5：执行“发布到站点”后弹出右上角通知，进度条 68%，左侧统计同步",
+      "caption_en": "State 5: after Publish Site, a top-right toast with 68% progress and synced stats"
+    },
+    {
+      "file": "docs/screenshots/29_CommandPalette_6.jpg",
+      "lab": "29",
+      "caption_zh": "状态 6：分类筛选“运行”后执行“暂停运行”，通知队列还有 2 条待展示",
+      "caption_en": "State 6: Run category filter, Pause Run executed, toast queue with 2 pending notifications"
     }
   ]
 }

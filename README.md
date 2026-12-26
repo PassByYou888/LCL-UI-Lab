@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> 面向 Lazarus 4.8 + FPC 3.2.2（LCL）的 UI 控件实证与研究型项目：28 个可编译的 `.lfm + .pas` 实验工程与 110 张实跑截图，沉淀高级控件的属性、事件、可复用写法与踩坑。
+> 面向 Lazarus 4.8 + FPC 3.2.2（LCL）的 UI 控件实证与研究型项目：29 个可编译的 `.lfm + .pas` 实验工程与 116 张实跑截图，沉淀高级控件的属性、事件、可复用写法与踩坑。
 
 中文版：[README.md](README.md) ｜ English: [README_en.md](README_en.md)
 
@@ -11,7 +11,7 @@
 
 ## 它能做什么
 
-- 给 Lazarus/FPC 开发者提供 28 个直接可编译、可改、可复制的 LCL 高级控件实验工程。
+- 给 Lazarus/FPC 开发者提供 29 个直接可编译、可改、可复制的 LCL 高级控件实验工程。
 - 每个实验都用 `.lfm` 设计文件与 `.pas` 逻辑成对实现，并配 2~6 张真实运行截图和逐条实测结论。
 - 覆盖树/列表/表格、虚拟树与 5 万条虚拟列表、TAChart 图表与交互工具集、文件过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、AnchorDocking 停靠与拖放、LazReport 报表、TTaskDialog 原生任务对话框、TAChart 图表工具集与 TCoolBar 多带工具栏。
 - 适合谁：准备做 Lazarus/FPC 桌面 UI 的开发者、需要给 AI 或新人一套可接手 UI 范本的团队。
@@ -19,11 +19,11 @@
 ## 快速开始
 
 ```powershell
-# 1. 预览 PascalMake 将管理的 28 个工程
+# 1. 预览 PascalMake 将管理的 29 个工程
 pmmake pmmake.pms --dry-run
 # 2. 由 pmmake.pms 生成/矫正 .lpi 工程文件
 pmmake pmmake.pms
-# 3. Release 模式全量重建全部 28 个实验
+# 3. Release 模式全量重建全部 29 个实验
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. 运行任一实验并切换截图状态
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -33,13 +33,13 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 
 ## 仓库结构
 
-- `demos/` — 28 个独立实验工程（`.lpr`、`.lfm`、`.pas`、由 pmmake 生成的 `.lpi`）与实验 07 使用的 `SampleFiles/`。
-- `docs/screenshots/` — 110 张真实运行截图。
+- `demos/` — 29 个独立实验工程（`.lpr`、`.lfm`、`.pas`、由 pmmake 生成的 `.lpi`）与实验 07 使用的 `SampleFiles/`。
+- `docs/screenshots/` — 116 张真实运行截图。
 - `docs/UI_DESIGN.md` — 实验方法、界面用途、点击路径与设计经验。
-- `docs/EXPERIMENTS.md` — 28 个实验的控件、事件、属性与踩坑清单。
+- `docs/EXPERIMENTS.md` — 29 个实验的控件、事件、属性与踩坑清单。
 - `docs/PLATFORM_COMPATIBILITY.md` — 已验证与未验证平台边界。
 - `source-data/lab-manifest.json` — 实验与截图说明的结构化清单。
-- `pmmake.pms` — 全部 28 个工程的唯一构建源头。
+- `pmmake.pms` — 全部 29 个工程的唯一构建源头。
 - `llms.txt` — 面向大语言模型的项目速查入口。
 
 ## 实验一览
@@ -75,12 +75,15 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 
 - **28 工具流工作台：自绘画布 + 工具面板拖放 + 参数检查器 + 运行监视**：以“内容生产自动化”7 节点 / 8 连线工作流为例，左侧自绘工具面板（13 个工具、搜索过滤、拖放或双击添加），中间 `TPaintBox` 自绘画布（世界坐标 + 平移/缩放、点阵网格、圆角节点卡、贝塞尔连线、状态与进度联动、端口拖线、框选/多选/吸附、小地图跳转），右侧 `TValueListEditor` 参数检查器 + `TListView` 执行列表 + `TMemo` 日志，顶部运行/暂停/停止/撤销/重做工具栏。 控件：TPaintBox、TPanel、TListBox（lbOwnerDrawFixed + OnDrawItem）、TValueListEditor、TListView、TProgressBar、TMemo、TEdit、TSplitter、TStatusBar、TButton、TTimer。实测要点：`TPaintBox` 只负责绘制，拖放热区要挂在覆盖整个客户区的宿主 `TPanel` 上并在 `OnDragOver/OnDragDrop` 里做屏幕→世界坐标换算并 `Accept=True`；`TValueListEditor` 适合作为动态属性检查器，用 `Strings.Values[key]` 建行、`ItemProps[key].ReadOnly/EditStyle` 控编辑方式、`OnGetPickList` 提供候选、`OnValidate` 拦非法值并回写规范值；`TListBox` owner-draw 必须 `Style=lbOwnerDrawFixed` + 固定 `ItemHeight`，`AddObject` 存索引要存 `idx+1`（0 会被当作 nil）；`TPaintBox.OnPaint` 先画到 `TBitmap` 再一次性 `Draw` 可消除拖动/缩放闪烁；滚轮缩放用 `OnMouseWheelUp/Down` 并置 `Handled=True`，光标位置通过 `Mouse.CursorPos` + `ScreenToClient` 换算；节点运行顺序用 Kahn 拓扑排序，撤销/重做存快照栈。 工程：`demos/28_ToolFlowCanvasEx/LCLAdv_28_ToolFlow.lpr`。
 
+
+- **29 命令面板与通知中心：Ctrl+K 模糊搜索、自绘候选列表与通知队列**：以工具流桌面软件“命令面板 + 通知中心”为主题，顶部深色页头 + 工具栏（打开命令面板 / 通知队列演示 / 分类筛选 / 重置工作区），左侧工作台概览（今日执行 / 可用命令 / 最近命令）、最近执行列表与三个快捷操作，中区 4 列命令速查表（29 条命令 / 6 大分类，支持分类筛选与双击执行），Ctrl+K 居中唤出 700×470 命令面板（搜索框、命中计数、自绘候选：分类色条 / 标题 / 分类+说明 / 快捷键、键盘上下选择 / Enter 执行 / Esc 关闭），右上角通知卡（色条 + 标题 + 消息 + 倒计时进度条，队列依次展示）。 控件：TPanel、TListView、TListBox（lbOwnerDrawFixed + OnDrawItem）、TEdit（TextHint + OnKeyDown）、TComboBox、TProgressBar、TStatusBar、TTimer、TButton、TLabel。实测要点：`{$R *.lfm}` 必须写在 `implementation` 之前，漏掉时编译照样通过但窗体资源不链接，运行时得到空窗体且无异常；`TPanel` 没有 `Layout` 属性（LFM 会报 Unknown property）；`TStatusBar` 默认 `SimplePanel=True`，必须显式 `SimplePanel=False` 才能显示 `Panels[].Text`，且 StatusBar 要排在 Align=alClient 的主面板之前；命令面板用 `TPanel + TEdit + 自绘 TListBox` 组合，`ItemHeight=46` 固定行高，选中/上下移动后 `Invalidate` 重绘；`TEdit.TextHint` 在获得焦点时会被隐藏，截图空查询态时把焦点交给列表；候选评分覆盖标题/分类/快捷键/说明/关键词并支持中文子序列匹配，空查询按最近命令置顶；通知队列用 TStringList 存 `标题#1消息#1颜色#1自动隐藏`，`TTimer` 递减进度条并在归零后出队下一条。 工程：`demos/29_CommandPaletteEx/LCLAdv_29_CommandPalette.lpr`。
+
 ## 构建与验证
 
-- Windows x64 + Lazarus 4.8 / FPC 3.2.2：`pmmake pmmake.pms --dry-run` 输出 `projects=28 dproj=0 lpi=28 failed=0 warnings=0`，退出码 0。
-- `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=28 buildfailed=0`，退出码 0。
-- UI 合规：28 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
-- 截图：110 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2：`pmmake pmmake.pms --dry-run` 输出 `projects=29 dproj=0 lpi=29 failed=0 warnings=0`，退出码 0。
+- `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=29 buildfailed=0`，退出码 0。
+- UI 合规：29 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
+- 截图：116 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
 - 未验证：Linux / macOS / Delphi、高 DPI 与多显示器回归。详见 `docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 许可证
@@ -97,24 +100,24 @@ MIT，详见 [`LICENSE`](LICENSE)。第三方 LCL 组件说明见 [`THIRD_PARTY_
 ## 技术体系构成
 
 - 语言与框架：Object Pascal（`{$mode objfpc}`）、Lazarus 4.8 LCL、FPC 3.2.2。
-- 组织形式：28 个独立 `.lfm + .pas` 实验工程，统一由 `pmmake.pms` 生成 `.lpi` 并驱动构建。
-- 覆盖主题：树/列表/表格、输入与布局、虚拟树与虚拟列表、图表、文件与过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、停靠、拖放、函数绘图与表达式解析、TCoolBar 多带工具栏与带内嵌控件、TLvlGraphControl 自动布局依赖图。
+- 组织形式：29 个独立 `.lfm + .pas` 实验工程，统一由 `pmmake.pms` 生成 `.lpi` 并驱动构建。
+- 覆盖主题：树/列表/表格、输入与布局、虚拟树与虚拟列表、图表、文件与过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、停靠、拖放、函数绘图与表达式解析、TCoolBar 多带工具栏与带内嵌控件、TLvlGraphControl 自动布局依赖图、命令面板与通知中心。
 - 实验记录：`docs/EXPERIMENTS.md`、`docs/UI_DESIGN.md`、`docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 代码量统计
 
-- 源码与工程文件：34 个 `.pas`、28 个 `.lpr`、34 个 `.lfm`、28 个 `.lpi`、1 个 `.pms`，另有实验 24 的 `.manifest`、`.rc`、`.res` 清单资源。
-- 行数：Pascal 代码（`.pas` + `.lpr`）约 9740 行，`.lfm` 设计文件约 5920 行，全部受控文本约 2 万行。
-- 截图：110 张真实运行窗口 JPG（`docs/screenshots/`）。
+- 源码与工程文件：35 个 `.pas`、29 个 `.lpr`、35 个 `.lfm`、29 个 `.lpi`、1 个 `.pms`，另有实验 24 的 `.manifest`、`.rc`、`.res` 清单资源。
+- 行数：Pascal 代码（`.pas` + `.lpr`）约 12530 行，`.lfm` 设计文件约 7000 行，全部受控文本约 2 万行。
+- 截图：116 张真实运行窗口 JPG（`docs/screenshots/`）。
 
 ## AI 重生成成本假设估算
 
-- 假设性估算：若由 AI 从零重写同等规模实验工程与文档，按约 2 万行级文本与 110 张截图复核计，属于中等规模；实际 token 消耗取决于模型与迭代次数。
+- 假设性估算：若由 AI 从零重写同等规模实验工程与文档，按约 2 万行级文本与 116 张截图复核计，属于中等规模；实际 token 消耗取决于模型与迭代次数。
 - 以上为假设性估算，不代表实际发生费用，代码也不一定全部由 AI 生成；仓库不提供费用承诺。
 
 ## Demo 截图
 
-以下 110 张截图均由本仓库实验程序实际运行产生，按实验分组排列，每张图上方一行说明其用途。
+以下 116 张截图均由本仓库实验程序实际运行产生，按实验分组排列，每张图上方一行说明其用途。
 
 ### 实验 01：TreeView / ListView / ToolBar / Splitter
 
@@ -676,3 +679,32 @@ XML 只读面板获得焦点（`09_SynEditEx`）。
 状态 6：Ctrl 多选“HTTP 请求”和“LLM 摘要”，显示多选框与多选摘要检查器（`--state=6`）。
 
 ![状态 6：多选节点与摘要检查器](docs/screenshots/28_ToolFlow_6.jpg)
+
+
+### 实验 29：命令面板与通知中心 / Ctrl+K 模糊搜索 / 自绘候选列表 / 通知队列
+
+工程：`demos/29_CommandPaletteEx/LCLAdv_29_CommandPalette.lpr`，启动 `bin/LCLAdv_29_CommandPalette.exe`。
+
+状态 1：默认命令速查表，29 条命令 / 6 大分类，选中“发布到站点”，左侧统计与最近执行同步（`--state=1`）。
+
+![状态 1：命令速查表与发布到站点选中](docs/screenshots/29_CommandPalette_1.jpg)
+
+状态 2：按 Ctrl+K 打开命令面板，空查询时最近命令置顶并选中首项（`--state=2`）。
+
+![状态 2：命令面板空查询与最近命令置顶](docs/screenshots/29_CommandPalette_2.jpg)
+
+状态 3：搜索“发布”命中 4 条命令：发布到站点、构建发布包、同步到 GitHub、同步到 Gitee（`--state=3`）。
+
+![状态 3：搜索发布命中四条命令](docs/screenshots/29_CommandPalette_3.jpg)
+
+状态 4：搜索“运行”命中 7 条并选中第 2 条“暂停运行”（`--state=4`）。
+
+![状态 4：搜索运行并选中暂停运行](docs/screenshots/29_CommandPalette_4.jpg)
+
+状态 5：执行“发布到站点”后右上角弹出通知卡，进度条 68%，左侧今日执行与最近执行同步刷新（`--state=5`）。
+
+![状态 5：执行发布到站点与通知卡](docs/screenshots/29_CommandPalette_5.jpg)
+
+状态 6：分类筛选“运行”后执行“暂停运行”，通知卡显示队列中还有 2 条待展示（`--state=6`）。
+
+![状态 6：分类筛选与通知队列](docs/screenshots/29_CommandPalette_6.jpg)

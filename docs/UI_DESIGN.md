@@ -238,6 +238,15 @@
 - 点击路径：启动看 7 节点 / 8 连线“内容生产自动化”工作流与“LLM 摘要”选中态；从左栏拖工具到画布（或双击工具）添加节点；滚轮缩放、中键平移、点击“适应画布”复位；点节点选中、Ctrl+点击多选、空白拖框选、拖动节点（12px 吸附，Alt 自由）；拖动节点右侧端口到另一节点出线，成环/重复/自连会被拒绝并在日志提示；选中节点或连线后按“删除”/Del；工具栏“撤销/重做”或 Ctrl+Z/Ctrl+Y；右侧检查器可改节点名称、超时(秒)、重试次数（后两项点击出下拉候选）与参数摘要，非法值被 OnValidate 拦截并回写；点击“运行”开始 `TimerRun` 90ms 步进模拟，支持暂停/继续/停止；左栏搜索“通知”只剩 1 项，添加并连接“发布站点→发送通知”；点击小地图跳转视口。`--state=1..6` 自动复现对应截图。
 - 实测要点：工具流产品 UI 不必全自绘，标准侧栏 + `TPaintBox` 主画布即可；拖放宿主用覆盖画布的 `TPanel`，坐标先转世界坐标再吸附；`TListBox` 自绘固定 `ItemHeight`，`AddObject` 存 `idx+1`；`TValueListEditor` 作为检查器时用 `ItemProps.ReadOnly/EditStyle` + `OnGetPickList` + `OnValidate`，值列空间受键列自适应影响；`TPaintBox` 用 `TBitmap` 双缓冲；鼠标交互用状态机；连线用可达性判环 + Kahn 拓扑排序；撤销/重做快照栈；滚轮坐标用 `Mouse.CursorPos` + `ScreenToClient`；ListView 状态列需容纳“运行 62%”；日志 Memo 开 WordWrap；截图状态等 `Timer1` 拿真实尺寸后 FitView。
 
+
+### 29 · 29_CommandPaletteEx — 命令面板与通知中心（Ctrl+K / 模糊搜索 / 通知队列）
+
+- 工程入口：`demos/29_CommandPaletteEx/LCLAdv_29_CommandPalette.lpr`；可执行文件：`bin/LCLAdv_29_CommandPalette.exe`。
+- 涉及的控件：TPanel（浮层卡片）、TListView、TListBox（lbOwnerDrawFixed + OnDrawItem）、TEdit（TextHint + OnKeyDown）、TComboBox、TProgressBar、TStatusBar、TTimer、TButton、TLabel。
+- 界面用途：1280×800 工具流工作台。顶部深色页头 64px（品牌标题 + 副标题 + 绿色快捷键徽标 “Ctrl + K 唤出命令面板”）+ 56px 工具栏（打开命令面板 / 通知队列演示 / 分类筛选下拉 / 重置工作区 / 操作提示）；左 300px 工作台概览（今日执行 12 / 可用命令 29 / 最近命令 4 + 最近一次说明）、最近执行列表（命令 / 时间 2 列，双击重跑）与快捷操作（运行工作流 / 构建发布包 / 发布到站点）；中区 `ListViewCheat` 4 列（快捷键 / 命令 / 分类 / 说明）展示 29 条命令，标题栏显示“当前显示 N / 29 条命令”；右上角浮层 `PanelToast`（360×96：6px 色条 + 标题 + 消息 + 进度条，默认隐藏）；居中浮层 `PanelPalette`（700×470：深色标题栏、搜索框、命中计数、自绘候选表、底部键盘提示，默认隐藏）；底部 3 段状态栏（就绪/分类提示、最近执行、快捷键）。
+- 点击路径：启动即看到 29 条命令速查表与选中“发布到站点”；点击“打开命令面板”或按 Ctrl+K 弹出面板，输入“发布”实时过滤为 4 条，输入“运行”为 7 条，↑/↓ 选择、Enter 执行、Esc 关闭；在速查表用“分类筛选”切到“运行”只剩 5 条，双击任意行执行命令；点击“通知队列演示”或快捷按钮触发右上角通知卡，进度条倒计时结束后自动展示队列下一条；点击“重置工作区”恢复初始最近执行与统计。`--state=1..6` 自动复现对应截图。
+- 实测要点：工具流桌面软件可复用“Ctrl+K 命令面板 + 自绘候选列表 + 右上角队列 Toast”模式：`TPanel + TEdit + lbOwnerDrawFixed 的 TListBox` 足够做出成熟观感；`.lfm` 必须与 `.pas` 成对并确认 `{$R *.lfm}` 存在；`TStatusBar` 记得 `SimplePanel=False` 并排在 alClient 主面板之前；`TPanel` 无 `Layout` 属性；空查询截图时把焦点交给列表让 `TextHint` 保持可见；候选评分覆盖多字段并支持子序列匹配，空查询按最近命令置顶；Toast 队列字符串打包 `#1` 分隔并按 Timer 递减进度条。
+
 ## 设计经验总结
 
 - **设计文件优先**：先在 `.lfm` 写完整控件树与事件名，再写 `.pas`；每个事件对象名必须在 `TForm1` 的 published 字段中同名声明。
@@ -251,3 +260,4 @@
 - **多带工具栏**：类迅雷/浏览器主窗的顶部工具区可用 `TCoolBar` + 多个 `TCoolBand` 混排工具条与内嵌搜索面板；务必在 `FormShow` 触发 `TCoolBar` 的文字度量刷新（`Canvas.Handle` + 轻调 `Font.Height` + 重设 Band.Text），并按可见 Band 总宽不超过客户宽来分配宽度，避免标题重叠与意外换行。
 - **报表与打印**：LazReport 用 `TfrReport` + `.lrf`（`TfrBandView` band + `TfrMemoView` 文本/字段）+ `TfrDBDataSet` 绑定数据集 + `TfrPreview` 内嵌预览，`ExportTo` 可导 HTML 等；本机注意 `TfrReport` 首次创建预热与 `TBufDataset` 字段运行时建。
 - **工具流/节点编辑器**：采用“标准 LCL 侧栏（自绘列表 + TValueListEditor 检查器 + TListView 执行表 + TMemo 日志）+ TPaintBox 自绘画布”的组合；画布用世界/屏幕坐标变换与 `TBitmap` 双缓冲，拖放挂宿主 `TPanel`，鼠标交互用状态机，连线用 BFS 判环 + Kahn 拓扑排序，撤销/重做用快照栈；这比纯自绘整窗更容易维护，也更贴近真实桌面工具。
+- **命令面板与通知中心**：工具流/IDE 类桌面软件可直接复用“Ctrl+K 命令面板（`TPanel` 浮层 + `TEdit.TextHint` + 自绘 `TListBox` 候选）+ 右上角队列 Toast（色条 + 标题 + 消息 + `TProgressBar` 倒计时）”模式；注意 `.lfm` 必须有 `{$R *.lfm}` 才会链接窗体资源，`TPanel` 没有 `Layout` 属性，`TStatusBar` 必须显式 `SimplePanel=False` 且排在 alClient 面板之前，改 `.lfm` 后要 `lazbuild -B` 重编资源。
