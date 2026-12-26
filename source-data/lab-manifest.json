@@ -1,0 +1,609 @@
+{
+  "project": "LCL-UI-Lab",
+  "version": "1.0.0",
+  "toolchain": "Lazarus 4.8 / FPC 3.2.2 Win64",
+  "labs": [
+    {
+      "id": "01",
+      "dir": "01_TreeListEx",
+      "project": "LCLAdv_01_TreeList",
+      "exe": "LCLAdv_01_TreeList.exe",
+      "controls": "TTreeView, TListView, TToolBar, TToolButton, TPopupMenu, TSplitter, TImageList, TStatusBar",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "02",
+      "dir": "02_GridsEx",
+      "project": "LCLAdv_02_Grids",
+      "exe": "LCLAdv_02_Grids.exe",
+      "controls": "TStringGrid, TValueListEditor, THeaderControl, TTrackBar, TProgressBar, TTimer",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "03",
+      "dir": "03_InputsEx",
+      "project": "LCLAdv_03_Inputs",
+      "exe": "LCLAdv_03_Inputs.exe",
+      "controls": "TSpinEdit, TFloatSpinEdit, TUpDown, TDateTimePicker, TCalendar, TDateEdit, TColorBox, TColorListBox, TRadioGroup, TCheckGroup",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "04",
+      "dir": "04_LayoutEx",
+      "project": "LCLAdv_04_Layout",
+      "exe": "LCLAdv_04_Layout.exe",
+      "controls": "TPageControl, TTabSheet, TFlowPanel, TDividerBevel, TTabControl, TNotebook, TPage, TScrollBox, TSplitter",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "05",
+      "dir": "05_VSTEx",
+      "project": "LCLAdv_05_VST",
+      "exe": "LCLAdv_05_VST.exe",
+      "controls": "TLazVirtualStringTree, virtual node data records, checkboxes and lazy child initialization",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "06",
+      "dir": "06_ChartEx",
+      "project": "LCLAdv_06_Chart",
+      "exe": "LCLAdv_06_Chart.exe",
+      "controls": "TChart, TBarSeries, TLineSeries, TPieSeries, TAxis, TLegend, TChartTitle",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "07",
+      "dir": "07_FileFilterEx",
+      "project": "LCLAdv_07_FileFilter",
+      "exe": "LCLAdv_07_FileFilter.exe",
+      "controls": "TShellTreeView, TShellListView, TFilterComboBox, TListBox, TListFilterEdit, TTreeFilterEdit, TListViewFilterEdit",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "08",
+      "dir": "08_BasicsEx",
+      "project": "LCLAdv_08_Basics",
+      "exe": "LCLAdv_08_Basics.exe",
+      "controls": "TEdit, TMaskEdit, TComboBox, TCheckBox, TRadioButton, TProgressBar, TTrackBar, TStringGrid, TColorDialog, TFontDialog, TOpenDialog, TImage",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "09",
+      "dir": "09_SynEditEx",
+      "project": "LCLAdv_09_SynEdit",
+      "exe": "LCLAdv_09_SynEdit.exe",
+      "controls": "TSynEdit, TSynPythonSyn, TSynXMLSyn, TSynGutterLineNumber, TSynGutterMarks",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "10",
+      "dir": "10_MenuActionsEx",
+      "project": "LCLAdv_10_MenuActions",
+      "exe": "LCLAdv_10_MenuActions.exe",
+      "controls": "TMainMenu, TMenuItem, TActionList, TAction, TToolBar, TSynEdit, TStatusBar",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "11",
+      "dir": "11_ListViewTreeEx",
+      "project": "LCLAdv_11_ListViewTree",
+      "exe": "LCLAdv_11_ListViewTree.exe",
+      "controls": "TListView (vsReport / vsList / vsIcon / vsSmallIcon), TTreeView, TImageList, TSplitter",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "12",
+      "dir": "12_SynEditAdvEx",
+      "project": "LCLAdv_12_SynEditAdv",
+      "exe": "LCLAdv_12_SynEditAdv.exe",
+      "controls": "TSynEdit, TSynSearchEngine, TSynBookmarks, TSynGutterLineNumber",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "13",
+      "dir": "13_CustomDrawEx",
+      "project": "LCLAdv_13_CustomDraw",
+      "exe": "LCLAdv_13_CustomDraw.exe",
+      "controls": "TListBox (lbOwnerDrawFixed), TListView (vsReport + OnCustomDrawItem / OnCustomDrawSubItem), TPaintBox, TTimer",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "14",
+      "dir": "14_AnchorDockEx",
+      "project": "LCLAdv_14_AnchorDock",
+      "exe": "LCLAdv_14_AnchorDock.exe",
+      "controls": "TAnchorDockPanel, TAnchorDockPage, four form units (main, tree, properties, editor)",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "15",
+      "dir": "15_DragDropEx",
+      "project": "LCLAdv_15_DragDrop",
+      "exe": "LCLAdv_15_DragDrop.exe",
+      "controls": "TListBox, TTreeView, TDragObject, BeginDrag, OnDragOver, OnDragDrop, MouseDown/MouseMove/MouseUp",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "16",
+      "dir": "16_VirtualListEx",
+      "project": "LCLAdv_16_VirtualList",
+      "exe": "LCLAdv_16_VirtualList.exe",
+      "controls": "TListView (OwnerData=True), OnData, OnDataFind, OnDataStateChange, TStatusBar",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "17",
+      "dir": "17_SynEditFoldEx",
+      "project": "LCLAdv_17_SynEditFold",
+      "exe": "LCLAdv_17_SynEditFold.exe",
+      "controls": "TSynEdit, TSynGutterCodeFolding, TSynJavaScriptSyn, CodeFold API",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "18",
+      "dir": "18_SynEditMultiEx",
+      "project": "LCLAdv_18_SynEditMulti",
+      "exe": "LCLAdv_18_SynEditMulti.exe",
+      "controls": "Two TSynMemo controls, TSynLFMSyn, TSynDiffSyn, TSplitter, independent TSynGutterCodeFolding",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    },
+    {
+      "id": "19",
+      "dir": "19_TreeCustomDrawEx",
+      "project": "LCLAdv_19_TreeCustomDraw",
+      "exe": "LCLAdv_19_TreeCustomDraw.exe",
+      "controls": "TTreeView (OnAdvancedCustomDrawItem / OnCustomDrawArrow), TTreeNode.DisplayRect, TStatusBar",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "docs/screenshots/01_TreeList_1.jpg",
+      "lab": "01",
+      "caption_zh": "初始状态：分类树、资源列表、工具栏与状态栏",
+      "caption_en": "Initial state: category tree, list view, toolbar and status bar"
+    },
+    {
+      "file": "docs/screenshots/01_TreeList_2.jpg",
+      "lab": "01",
+      "caption_zh": "选中“UI 控件”分类并勾选两行记录",
+      "caption_en": "Select the UI Controls category and check two rows"
+    },
+    {
+      "file": "docs/screenshots/01_TreeList_3.jpg",
+      "lab": "01",
+      "caption_zh": "选中“网络”分类并按状态降序排序",
+      "caption_en": "Select the Network category and sort by status descending"
+    },
+    {
+      "file": "docs/screenshots/02_Grids_1.jpg",
+      "lab": "02",
+      "caption_zh": "初始界面：60% 阈值、自绘进度条与配置值列表",
+      "caption_en": "Initial view: 60% threshold, custom-drawn progress bars and value list"
+    },
+    {
+      "file": "docs/screenshots/02_Grids_2.jpg",
+      "lab": "02",
+      "caption_zh": "阈值调到 85% 并选中“代码生成”行",
+      "caption_en": "Raise the threshold to 85% and select the Code Generation row"
+    },
+    {
+      "file": "docs/screenshots/02_Grids_3.jpg",
+      "lab": "02",
+      "caption_zh": "主题改为森林绿、模式改为专家并完成代码生成",
+      "caption_en": "Switch to Forest theme and Expert mode, with Code Generation completed"
+    },
+    {
+      "file": "docs/screenshots/03_Inputs_1.jpg",
+      "lab": "03",
+      "caption_zh": "初始界面：数值、日期、颜色与选项组默认值",
+      "caption_en": "Initial view: default numeric, date, color and option values"
+    },
+    {
+      "file": "docs/screenshots/03_Inputs_2.jpg",
+      "lab": "03",
+      "caption_zh": "状态 2：数量 7、金额 80、评分 66.50、日期 2027-03-08、专家模式",
+      "caption_en": "State 2: quantity 7, amount 80, score 66.50, date 2027-03-08, Expert mode"
+    },
+    {
+      "file": "docs/screenshots/03_Inputs_3.jpg",
+      "lab": "03",
+      "caption_zh": "状态 3：数量 3、金额 40、评分 3.25、日期 2026-06-15、调试模式",
+      "caption_en": "State 3: quantity 3, amount 40, score 3.25, date 2026-06-15, Debug mode"
+    },
+    {
+      "file": "docs/screenshots/04_Layout_1.jpg",
+      "lab": "04",
+      "caption_zh": "PageControl 第 1 页、FlowPanel 自动换行与分割标题",
+      "caption_en": "PageControl page 1 with auto-wrapping FlowPanel and divider bevel"
+    },
+    {
+      "file": "docs/screenshots/04_Layout_2.jpg",
+      "lab": "04",
+      "caption_zh": "第 2 页：TabControl 与 Notebook 同步到“参数”",
+      "caption_en": "Page 2: TabControl and Notebook synchronized to Parameters"
+    },
+    {
+      "file": "docs/screenshots/04_Layout_3.jpg",
+      "lab": "04",
+      "caption_zh": "第 3 页：ScrollBox 缩小滚动并保留右侧分隔面板",
+      "caption_en": "Page 3: resized and scrolled ScrollBox with right-side split panel"
+    },
+    {
+      "file": "docs/screenshots/05_VST_1.jpg",
+      "lab": "05",
+      "caption_zh": "初始界面：四组节点各展开三个子节点",
+      "caption_en": "Initial view: four root nodes with three child nodes each"
+    },
+    {
+      "file": "docs/screenshots/05_VST_2.jpg",
+      "lab": "05",
+      "caption_zh": "勾选 3 项任务并将焦点移到“UI 控件实验”",
+      "caption_en": "Check three tasks and move focus to the UI Controls Lab node"
+    },
+    {
+      "file": "docs/screenshots/05_VST_3.jpg",
+      "lab": "05",
+      "caption_zh": "全部 16 个节点均被勾选",
+      "caption_en": "All 16 nodes checked"
+    },
+    {
+      "file": "docs/screenshots/06_Chart_1.jpg",
+      "lab": "06",
+      "caption_zh": "柱状图与折线图组合的季度趋势",
+      "caption_en": "Quarterly trend shown as a bar and line combo chart"
+    },
+    {
+      "file": "docs/screenshots/06_Chart_2.jpg",
+      "lab": "06",
+      "caption_zh": "饼图展示渠道占比并带百分比标签",
+      "caption_en": "Pie chart of channel share with percentage labels"
+    },
+    {
+      "file": "docs/screenshots/06_Chart_3.jpg",
+      "lab": "06",
+      "caption_zh": "仅柱状图并显示数值标签",
+      "caption_en": "Bar-only chart with numeric value labels"
+    },
+    {
+      "file": "docs/screenshots/07_FileFilter_1.jpg",
+      "lab": "07",
+      "caption_zh": "文件与 Shell 页：目录树、文件清单、掩码与手动列表",
+      "caption_en": "Files and Shell page: directory tree, file list, mask and manual list"
+    },
+    {
+      "file": "docs/screenshots/07_FileFilter_2.jpg",
+      "lab": "07",
+      "caption_zh": "LazControls 实时过滤页：Grid / 图表 / LCL",
+      "caption_en": "LazControls live filter page with Grid / Chart / LCL"
+    },
+    {
+      "file": "docs/screenshots/07_FileFilter_3.jpg",
+      "lab": "07",
+      "caption_zh": "实时过滤页另一组条件：控件 / 过滤 / Laz",
+      "caption_en": "Another live filter condition: Controls / Filter / Laz"
+    },
+    {
+      "file": "docs/screenshots/08_Basics_1.jpg",
+      "lab": "08",
+      "caption_zh": "第 1 页初始状态：文本、掩码、下拉与读数区",
+      "caption_en": "Page 1 initial state: text, mask, combo and readout fields"
+    },
+    {
+      "file": "docs/screenshots/08_Basics_2.jpg",
+      "lab": "08",
+      "caption_zh": "全部输入控件改为状态 2 数值后刷新读数",
+      "caption_en": "Refresh all readouts after applying state 2 values"
+    },
+    {
+      "file": "docs/screenshots/08_Basics_3.jpg",
+      "lab": "08",
+      "caption_zh": "第 2 页：Canvas 图形绘制与图像预览",
+      "caption_en": "Page 2: canvas drawing and image preview"
+    },
+    {
+      "file": "docs/screenshots/09_SynEdit_1.jpg",
+      "lab": "09",
+      "caption_zh": "初始状态：Python 高亮与右侧只读 XML",
+      "caption_en": "Initial state: highlighted Python and read-only XML"
+    },
+    {
+      "file": "docs/screenshots/09_SynEdit_2.jpg",
+      "lab": "09",
+      "caption_zh": "追加注释后行数与字符统计刷新",
+      "caption_en": "Append a comment and refresh line and character counts"
+    },
+    {
+      "file": "docs/screenshots/09_SynEdit_3.jpg",
+      "lab": "09",
+      "caption_zh": "XML 只读面板获得焦点",
+      "caption_en": "The read-only XML pane receives focus"
+    },
+    {
+      "file": "docs/screenshots/10_MenuActions_1.jpg",
+      "lab": "10",
+      "caption_zh": "状态 1：主菜单、工具条、文档区与日志面板",
+      "caption_en": "State 1: main menu, toolbar, document area and log pane"
+    },
+    {
+      "file": "docs/screenshots/10_MenuActions_2.jpg",
+      "lab": "10",
+      "caption_zh": "执行“新建”动作后的文档与历史记录",
+      "caption_en": "Document and history after executing the New action"
+    },
+    {
+      "file": "docs/screenshots/10_MenuActions_3.jpg",
+      "lab": "10",
+      "caption_zh": "执行“显示日志”动作并切换状态",
+      "caption_en": "Execute Show Log and toggle its state"
+    },
+    {
+      "file": "docs/screenshots/11_ListViewTree_1.jpg",
+      "lab": "11",
+      "caption_zh": "状态 1：文档目录的报表视图",
+      "caption_en": "State 1: report view of the document catalog"
+    },
+    {
+      "file": "docs/screenshots/11_ListViewTree_2.jpg",
+      "lab": "11",
+      "caption_zh": "状态 2：数据目录带复选框的多选列表",
+      "caption_en": "State 2: data catalog as a checked multi-select list"
+    },
+    {
+      "file": "docs/screenshots/11_ListViewTree_3.jpg",
+      "lab": "11",
+      "caption_zh": "状态 3：图像目录的大图标视图",
+      "caption_en": "State 3: image catalog in large-icon view"
+    },
+    {
+      "file": "docs/screenshots/12_SynEditAdv_1.jpg",
+      "lab": "12",
+      "caption_zh": "初始：12 行 Python 代码与行号栏",
+      "caption_en": "Initial: 12 lines of Python with line-number gutter"
+    },
+    {
+      "file": "docs/screenshots/12_SynEditAdv_2.jpg",
+      "lab": "12",
+      "caption_zh": "搜索 sample 并选中第 1 处匹配",
+      "caption_en": "Search for sample and select the first match"
+    },
+    {
+      "file": "docs/screenshots/12_SynEditAdv_3.jpg",
+      "lab": "12",
+      "caption_zh": "书签跳转与高亮状态",
+      "caption_en": "Bookmark jump and highlighted state"
+    },
+    {
+      "file": "docs/screenshots/13_CustomDraw_1.jpg",
+      "lab": "13",
+      "caption_zh": "状态 1：自绘任务列表与指标卡",
+      "caption_en": "State 1: custom-drawn task list and metric cards"
+    },
+    {
+      "file": "docs/screenshots/13_CustomDraw_2.jpg",
+      "lab": "13",
+      "caption_zh": "状态 2：切换任务选中并更新指标",
+      "caption_en": "State 2: select another task and update metrics"
+    },
+    {
+      "file": "docs/screenshots/13_CustomDraw_3.jpg",
+      "lab": "13",
+      "caption_zh": "状态 3：筛选并刷新列表",
+      "caption_en": "State 3: filter and refresh the list"
+    },
+    {
+      "file": "docs/screenshots/14_AnchorDock_1.jpg",
+      "lab": "14",
+      "caption_zh": "状态 1：目录树、属性与编辑器三栏停靠",
+      "caption_en": "State 1: three-pane docking with tree, properties and editor"
+    },
+    {
+      "file": "docs/screenshots/14_AnchorDock_2.jpg",
+      "lab": "14",
+      "caption_zh": "状态 2：属性面板获得焦点并高亮数量行",
+      "caption_en": "State 2: property pane focused and count row highlighted"
+    },
+    {
+      "file": "docs/screenshots/14_AnchorDock_3.jpg",
+      "lab": "14",
+      "caption_zh": "状态 3：代码编辑区激活，状态栏显示当前面板",
+      "caption_en": "State 3: code editor active and status bar showing the current pane"
+    },
+    {
+      "file": "docs/screenshots/15_DragDrop_1.jpg",
+      "lab": "15",
+      "caption_zh": "状态 1：三类拖放实验初始界面",
+      "caption_en": "State 1: initial UI for the three drag-drop cases"
+    },
+    {
+      "file": "docs/screenshots/15_DragDrop_2.jpg",
+      "lab": "15",
+      "caption_zh": "状态 2：任务程序化重排并移入已完成",
+      "caption_en": "State 2: scripted task reorder and move to Done"
+    },
+    {
+      "file": "docs/screenshots/15_DragDrop_3.jpg",
+      "lab": "15",
+      "caption_zh": "状态 3：测试组节点改挂到研发组下",
+      "caption_en": "State 3: reparent the Test group under R&D"
+    },
+    {
+      "file": "docs/screenshots/15_DragDrop_4_real.jpg",
+      "lab": "15",
+      "caption_zh": "真实鼠标拖放：三类拖放全部成功",
+      "caption_en": "Real mouse drag: all three drag-drop cases succeeded"
+    },
+    {
+      "file": "docs/screenshots/15_DragDrop_5_real_logtop.jpg",
+      "lab": "15",
+      "caption_zh": "真实鼠标拖放后日志滚回顶部",
+      "caption_en": "Real mouse drag with the log scrolled to the top"
+    },
+    {
+      "file": "docs/screenshots/16_VirtualList_1.jpg",
+      "lab": "16",
+      "caption_zh": "状态 1：初始 50000 条虚拟列表",
+      "caption_en": "State 1: initial 50,000-row virtual list"
+    },
+    {
+      "file": "docs/screenshots/16_VirtualList_2.jpg",
+      "lab": "16",
+      "caption_zh": "状态 2：仅看警告 6250 条，选中序号 24",
+      "caption_en": "State 2: warnings only, 6,250 rows, row 24 selected"
+    },
+    {
+      "file": "docs/screenshots/16_VirtualList_3.jpg",
+      "lab": "16",
+      "caption_zh": "状态 3：跳转序号 40000 并选中",
+      "caption_en": "State 3: jump to index 40000 and select it"
+    },
+    {
+      "file": "docs/screenshots/16_VirtualList_4.jpg",
+      "lab": "16",
+      "caption_zh": "状态 4：倒序浏览首行 050000",
+      "caption_en": "State 4: reverse order starting at 050000"
+    },
+    {
+      "file": "docs/screenshots/17_SynEditFold_1.jpg",
+      "lab": "17",
+      "caption_zh": "状态 1：全部展开，JS 折叠槽显示 [-] ",
+      "caption_en": "State 1: fully expanded with JS folding gutter [-]"
+    },
+    {
+      "file": "docs/screenshots/17_SynEditFold_2.jpg",
+      "lab": "17",
+      "caption_zh": "状态 2：FoldAll(0) 全部折叠，FoldState 13",
+      "caption_en": "State 2: FoldAll(0), everything folded, FoldState 13"
+    },
+    {
+      "file": "docs/screenshots/17_SynEditFold_3.jpg",
+      "lab": "17",
+      "caption_zh": "状态 3：折叠第 4 行 loadConfig，行号 4→15",
+      "caption_en": "State 3: fold line 4 loadConfig, line numbers 4→15"
+    },
+    {
+      "file": "docs/screenshots/17_SynEditFold_4.jpg",
+      "lab": "17",
+      "caption_zh": "状态 4：折叠第 17 行 for 块，行号 17→24",
+      "caption_en": "State 4: fold line 17 for block, line numbers 17→24"
+    },
+    {
+      "file": "docs/screenshots/18_SynEditMulti_1.jpg",
+      "lab": "18",
+      "caption_zh": "状态 1：LFM 与 Diff 双栏全展开，折叠槽可见",
+      "caption_en": "State 1: LFM and Diff panes expanded with folding gutter visible"
+    },
+    {
+      "file": "docs/screenshots/18_SynEditMulti_2.jpg",
+      "lab": "18",
+      "caption_zh": "状态 2：LFM 第 7 行 PanelTop 折叠，隐藏 8-20 行",
+      "caption_en": "State 2: fold line 7 PanelTop in LFM, hiding lines 8-20"
+    },
+    {
+      "file": "docs/screenshots/18_SynEditMulti_3.jpg",
+      "lab": "18",
+      "caption_zh": "状态 3：Diff 第 5 行 hunk 折叠，隐藏 6-16 行",
+      "caption_en": "State 3: fold line 5 hunk in Diff, hiding lines 6-16"
+    },
+    {
+      "file": "docs/screenshots/18_SynEditMulti_4.jpg",
+      "lab": "18",
+      "caption_zh": "状态 4：LFM 内层第 13 行与 Diff 第 3 行同时折叠",
+      "caption_en": "State 4: fold line 13 in LFM and line 3 in Diff together"
+    },
+    {
+      "file": "docs/screenshots/19_TreeCustomDraw_1.jpg",
+      "lab": "19",
+      "caption_zh": "状态 1：初始交付计划树，总进度 49%、13 个节点",
+      "caption_en": "State 1: initial delivery plan tree at 49% with 13 nodes"
+    },
+    {
+      "file": "docs/screenshots/19_TreeCustomDraw_2.jpg",
+      "lab": "19",
+      "caption_zh": "状态 2：推进一轮，根节点 73%、架构设计 100%",
+      "caption_en": "State 2: after one advance, root 73% and architecture design 100%"
+    },
+    {
+      "file": "docs/screenshots/19_TreeCustomDraw_3.jpg",
+      "lab": "19",
+      "caption_zh": "状态 3：全部任务完成 100%，满进度条与绿色徽章",
+      "caption_en": "State 3: all tasks complete at 100% with full progress bars and green chips"
+    }
+  ]
+}
