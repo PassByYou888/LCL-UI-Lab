@@ -212,6 +212,14 @@
 - 点击路径：启动后看 24 小时全景；点击“定位 CPU 峰值”视口缩放到 11..19 小时并在 15 小时 88% 画红菱形；点击“隐藏 / 显示 内存曲线”切换 `FSeriesMem.Active`；点击“导出 BMP 并预览”生成 `chart25_export.bmp` 并加载到左侧 `TImage`；点击“清除选中点”移除红菱形；在图中左键单击曲线数据点可写入日志与状态栏；Shift+左键拖拽框选缩放，Ctrl+左键拖拽平移。`--state=1..5` 自动复现前五个状态。
 - 实测要点：`TDataPointClickTool` 必须在 `.lfm` 显式 `Shift = [ssLeft]`；程序化视口缩放用 `Chart1.LogicalExtent := DoubleRect(...)` 而不是 `Axis.Range`；`TChart.SaveToBitmapFile` 导出位图；点击工具中 `TDataPointTool(ATool).PointIndex` 与 `TChartSeries(Series).XValue/YValue` 取数据；`TLineSeries.ShowInLegend=False` 可让辅助标记点不进图例。
 
+### 26 · 26_CoolBarEx — TCoolBar 多带工具栏
+
+- 工程入口：`demos/26_CoolBarEx/LCLAdv_26_CoolBar.lpr`；可执行文件：`bin/LCLAdv_26_CoolBar.exe`。
+- 涉及的控件：TCoolBar、TCoolBand、TToolBar、TToolButton、TPanel、TEdit、TComboBox、TListView、TSpinEdit、TSplitter、TStatusBar、TImageList、TTimer。
+- 界面用途：类下载器主窗。顶部 `TCoolBar` 三个带同排：快捷操作（新建任务/开始/暂停工具条）、搜索与筛选（内嵌搜索框、类型下拉、结果计数）、视图（刷新列表/重置筛选）；左侧 310px 控制面板（隐藏/显示搜索带、隐藏/显示带标题、主题/经典外观、抓手样式下拉、抓手宽度 SpinEdit、固定带顺序 CheckBox、操作日志 Memo）；右侧 `TListView` 报表视图 6 列任务表；底部 3 段状态栏。
+- 点击路径：启动看三带同排与 7 条任务；点击“隐藏 / 显示 搜索带”验证 `Band[1].Visible` 切换与其余带重排；点击“隐藏 / 显示 带标题”切换 `ShowText`；点击“切换 主题 / 经典外观”切换 `Themed`；在“抓手样式”选择 `gsGripper` 并调整“抓手宽度”实时观察左侧抓手；勾选“固定带顺序”切换 `FixedOrder`；在顶部搜索框输入关键字或在类型下拉选择“视频”实时过滤列表；工具条“新建任务/开始/暂停/刷新列表/重置筛选”写入日志与状态栏。`--state=1..5` 自动复现对应截图。
+- 实测要点：`TCoolBand.Text` 通过 LFM 加载后若未在 Canvas 句柄就绪后重算 `FTextWidth/FTextHeight`，带标题会与带内控件重叠并贴底裁剪；在 `FormShow` 访 `Canvas.Handle`、微调 `Font.Height` 触发 `DoFontChanged` 并重设 Band.Text 可修复。带内顺序为抓取条→图标→标题→控件；三带总宽必须小于客户宽避免换行；`ShowText=False` 同时隐藏带首图标；Band 隐藏会连带隐藏宿主控件并自动重排。 
+
 
 ## 设计经验总结
 
@@ -223,4 +231,5 @@
 - **布局与停靠**：常规页面用 `TPageControl` / `TFlowPanel` / `TScrollBox`；类 IDE 工作区用 `AnchorDocking`。
 - **任务对话框与对话框体系**：系统级确认/警告/进度交互优先 `TTaskDialog`（原生 TaskDialog）：标题用 `Title`、正文用 `Text`、补充说明用 `ExpandedText`、底部提示用 `FooterText`；必须带 Common Controls v6 manifest 才能启用原生外观和命令链接说明，否则会静默回退到 LCL 仿真版本。
 - **图表交互**：`TChart` 只用基础系列不够，交互分析优先在 `.lfm` 声明 `TChartToolset` 并挂 `TDataPointClickTool`（记得 `Shift=[ssLeft]`）、`TDataPointHintTool`、`TZoomDragTool`、`TPanDragTool`；程序化缩放用 `LogicalExtent := DoubleRect(...)`，导出用 `SaveToBitmapFile`；选中的点可用单独 `TLineSeries`（`ShowLines=False`、红色菱形、`ShowInLegend=False`）叠加显示。
+- **多带工具栏**：类迅雷/浏览器主窗的顶部工具区可用 `TCoolBar` + 多个 `TCoolBand` 混排工具条与内嵌搜索面板；务必在 `FormShow` 触发 `TCoolBar` 的文字度量刷新（`Canvas.Handle` + 轻调 `Font.Height` + 重设 Band.Text），并按可见 Band 总宽不超过客户宽来分配宽度，避免标题重叠与意外换行。
 - **报表与打印**：LazReport 用 `TfrReport` + `.lrf`（`TfrBandView` band + `TfrMemoView` 文本/字段）+ `TfrDBDataSet` 绑定数据集 + `TfrPreview` 内嵌预览，`ExportTo` 可导 HTML 等；本机注意 `TfrReport` 首次创建预热与 `TBufDataset` 字段运行时建。

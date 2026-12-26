@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 25 compilable `.lfm + .pas` lab projects and 94 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
+> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 26 compilable `.lfm + .pas` lab projects and 99 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
 
 Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
@@ -11,19 +11,19 @@ Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
 ## What It Does
 
-- Gives Lazarus/FPC developers 25 compilable, editable and copyable LCL advanced-control labs.
+- Gives Lazarus/FPC developers 26 compilable, editable and copyable LCL advanced-control labs.
 - Every lab pairs a real `.lfm` form design file with `.pas` event logic and ships 2-5 real runtime screenshots plus measured findings.
-- Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop.
+- Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop; TTaskDialog and TChartToolset; TCoolBar multi-band toolbars with embedded controls.
 - For Lazarus/FPC desktop UI developers and teams who need UI examples that both humans and AI can pick up and maintain.
 
 ## Quick Start
 
 ```powershell
-# 1. Preview the 25 projects managed by PascalMake
+# 1. Preview the 26 projects managed by PascalMake
 pmmake pmmake.pms --dry-run
 # 2. Generate or correct .lpi files from pmmake.pms
 pmmake pmmake.pms
-# 3. Rebuild all 25 labs in Release mode
+# 3. Rebuild all 26 labs in Release mode
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. Run a lab and switch its screenshot state
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -33,13 +33,13 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 
 ## Repository Layout
 
-- `demos/` — 25 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
-- `docs/screenshots/` — 94 real runtime screenshots.
+- `demos/` — 26 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
+- `docs/screenshots/` — 99 real runtime screenshots.
 - `docs/UI_DESIGN.md` — lab method, purpose, click paths and design lessons.
-- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 25 labs.
+- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 26 labs.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platform boundaries.
 - `source-data/lab-manifest.json` — structured lab and screenshot metadata.
-- `pmmake.pms` — single build source of truth for all 25 projects.
+- `pmmake.pms` — single build source of truth for all 26 projects.
 - `llms.txt` — compact entry point for large language models.
 
 ## Labs at a Glance
@@ -69,13 +69,14 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 - **23 LazReport report bands and embedded preview**: A `.lrf` template (title/header/master data/summary bands) bound to a runtime `TBufDataset` renders into an embedded `TfrPreview`; supports 6/8-row refresh, PageWidth/OnePage zoom and HTML export. Controls: TfrReport, TfrBandView, TfrMemoView, TfrDBDataSet, TfrPreview, TBufDataset, TfrHTMExportFilter. Findings: on this machine the first `TfrReport.Create` can raise OS Code 6 during resource initialization, so pre-create and free one instance after `Application.Initialize`; create `TBufDataset.FieldDefs` at runtime instead of streaming from LFM; `TfrPreview.Zoom` is a percentage; design A4 at 794x1123 (96 dpi). Project: `demos/23_LazReportEx/LCLAdv_23_LazReport.lpr`.
 - **24 TTaskDialog native task dialogs**: six scenarios cover an information prompt with expanded details and footer, warning with verification checkbox, custom command links with captions plus CommandLinkHint descriptions, a radio button task group, an OnTimer-driven progress bar, and SimpleQuery input. Controls: TTaskDialog, TTaskDialogButtons, TTaskDialogProgressBar, TTaskDialogRadioButtonItem, TTimer, TStatusBar. Findings: the executable must embed a Common Controls v6 manifest (`LCLAdv_24_TaskDialog.manifest/.rc/.res`, included via `{$R ...res}` in `.lpr`); otherwise `TaskDialogIndirect(nil,...)` does not return E_INVALIDARG and LCL silently falls back to its emulated task dialog. In native mode command-link descriptions come from `CommandLinkHint`; `tfExpandedByDefault` is the LCL 4.8 name; `SimpleQuery` forces the emulated dialog by design; `OnButtonClicked` uses `(Sender: TObject; AModalResult: TModalResult; var ACanClose: Boolean)` and `OnTimer` uses `(Sender: TObject; TickCount: Cardinal; var Reset: Boolean)`; `Execute(Handle)` takes a parent window handle. Project: `demos/24_TaskDialogEx/LCLAdv_24_TaskDialog.lpr`.
 - **25 TAChart interactive analysis toolset: datapoints, viewport zoom, legend toggle and bitmap export**: 24-hour CPU / memory dual series, a left action panel (overview, locate peak, hide memory, export BMP preview, clear marker), a right `TChart` and a bottom status bar; `TChartToolset` declares `TDataPointClickTool`, `TDataPointHintTool`, `TZoomDragTool` and `TPanDragTool`. Controls: TChart, TLineSeries, TChartToolset, TDataPointClickTool, TDataPointHintTool, TZoomDragTool, TPanDragTool, TImage, TTimer, TStatusBar. Findings: the datapoint click tool must explicitly set `Shift = [ssLeft]`; with the default empty set `OnPointClick` does not fire. Programmatic zoom requires `Chart1.LogicalExtent := DoubleRect(xmin, ymin, xmax, ymax)`; assigning `Axis.Range.Min/Max` does not clip the curves. Hover hints come from `TDataPointHintTool.OnHint`; `TZoomDragTool` uses `Shift=[ssShift, ssLeft]` and `TPanDragTool` uses `[ssCtrl, ssLeft]`; `TChart.SaveToBitmapFile` exports the bitmap for `TImage` preview; `TLineSeries.Active=False` hides a legend series. Project: `demos/25_ChartToolsEx/LCLAdv_25_ChartTools.lpr`.
+- **26 TCoolBar multi-band toolbar: embedded toolbar, search panel and view switcher**: A downloader-style main window with three `TCoolBand` items in one row (Quick Actions, Search and Filter, View) hosting a `TToolBar` (new/start/pause), an embedded `TEdit + TComboBox` search panel and a view toolbar; the left panel controls hiding the search band, ShowText, themed/classic look, grabber style/width and fixed order, while the right `TListView` filters 7 mock tasks live. Controls: TCoolBar, TCoolBand, TToolBar, TToolButton, TPanel, TEdit, TComboBox, TListView, TSpinEdit, TSplitter, TStatusBar, TImageList, TTimer. Findings: when `TCoolBand.Text` is streamed from LFM before the `Canvas` handle is allocated, `DoFontChanged` returns early and leaves `FTextWidth/FTextHeight` at 0, which shows up as band captions overlapping embedded controls and clipped at the bottom; in `FormShow`, touch `CoolBar1.Canvas.Handle`, nudge `Font.Height` to trigger `DoFontChanged`, and reassign each band Text to restore layout. With `ShowText=True` the band paints grabber, icon, caption, then control, so band width must fit both caption and control, and the sum of visible band widths must stay below the client width or bands wrap. `Band.Visible=False` hides a band and reflows the rest; `ShowText=False` also hides band header icons; `GrabStyle/GrabWidth/Themed/FixedOrder` all switch at runtime. Project: `demos/26_CoolBarEx/LCLAdv_26_CoolBar.lpr`.
 
 ## Build and Verification
 
-- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=25 dproj=0 lpi=25 failed=0 warnings=0`, exit code 0.
-- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=25 buildfailed=0`, exit code 0.
-- UI compliance: all 25 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
-- Screenshots: 94 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=26 dproj=0 lpi=26 failed=0 warnings=0`, exit code 0.
+- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=26 buildfailed=0`, exit code 0.
+- UI compliance: all 26 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
+- Screenshots: 99 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
 - Not verified: Linux / macOS / Delphi, high-DPI and multi-monitor regression. See `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## License
@@ -92,15 +93,15 @@ MIT. See [`LICENSE`](LICENSE). Third-party LCL package notes: [`THIRD_PARTY_NOTI
 ## Technology Systems
 
 - Language and framework: Object Pascal (`{$mode objfpc}`), Lazarus 4.8 LCL, FPC 3.2.2.
-- Structure: 25 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
-- Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop; function plotting and expression parsing.
+- Structure: 26 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
+- Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop; function plotting and expression parsing; TCoolBar multi-band toolbars with embedded controls.
 - Notes: `docs/EXPERIMENTS.md`, `docs/UI_DESIGN.md`, `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## Code Statistics
 
-- Source and project files: 31 `.pas`, 25 `.lpr`, 31 `.lfm`, 25 `.lpi`, 1 `.pms`, plus the `.manifest`, `.rc` and `.res` resources for lab 24.
-- Lines: about 8783 lines of Pascal code (`.pas` + `.lpr`), about 5267 lines of `.lfm` design files, about 19000 lines of controlled text in total.
-- Screenshots: 94 real runtime window JPGs under `docs/screenshots/`.
+- Source and project files: 32 `.pas`, 26 `.lpr`, 32 `.lfm`, 26 `.lpi`, 1 `.pms`, plus the `.manifest`, `.rc` and `.res` resources for lab 24.
+- Lines: about 9208 lines of Pascal code (`.pas` + `.lpr`), about 5678 lines of `.lfm` design files, about 20000 lines of controlled text in total.
+- Screenshots: 99 real runtime window JPGs under `docs/screenshots/`.
 
 ## Hypothetical AI Regeneration Cost Estimate
 
@@ -587,6 +588,31 @@ State 5: selected point and red diamond marker cleared while the zoomed viewport
 Real mouse click on the curve peak: `TDataPointClickTool` hits "CPU 利用率(%) 第 15 小时 = 88%" and logs it in the memo and status bar (`tools/realclick25.py`).
 
 ![Real mouse click on the curve peak](docs/screenshots/25_ChartTools_6_realclick.jpg)
+
+
+### Lab 26: TCoolBar multi-band toolbar / embedded search panel / live band reflow
+
+Project: `demos/26_CoolBarEx/LCLAdv_26_CoolBar.lpr`; executable `bin/LCLAdv_26_CoolBar.exe`.
+
+State 1: three `TCoolBand` items in one row — Quick Actions (toolbar), Search and Filter (embedded edit/combo/count), View (refresh/reset filter) — with themed look, `gsDouble` grabber and `ShowText=True` (`--state=1`).
+
+![State 1: three TCoolBar bands in one row](docs/screenshots/26_CoolBar_1.jpg)
+
+State 2: `Band[1].Visible=False` hides the search band and the remaining bands reflow automatically (`--state=2`).
+
+![State 2: search band hidden with automatic reflow](docs/screenshots/26_CoolBar_2.jpg)
+
+State 3: `ShowText=False` hides band captions and header icons so embedded controls shift left (`--state=3`).
+
+![State 3: band captions turned off](docs/screenshots/26_CoolBar_3.jpg)
+
+State 4: classic look (`Themed=False`) with `gsGripper` grabber and `GrabWidth=14` (`--state=4`).
+
+![State 4: classic look and grabber width](docs/screenshots/26_CoolBar_4.jpg)
+
+State 5: type filter set to Video narrows the task list to 2 items with a synchronized count (`--state=5`).
+
+![State 5: Video type filter](docs/screenshots/26_CoolBar_5.jpg)
 
 
 ## About the Author

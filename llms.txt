@@ -1,7 +1,7 @@
 # LCL-UI-Lab
 
 ## Summary
-A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 25 standalone `.lfm + .pas` experiments and 94 real runtime screenshots. It documents advanced LCL controls, events, properties and pitfalls for Windows x64 desktop UI work.
+A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 26 standalone `.lfm + .pas` experiments and 99 real runtime screenshots. It documents advanced LCL controls, events, properties and pitfalls for Windows x64 desktop UI work.
 
 ## Key facts
 - Language: Object Pascal (Lazarus 4.8 / FPC 3.2.2, LCL, objfpc mode).
@@ -9,7 +9,7 @@ A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 25 standalone `.lfm
 - Mirror: https://gitee.com/passbyyou888/lcl-ui-lab
 - Project page: https://zpascal.net/project.html?id=lcl-ui-lab
 - License: MIT.
-- Verification: 25/25 LPI projects built on Windows x64 with pmmake; 94 runtime screenshots reviewed. Linux/macOS not verified.
+- Verification: 26/26 LPI projects built on Windows x64 with pmmake; 99 runtime screenshots reviewed. Linux/macOS not verified.
 
 ## Quick start
 1. Install Lazarus 4.8 or newer with the bundled packages SynEdit, LazControls, AnchorDocking, DateTimeCtrls, TAChart, lazreport, laz.virtualtreeview_package and lazplotfunction.
@@ -44,14 +44,15 @@ A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 25 standalone `.lfm
 - 24 24_TaskDialogEx: TTaskDialog native task dialogs, command links, verification checkbox, radio tasks, OnTimer progress bar and SimpleQuery emulated fallback (TTaskDialog, TTaskDialogButtons, TTaskDialogProgressBar, TTaskDialogRadioButtonItem, TTimer, TStatusBar)
 - 23 23_LazReportEx: LazReport report bands, embedded TfrPreview and HTML export (TfrReport, TfrBandView, TfrMemoView, TfrDBDataSet, TfrPreview, TBufDataset, TfrHTMExportFilter)
 - 25 25_ChartToolsEx: TAChart interactive analysis toolset: datapoint click/hint, viewport zoom, legend series toggle and bitmap export (TChart, TLineSeries, TChartToolset, TDataPointClickTool, TDataPointHintTool, TZoomDragTool, TPanDragTool, TImage, TStatusBar)
+- 26 26_CoolBarEx: TCoolBar multi-band toolbar with embedded toolbar and search panel, ShowText/GrabStyle/GrabWidth/Themed switching and live band reflow (TCoolBar, TCoolBand, TToolBar, TToolButton, TPanel, TEdit, TComboBox, TListView, TSpinEdit, TStatusBar, TImageList, TTimer)
 
 ## Repository layout
-- `demos/` — 25 lab projects and SampleFiles.
-- `docs/screenshots/` — 94 runtime JPG screenshots.
+- `demos/` — 26 lab projects and SampleFiles.
+- `docs/screenshots/` — 99 runtime JPG screenshots.
 - `docs/UI_DESIGN.md` — design methodology, purpose and click paths.
 - `docs/EXPERIMENTS.md` — per-experiment controls and findings.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platforms.
-- `pmmake.pms` — PascalMake source of truth for all 25 projects.
+- `pmmake.pms` — PascalMake source of truth for all 26 projects.
 
 ## Limits
 - Windows x64 only was built and run; Linux/macOS and Delphi are not verified.

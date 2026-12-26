@@ -1,0 +1,411 @@
+object Form1: TForm1
+  Left = 220
+  Top = 100
+  Width = 1180
+  Height = 780
+  Caption = 'LCL 高级控件实验 26 - TCoolBar 多带工具栏'
+  ClientHeight = 780
+  ClientWidth = 1180
+  Color = clBtnFace
+  Font.Height = -15
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object CoolBar1: TCoolBar
+    Left = 0
+    Height = 62
+    Top = 0
+    Width = 1180
+    Align = alTop
+    AutoSize = True
+    BandBorderStyle = bsSingle
+    BandMaximize = bmClick
+    Bands = <
+      item
+        Control = ToolBarBrand
+        FixedSize = True
+        ImageIndex = 0
+        MinHeight = 28
+        Text = '快捷操作'
+        Width = 398
+      end
+      item
+        Control = PanelSearch
+        Break = False
+        FixedSize = False
+        ImageIndex = 1
+        MinHeight = 28
+        Text = '搜索与筛选'
+        Width = 472
+      end
+      item
+        Control = ToolBarView
+        Break = False
+        FixedSize = True
+        ImageIndex = 3
+        MinHeight = 28
+        Text = '视图'
+        Width = 280
+      end>
+    GrabStyle = gsDouble
+    GrabWidth = 10
+    Images = ImageList1
+    ImagesWidth = 24
+    ShowText = True
+    Themed = True
+    OnChange = CoolBar1Change
+    object ToolBarBrand: TToolBar
+      Left = 28
+      Height = 26
+      Top = 24
+      Width = 280
+      Align = alNone
+      AutoSize = True
+      ButtonHeight = 26
+      ButtonWidth = 84
+      Caption = 'ToolBarBrand'
+      EdgeBorders = []
+      EdgeInner = esNone
+      EdgeOuter = esNone
+      Flat = True
+      Indent = 0
+      List = True
+      ShowCaptions = True
+      TabOrder = 0
+      object BtnNew: TToolButton
+        Left = 0
+        Top = 0
+        ImageIndex = 0
+        Caption = '新建任务'
+        OnClick = BtnNewClick
+      end
+      object BtnStart: TToolButton
+        Left = 84
+        Top = 0
+        ImageIndex = 1
+        Caption = '开始'
+        OnClick = BtnStartClick
+      end
+      object BtnPause: TToolButton
+        Left = 168
+        Top = 0
+        ImageIndex = 2
+        Caption = '暂停'
+        OnClick = BtnPauseClick
+      end
+    end
+    object PanelSearch: TPanel
+      Left = 420
+      Height = 26
+      Top = 24
+      Width = 410
+      AutoSize = True
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 1
+      object LabelSearch: TLabel
+        Left = 4
+        Height = 21
+        Top = 2
+        Width = 34
+        Caption = '搜索'
+        ParentColor = False
+      end
+      object EditSearch: TEdit
+        Left = 42
+        Height = 25
+        Top = 0
+        Width = 134
+        OnChange = EditSearchChange
+        TabOrder = 0
+        TextHint = '任务名称或类型'
+      end
+      object ComboFilter: TComboBox
+        Left = 180
+        Height = 25
+        Top = 1
+        Width = 100
+        ItemIndex = 0
+        Items.Strings = (
+          '全部类型'
+          '视频'
+          '归档'
+          '文档'
+          '安装包')
+        OnChange = ComboFilterChange
+        Style = csDropDownList
+        TabOrder = 1
+        Text = '全部类型'
+      end
+      object LabelCount: TLabel
+        Left = 286
+        Height = 21
+        Top = 2
+        Width = 42
+        Caption = '7 项'
+        Font.Color = 6710886
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+    object ToolBarView: TToolBar
+      Left = 864
+      Height = 26
+      Top = 24
+      Width = 190
+      Align = alNone
+      AutoSize = True
+      ButtonHeight = 26
+      ButtonWidth = 84
+      Caption = 'ToolBarView'
+      EdgeBorders = []
+      EdgeInner = esNone
+      EdgeOuter = esNone
+      Flat = True
+      Indent = 0
+      List = True
+      ShowCaptions = True
+      TabOrder = 2
+      object BtnRefresh: TToolButton
+        Left = 0
+        Top = 0
+        ImageIndex = 4
+        Caption = '刷新列表'
+        OnClick = BtnRefreshClick
+      end
+      object BtnResetFilter: TToolButton
+        Left = 84
+        Top = 0
+        ImageIndex = 3
+        Caption = '重置筛选'
+        OnClick = BtnResetFilterClick
+      end
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 30
+    Top = 750
+    Width = 1180
+    Align = alBottom
+    Panels = <
+      item
+        Width = 480
+      end
+      item
+        Width = 480
+      end
+      item
+        Width = 180
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+  object PanelBody: TPanel
+    Left = 0
+    Height = 688
+    Top = 62
+    Width = 1180
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 1
+    object PanelLeft: TPanel
+      Left = 0
+      Height = 688
+      Top = 0
+      Width = 310
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 0
+      object LabelPanelTitle: TLabel
+        Left = 18
+        Height = 28
+        Top = 14
+        Width = 250
+        Caption = 'TCoolBar 控制面板'
+        Font.Height = -19
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object LabelPanelSub: TLabel
+        Left = 18
+        Height = 40
+        Top = 46
+        Width = 274
+        AutoSize = False
+        Caption = 'TCoolBar 把多个工具带放在同一行；拖动左侧抓手可重排带，点击带标题可最大化。'
+        Font.Color = 6710886
+        ParentColor = False
+        ParentFont = False
+        WordWrap = True
+      end
+      object BtnToggleSearch: TButton
+        Left = 18
+        Height = 34
+        Top = 96
+        Width = 274
+        Caption = '隐藏 / 显示 搜索带'
+        OnClick = BtnToggleSearchClick
+        TabOrder = 0
+      end
+      object BtnToggleText: TButton
+        Left = 18
+        Height = 34
+        Top = 136
+        Width = 274
+        Caption = '隐藏 / 显示 带标题'
+        OnClick = BtnToggleTextClick
+        TabOrder = 1
+      end
+      object BtnToggleTheme: TButton
+        Left = 18
+        Height = 34
+        Top = 176
+        Width = 274
+        Caption = '切换 主题 / 经典外观'
+        OnClick = BtnToggleThemeClick
+        TabOrder = 2
+      end
+      object LabelGrab: TLabel
+        Left = 18
+        Height = 21
+        Top = 226
+        Width = 90
+        Caption = '抓手样式'
+        ParentColor = False
+      end
+      object ComboGrab: TComboBox
+        Left = 114
+        Height = 25
+        Top = 222
+        Width = 178
+        ItemIndex = 1
+        Items.Strings = (
+          'gsSimple'
+          'gsDouble'
+          'gsHorLines'
+          'gsVerLines'
+          'gsGripper'
+          'gsButton')
+        OnChange = ComboGrabChange
+        Style = csDropDownList
+        TabOrder = 3
+        Text = 'gsDouble'
+      end
+      object LabelWidth: TLabel
+        Left = 18
+        Height = 21
+        Top = 262
+        Width = 90
+        Caption = '抓手宽度'
+        ParentColor = False
+      end
+      object SpinWidth: TSpinEdit
+        Left = 114
+        Height = 25
+        Top = 258
+        Width = 90
+        MinValue = 4
+        MaxValue = 24
+        OnChange = SpinWidthChange
+        TabOrder = 4
+        Value = 10
+      end
+      object ChkFixedOrder: TCheckBox
+        Left = 18
+        Height = 21
+        Top = 298
+        Width = 274
+        Caption = '固定带顺序（FixedOrder）'
+        OnChange = ChkFixedOrderChange
+        TabOrder = 5
+      end
+      object LabelLog: TLabel
+        Left = 18
+        Height = 21
+        Top = 338
+        Width = 90
+        Caption = '操作日志'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object LogMemo: TMemo
+        Left = 18
+        Height = 290
+        Top = 366
+        Width = 274
+        Font.Height = -13
+        Font.Name = 'Consolas'
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssVertical
+        TabOrder = 6
+      end
+    end
+    object Splitter1: TSplitter
+      Left = 310
+      Height = 688
+      Top = 0
+      Width = 4
+      Beveled = True
+    end
+    object ListView1: TListView
+      Left = 314
+      Height = 688
+      Top = 0
+      Width = 866
+      Align = alClient
+      Columns = <
+        item
+          Caption = '任务名称'
+          Width = 280
+        end
+        item
+          Caption = '类型'
+          Width = 80
+        end
+        item
+          Caption = '大小'
+          Width = 90
+        end
+        item
+          Caption = '状态'
+          Width = 100
+        end
+        item
+          Caption = '进度'
+          Width = 80
+        end
+        item
+          Caption = '修改时间'
+          Width = 150
+        end>
+      Checkboxes = True
+      GridLines = True
+      RowSelect = True
+      SmallImages = ImageList1
+      TabOrder = 0
+      ViewStyle = vsReport
+      OnSelectItem = ListView1SelectItem
+    end
+  end
+  object ImageList1: TImageList
+    Height = 24
+    Width = 24
+    Left = 24
+    Top = 16
+  end
+  object Timer1: TTimer
+    Enabled = False
+    Interval = 500
+    OnTimer = Timer1Timer
+    Left = 88
+    Top = 16
+  end
+end

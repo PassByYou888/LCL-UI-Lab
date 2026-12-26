@@ -1,6 +1,6 @@
 {
   "project": "LCL-UI-Lab",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "toolchain": "Lazarus 4.8 / FPC 3.2.2 Win64",
   "labs": [
     {
@@ -311,6 +311,20 @@
         "--state=4",
         "--state=5",
         "--state=6"
+      ]
+    },
+    {
+      "id": "26",
+      "dir": "26_CoolBarEx",
+      "project": "LCLAdv_26_CoolBar",
+      "exe": "LCLAdv_26_CoolBar.exe",
+      "controls": "TCoolBar, TCoolBand, TToolBar, TToolButton, TPanel, TEdit, TComboBox, TListView, TSpinEdit, TSplitter, TStatusBar, TImageList, TTimer",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3",
+        "--state=4",
+        "--state=5"
       ]
     }
   ],
@@ -878,6 +892,36 @@
       "lab": "25",
       "caption_zh": "真实鼠标单击曲线峰值：数据点工具命中第 15 小时 88% 并写入日志",
       "caption_en": "Real mouse click on the curve peak: datapoint tool hit hour 15 at 88% and logged it"
+    },
+    {
+      "file": "docs/screenshots/26_CoolBar_1.jpg",
+      "lab": "26",
+      "caption_zh": "状态 1：默认三带同排（快捷操作 / 搜索与筛选 / 视图），主题外观 + gsDouble 抓手 + ShowText=True",
+      "caption_en": "State 1: default three bands in one row (Quick Actions / Search and Filter / View) with themed look, gsDouble grabber and ShowText=True"
+    },
+    {
+      "file": "docs/screenshots/26_CoolBar_2.jpg",
+      "lab": "26",
+      "caption_zh": "状态 2：隐藏搜索带（Band[1].Visible=False），其余带自动前移重排",
+      "caption_en": "State 2: search band hidden via Band[1].Visible=False, remaining bands reflow automatically"
+    },
+    {
+      "file": "docs/screenshots/26_CoolBar_3.jpg",
+      "lab": "26",
+      "caption_zh": "状态 3：关闭 ShowText，带标题与带首图标隐藏、带内控件左移",
+      "caption_en": "State 3: ShowText turned off, band captions and header icons hidden while controls shift left"
+    },
+    {
+      "file": "docs/screenshots/26_CoolBar_4.jpg",
+      "lab": "26",
+      "caption_zh": "状态 4：经典外观（Themed=False）+ gsGripper 抓手 + GrabWidth=14",
+      "caption_en": "State 4: classic look (Themed=False), gsGripper grabber style and GrabWidth=14"
+    },
+    {
+      "file": "docs/screenshots/26_CoolBar_5.jpg",
+      "lab": "26",
+      "caption_zh": "状态 5：类型筛选选择“视频”，任务列表过滤为 2 项且计数同步",
+      "caption_en": "State 5: type filter set to Video, task list narrowed to 2 items with synchronized count"
     }
   ]
 }

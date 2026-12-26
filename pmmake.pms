@@ -184,3 +184,9 @@ project LCLAdv_25_ChartTools begin
   requires = 'TAChartLazarusPkg';
   intdir = '..\..\Temp\dcu\25_ChartToolsEx';
 end;
+
+project LCLAdv_26_CoolBar begin
+  source = 'demos\26_CoolBarEx\LCLAdv_26_CoolBar.lpr';
+  unit = 'demos\26_CoolBarEx\Unit1.pas';
+  intdir = '..\..\Temp\dcu\26_CoolBarEx';
+end;
