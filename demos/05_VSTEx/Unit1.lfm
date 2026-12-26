@@ -1,0 +1,124 @@
+object Form1: TForm1
+  Left = 300
+  Top = 200
+  Width = 960
+  Height = 640
+  Caption = 'LCL 高级控件实验 05 - VirtualTreeView（懒加载多列树）'
+  ClientHeight = 640
+  ClientWidth = 960
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object LabelIntro: TLabel
+    Left = 16
+    Height = 44
+    Top = 8
+    Width = 928
+    AutoSize = False
+    Caption = 'TLazVirtualStringTree：节点按需初始化（OnInitNode + OnInitChildren），多列文本由 OnGetText 从节点数据实时提取，支持复选框与多选。'
+    WordWrap = True
+  end
+  object VirtualStringTree1: TLazVirtualStringTree
+    Left = 16
+    Height = 480
+    Top = 60
+    Width = 928
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    CheckImageKind = ckDarkTick
+    DefaultNodeHeight = 32
+    DefaultText = 'Node'
+    Header.AutoSizeIndex = 0
+    Header.Height = 32
+    Header.Options = [hoColumnResize, hoDblClickResize, hoDrag, hoShowHint, hoShowSortGlyphs, hoVisible]
+    Header.Columns = <
+      item
+        Position = 0
+        Text = '任务 / 阶段'
+        Width = 360
+      end
+      item
+        Position = 1
+        Text = '类型'
+        Width = 150
+      end
+      item
+        Alignment = taCenter
+        Position = 2
+        Text = '子项数'
+        Width = 100
+      end>
+    TreeOptions.MiscOptions = [toCheckSupport, toToggleOnDblClick, toWheelPanning, toFullRowDrag]
+    TreeOptions.SelectionOptions = [toFullRowSelect, toExtendedFocus]
+    TreeOptions.AutoOptions = [toAutoTristateTracking, toAutoDropExpand, toAutoScrollOnExpand]
+    OnChecking = VirtualStringTree1Checking
+    OnChecked = VirtualStringTree1Checked
+    OnFocusChanged = VirtualStringTree1FocusChanged
+    OnGetText = VirtualStringTree1GetText
+    OnInitChildren = VirtualStringTree1InitChildren
+    OnInitNode = VirtualStringTree1InitNode
+  end
+  object BtnExpandAll: TButton
+    Left = 16
+    Height = 34
+    Top = 554
+    Width = 110
+    Caption = '全部展开'
+    OnClick = BtnExpandAllClick
+  end
+  object BtnCollapseAll: TButton
+    Left = 134
+    Height = 34
+    Top = 554
+    Width = 110
+    Caption = '全部折叠'
+    OnClick = BtnCollapseAllClick
+  end
+  object BtnCheckAll: TButton
+    Left = 252
+    Height = 34
+    Top = 554
+    Width = 110
+    Caption = '全部勾选'
+    OnClick = BtnCheckAllClick
+  end
+  object BtnClearChecks: TButton
+    Left = 370
+    Height = 34
+    Top = 554
+    Width = 110
+    Caption = '清空勾选'
+    OnClick = BtnClearChecksClick
+  end
+  object LabelHint: TLabel
+    Left = 500
+    Height = 24
+    Top = 560
+    Width = 440
+    Alignment = taRightJustify
+    Anchors = [akTop, akRight]
+    AutoSize = False
+    Caption = '提示：点击复选框可实时更新状态栏计数'
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 30
+    Top = 610
+    Width = 960
+    Align = alBottom
+    Panels = <
+      item
+        Width = 200
+      end
+      item
+        Width = 260
+      end
+      item
+        Width = 470
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end

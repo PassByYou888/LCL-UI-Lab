@@ -1,0 +1,139 @@
+object Form1: TForm1
+  Left = 180
+  Top = 100
+  Width = 1080
+  Height = 740
+  Caption = 'LCL 控件普查实验 09 - SynEdit 代码编辑控件'
+  ClientHeight = 740
+  ClientWidth = 1080
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object LabelLeft: TLabel
+    Left = 12
+    Height = 26
+    Top = 8
+    Width = 640
+    AutoSize = False
+    Caption = 'TSynMemo + TSynPythonSyn：可编辑，带行号与 Python 语法高亮'
+  end
+  object SynMemo1: TSynMemo
+    Left = 12
+    Height = 610
+    Top = 38
+    Width = 640
+    RightEdge = 0
+    ScrollBars = ssBoth
+    TabWidth = 2
+    WantTabs = True
+    Anchors = [akTop, akLeft, akBottom]
+    TabOrder = 0
+    Lines.Strings = (
+      '# LCL SynEdit Python 高亮演示'
+      'class App:'
+      '    def __init__(self, name):'
+      '        self.name = name'
+      '        self.count = 0'
+      ''
+      '    def inc_count(self):'
+      '        self.count += 1'
+      '        return self.count'
+      ''
+      'def main():'
+      '    app = App("SynEdit")'
+      '    for i in range(3):'
+      '        print(app.inc_count(), app.name)'
+      ''
+      'if __name__ == "__main__":'
+      '    main()')
+    OnChange = SynMemo1Change
+    OnStatusChange = SynMemo1StatusChange
+  end
+  object LabelRight: TLabel
+    Left = 668
+    Height = 26
+    Top = 8
+    Width = 400
+    AutoSize = False
+    Caption = 'TSynMemo 只读 + TSynXMLSyn：XML 语法高亮'
+  end
+  object SynMemo2: TSynMemo
+    Left = 668
+    Height = 300
+    Top = 38
+    Width = 400
+    Color = clWhite
+    ReadOnly = True
+    RightEdge = 0
+    ScrollBars = ssBoth
+    TabWidth = 2
+    Anchors = [akTop, akLeft, akRight]
+    TabOrder = 1
+    Lines.Strings = (
+      '<?xml version="1.0"?>'
+      '<controls>'
+      '  <control name="TSynEdit" kind="editor">'
+      '    <property name="Gutter">line numbers</property>'
+      '    <property name="Highlighter">SynPythonSyn</property>'
+      '  </control>'
+      '  <control name="TSynMemo" kind="memo">'
+      '    <property name="ReadOnly">True</property>'
+      '  </control>'
+      '</controls>')
+  end
+  object MemoInfo: TMemo
+    Left = 668
+    Height = 348
+    Top = 350
+    Width = 400
+    Anchors = [akTop, akLeft, akRight]
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 2
+  end
+  object BtnAnalyze: TButton
+    Left = 12
+    Height = 36
+    Top = 662
+    Width = 180
+    Caption = '统计代码行'
+    TabOrder = 3
+    OnClick = BtnAnalyzeClick
+  end
+  object BtnInsert: TButton
+    Left = 204
+    Height = 36
+    Top = 662
+    Width = 180
+    Caption = '插入注释行'
+    TabOrder = 4
+    OnClick = BtnInsertClick
+  end
+  object LabelLines: TLabel
+    Left = 400
+    Height = 28
+    Top = 666
+    Width = 660
+    AutoSize = False
+    Caption = '行数：0'
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 712
+    Width = 1080
+    Align = alBottom
+    Panels = <
+      item
+        Width = 380
+      end
+      item
+        Width = 680
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end

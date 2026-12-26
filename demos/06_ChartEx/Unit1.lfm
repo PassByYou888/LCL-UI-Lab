@@ -1,0 +1,122 @@
+object Form1: TForm1
+  Left = 300
+  Top = 200
+  Width = 960
+  Height = 640
+  Caption = 'LCL 高级控件实验 06 - TAChart（柱状 + 折线 + 饼图）'
+  ClientHeight = 640
+  ClientWidth = 960
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PageControl1: TPageControl
+    Left = 16
+    Height = 520
+    Top = 12
+    Width = 928
+    ActivePage = TabSheet1
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    TabOrder = 0
+    object TabSheet1: TTabSheet
+      Caption = '趋势与柱状'
+      object Chart1: TChart
+        Left = 0
+        Height = 490
+        Top = 0
+        Width = 920
+        AntialiasingMode = amOn
+        BackColor = clWhite
+        AxisList = <
+          item
+            Grid.Color = clSilver
+            Marks.LabelBrush.Style = bsClear
+            Minors = <>
+            Title.Visible = True
+            Title.LabelBrush.Style = bsClear
+          end
+          item
+            Grid.Color = clSilver
+            Alignment = calBottom
+            Marks.LabelBrush.Style = bsClear
+            Minors = <>
+            Title.Visible = True
+            Title.LabelBrush.Style = bsClear
+          end>
+        Legend.Visible = True
+        Title.Text.Strings = (
+          '2026 Q4 运营数据趋势（柱状 + 折线组合）')
+        Title.Visible = True
+        Align = alClient
+      end
+    end
+    object TabSheet2: TTabSheet
+      Caption = '占比饼图'
+      object Chart2: TChart
+        Left = 0
+        Height = 490
+        Top = 0
+        Width = 920
+        AntialiasingMode = amOn
+        BackColor = clWhite
+        Legend.Visible = True
+        Title.Text.Strings = (
+          '渠道占比（TPieSeries）')
+        Title.Visible = True
+        Align = alClient
+      end
+    end
+  end
+  object BtnShowTrend: TButton
+    Left = 16
+    Height = 36
+    Top = 548
+    Width = 150
+    Caption = '组合趋势图'
+    OnClick = BtnShowTrendClick
+  end
+  object BtnShowPie: TButton
+    Left = 174
+    Height = 36
+    Top = 548
+    Width = 150
+    Caption = '切换饼图'
+    OnClick = BtnShowPieClick
+  end
+  object BtnShowBarOnly: TButton
+    Left = 332
+    Height = 36
+    Top = 548
+    Width = 170
+    Caption = '仅柱状 + 数值标签'
+    OnClick = BtnShowBarOnlyClick
+  end
+  object LabelChartHint: TLabel
+    Left = 520
+    Height = 26
+    Top = 554
+    Width = 424
+    Alignment = taRightJustify
+    Anchors = [akTop, akRight]
+    AutoSize = False
+    Caption = '提示：TChart 的 Series 在代码中创建，LFM 只声明图表容器与轴'
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 30
+    Top = 610
+    Width = 960
+    Align = alBottom
+    Panels = <
+      item
+        Width = 360
+      end
+      item
+        Width = 580
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end

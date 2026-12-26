@@ -1,0 +1,467 @@
+object Form1: TForm1
+  Left = 60
+  Height = 740
+  Top = 30
+  Width = 1080
+  Caption = 'LCL 高级控件实验 04 - PageControl / TFlowPanel / TTabControl + TNotebook / TScrollBox + TSplitter'
+  ClientHeight = 740
+  ClientWidth = 1080
+  Color = clBtnFace
+  Font.Height = -16
+  OnCreate = FormCreate
+  OnShow = FormShow
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 714
+    Width = 1080
+    Align = alBottom
+    Panels = <
+      item
+        Width = 600
+      end
+      item
+        Width = 460
+      end>
+    SimplePanel = False
+    TabOrder = 1
+  end
+  object PageControl1: TPageControl
+    Left = 0
+    Height = 714
+    Top = 0
+    Width = 1080
+    ActivePage = TabSheet1
+    Align = alClient
+    HotTrack = True
+    TabOrder = 0
+    OnChange = PageControl1Change
+    object TabSheet1: TTabSheet
+      Caption = '1. 页面容器与 FlowPanel'
+      object LabelFlowTitle: TLabel
+        Left = 16
+        Height = 24
+        Top = 12
+        Width = 640
+        Caption = 'TFlowPanel：子控件按顺序流动排列，宽度变化时自动换行'
+        Font.Height = -16
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FlowPanel1: TFlowPanel
+        Left = 16
+        Height = 196
+        Top = 44
+        Width = 1024
+        AutoWrap = True
+        BorderWidth = 6
+        FlowStyle = fsLeftRightTopBottom
+        TabOrder = 0
+        object BtnFlow1: TButton
+          Left = 7
+          Height = 38
+          Top = 7
+          Width = 128
+          Caption = '新建任务'
+          OnClick = FlowButtonClick
+          TabOrder = 0
+        end
+        object BtnFlow2: TButton
+          Left = 141
+          Height = 38
+          Top = 7
+          Width = 152
+          Caption = '打开项目快照'
+          OnClick = FlowButtonClick
+          TabOrder = 1
+        end
+        object BtnFlow3: TButton
+          Left = 299
+          Height = 38
+          Top = 7
+          Width = 108
+          Caption = '运行检查'
+          OnClick = FlowButtonClick
+          TabOrder = 2
+        end
+        object BtnFlow4: TButton
+          Left = 413
+          Height = 38
+          Top = 7
+          Width = 146
+          Caption = '构建并发布'
+          OnClick = FlowButtonClick
+          TabOrder = 3
+        end
+        object BtnFlow5: TButton
+          Left = 565
+          Height = 38
+          Top = 7
+          Width = 168
+          Caption = '同步知识库条目'
+          OnClick = FlowButtonClick
+          TabOrder = 4
+        end
+        object BtnFlow6: TButton
+          Left = 739
+          Height = 38
+          Top = 7
+          Width = 126
+          Caption = '导出报告'
+          OnClick = FlowButtonClick
+          TabOrder = 5
+        end
+        object BtnFlow7: TButton
+          Left = 871
+          Height = 38
+          Top = 7
+          Width = 102
+          Caption = '高级设置'
+          OnClick = FlowButtonClick
+          TabOrder = 6
+        end
+        object BtnFlow8: TButton
+          Left = 7
+          Height = 38
+          Top = 51
+          Width = 178
+          Caption = '打开运营网站推送'
+          OnClick = FlowButtonClick
+          TabOrder = 7
+        end
+        object CheckBoxFlow: TCheckBox
+          Left = 191
+          Height = 26
+          Top = 57
+          Width = 170
+          Caption = '流式布局自动换行'
+          Checked = True
+          State = cbChecked
+          TabOrder = 8
+        end
+        object BtnFlow9: TButton
+          Left = 367
+          Height = 38
+          Top = 51
+          Width = 132
+          Caption = '重新排版'
+          OnClick = FlowButtonClick
+          TabOrder = 9
+        end
+      end
+      object DividerBevel1: TDividerBevel
+        Left = 16
+        Height = 32
+        Top = 258
+        Width = 1024
+        Caption = 'TDividerBevel — LazControls 包提供的标题分割线'
+        Font.Height = -16
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object LabelLayoutNote: TLabel
+        Left = 20
+        Height = 150
+        Top = 310
+        Width = 980
+        AutoSize = False
+        Caption = '本页验证 TPageControl 的页面切换事件与 TFlowPanel 的自动布局。'
+        Font.Height = -16
+        ParentFont = False
+        WordWrap = True
+      end
+    end
+    object TabSheet2: TTabSheet
+      Caption = '2. TabControl + Notebook'
+      object TabControl1: TTabControl
+        Left = 0
+        Height = 40
+        Top = 0
+        Width = 1068
+        Align = alTop
+        TabOrder = 0
+        TabIndex = 0
+        Tabs.Strings = (
+          '概览'
+          '参数'
+          '日志')
+        OnChange = TabControl1Change
+      end
+      object Notebook1: TNotebook
+        Left = 0
+        Height = 632
+        Top = 40
+        Width = 1068
+        Align = alClient
+        PageIndex = 0
+        TabOrder = 1
+        object PageOverview: TPage
+          object LabelOverview: TLabel
+            Left = 24
+            Height = 30
+            Top = 24
+            Width = 500
+            Caption = 'Notebook 第 1 页：概览'
+            Font.Height = -20
+            Font.Style = [fsBold]
+            ParentFont = False
+          end
+          object PanelOverview: TPanel
+            Left = 24
+            Height = 140
+            Top = 72
+            Width = 620
+            Caption = 'TTabControl 与 TNotebook 是两个独立控件，需要 OnChange 手动同步。'
+            Color = $00E8F2FF
+            ParentColor = False
+            TabOrder = 0
+            WordWrap = True
+          end
+        end
+        object PageParams: TPage
+          object LabelParams: TLabel
+            Left = 24
+            Height = 30
+            Top = 24
+            Width = 500
+            Caption = 'Notebook 第 2 页：参数'
+            Font.Height = -20
+            Font.Style = [fsBold]
+            ParentFont = False
+          end
+          object PanelParams: TPanel
+            Left = 24
+            Height = 140
+            Top = 72
+            Width = 620
+            Caption = '当前页面：参数（由 TTabControl.TabIndex 驱动 Notebook1.PageIndex）'
+            Color = $00E8FFE8
+            ParentColor = False
+            TabOrder = 0
+            WordWrap = True
+          end
+        end
+        object PageLog: TPage
+          object LabelLog: TLabel
+            Left = 24
+            Height = 30
+            Top = 24
+            Width = 500
+            Caption = 'Notebook 第 3 页：日志'
+            Font.Height = -20
+            Font.Style = [fsBold]
+            ParentFont = False
+          end
+          object ListBoxLog: TListBox
+            Left = 24
+            Height = 220
+            Top = 72
+            Width = 620
+            ItemHeight = 0
+            Items.Strings = (
+              '10:01 初始化完成'
+              '10:02 加载配置快照'
+              '10:03 TTabControl 切换到第 3 页'
+              '10:04 TNotebook 同步 PageIndex = 2'
+              '10:05 事件处理完成')
+            TabOrder = 0
+          end
+        end
+      end
+    end
+    object TabSheet3: TTabSheet
+      Caption = '3. ScrollBox + Splitter'
+      object ScrollBox1: TScrollBox
+        Left = 0
+        Height = 672
+        Top = 0
+        Width = 560
+        Align = alLeft
+        TabOrder = 0
+        object ScrollContent: TPanel
+          Left = 0
+          Height = 880
+          Top = 0
+          Width = 540
+          Align = alTop
+          BevelOuter = bvNone
+          TabOrder = 0
+          object LabelScrollTitle: TLabel
+            Left = 20
+            Height = 28
+            Top = 16
+            Width = 480
+            Caption = 'TScrollBox：内容高于视口时自动出现滚动条'
+            Font.Height = -18
+            Font.Style = [fsBold]
+            ParentFont = False
+          end
+          object RowPanel1: TPanel
+            Left = 20
+            Height = 54
+            Top = 60
+            Width = 480
+            Caption = '滚动内容行 01 — RowPanel1'
+            Color = $00F2F7FF
+            ParentColor = False
+            TabOrder = 0
+          end
+          object RowPanel2: TPanel
+            Left = 20
+            Height = 54
+            Top = 124
+            Width = 480
+            Caption = '滚动内容行 02 — RowPanel2'
+            Color = $00FFFFFF
+            ParentColor = False
+            TabOrder = 0
+          end
+          object RowPanel3: TPanel
+            Left = 20
+            Height = 54
+            Top = 188
+            Width = 480
+            Caption = '滚动内容行 03 — RowPanel3'
+            Color = $00F2F7FF
+            ParentColor = False
+            TabOrder = 0
+          end
+          object RowPanel4: TPanel
+            Left = 20
+            Height = 54
+            Top = 252
+            Width = 480
+            Caption = '滚动内容行 04 — RowPanel4'
+            Color = $00FFFFFF
+            ParentColor = False
+            TabOrder = 0
+          end
+          object RowPanel5: TPanel
+            Left = 20
+            Height = 54
+            Top = 316
+            Width = 480
+            Caption = '滚动内容行 05 — RowPanel5'
+            Color = $00F2F7FF
+            ParentColor = False
+            TabOrder = 0
+          end
+          object RowPanel6: TPanel
+            Left = 20
+            Height = 54
+            Top = 380
+            Width = 480
+            Caption = '滚动内容行 06 — RowPanel6'
+            Color = $00FFFFFF
+            ParentColor = False
+            TabOrder = 0
+          end
+          object RowPanel7: TPanel
+            Left = 20
+            Height = 54
+            Top = 444
+            Width = 480
+            Caption = '滚动内容行 07 — RowPanel7'
+            Color = $00F2F7FF
+            ParentColor = False
+            TabOrder = 0
+          end
+          object RowPanel8: TPanel
+            Left = 20
+            Height = 54
+            Top = 508
+            Width = 480
+            Caption = '滚动内容行 08 — RowPanel8'
+            Color = $00FFFFFF
+            ParentColor = False
+            TabOrder = 0
+          end
+          object RowPanel9: TPanel
+            Left = 20
+            Height = 54
+            Top = 572
+            Width = 480
+            Caption = '滚动内容行 09 — RowPanel9'
+            Color = $00F2F7FF
+            ParentColor = False
+            TabOrder = 0
+          end
+          object RowPanel10: TPanel
+            Left = 20
+            Height = 54
+            Top = 636
+            Width = 480
+            Caption = '滚动内容行 10 — RowPanel10'
+            Color = $00FFFFFF
+            ParentColor = False
+            TabOrder = 0
+          end
+          object RowPanel11: TPanel
+            Left = 20
+            Height = 54
+            Top = 700
+            Width = 480
+            Caption = '滚动内容行 11 — RowPanel11'
+            Color = $00F2F7FF
+            ParentColor = False
+            TabOrder = 0
+          end
+          object RowPanel12: TPanel
+            Left = 20
+            Height = 54
+            Top = 764
+            Width = 480
+            Caption = '滚动内容行 12 — RowPanel12'
+            Color = $00FFFFFF
+            ParentColor = False
+            TabOrder = 0
+          end
+        end
+      end
+      object Splitter1: TSplitter
+        Left = 560
+        Height = 672
+        Top = 0
+        Width = 6
+        Cursor = crHSplit
+      end
+      object PanelSplitRight: TPanel
+        Left = 566
+        Height = 672
+        Top = 0
+        Width = 502
+        Align = alClient
+        BevelOuter = bvNone
+        TabOrder = 2
+        object GroupBoxSplitInfo: TGroupBox
+          Left = 16
+          Height = 330
+          Top = 16
+          Width = 470
+          Caption = ' TSplitter 右侧面板 '
+          TabOrder = 0
+          object LabelSplitInfo: TLabel
+            Left = 20
+            Height = 240
+            Top = 36
+            Width = 430
+            AutoSize = False
+            Caption = '拖动左侧分隔条可以调整 ScrollBox 与右侧面板的宽度。'
+            Font.Height = -16
+            ParentFont = False
+            WordWrap = True
+          end
+        end
+      end
+    end
+  end
+  object TimerInit: TTimer
+    Enabled = False
+    Interval = 150
+    OnTimer = TimerInitTimer
+    Left = 680
+    Top = 680
+  end
+end

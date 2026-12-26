@@ -1,0 +1,119 @@
+object Form1: TForm1
+  Left = 140
+  Top = 90
+  Width = 1120
+  Height = 750
+  Caption = 'LCL 控件普查实验 13 - TListView / TListBox 自绘'
+  ClientHeight = 750
+  ClientWidth = 1120
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object LabelList: TLabel
+    Left = 16
+    Height = 26
+    Top = 14
+    Width = 690
+    AutoSize = False
+    Caption = 'TListView 自绘行（OwnerDraw=True + OnDrawItem：行底色 / 进度条 / 状态点）'
+  end
+  object LabelMetrics: TLabel
+    Left = 720
+    Height = 26
+    Top = 14
+    Width = 380
+    AutoSize = False
+    Caption = 'TListBox 自绘指标卡（lbOwnerDrawFixed）'
+  end
+  object ListView1: TListView
+    Left = 16
+    Height = 570
+    Top = 46
+    Width = 690
+    Anchors = [akTop, akLeft, akBottom]
+    Columns = <
+      item
+        Width = 220
+      end
+      item
+        Width = 190
+      end
+      item
+        Width = 120
+      end
+      item
+        Width = 140
+      end>
+    MultiSelect = False
+    OwnerDraw = True
+    RowSelect = True
+    TabOrder = 0
+    ViewStyle = vsReport
+    OnDrawItem = ListView1DrawItem
+  end
+  object ListBoxMetrics: TListBox
+    Left = 720
+    Height = 570
+    Top = 46
+    Width = 380
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    ItemHeight = 52
+    Style = lbOwnerDrawFixed
+    TabOrder = 1
+    OnDrawItem = ListBoxMetricsDrawItem
+  end
+  object LabelFilter: TLabel
+    Left = 16
+    Height = 28
+    Top = 632
+    Width = 64
+    AutoSize = False
+    Caption = '筛选：'
+  end
+  object ComboBoxFilter: TComboBox
+    Left = 80
+    Height = 34
+    Top = 628
+    Width = 210
+    ItemHeight = 0
+    Style = csDropDownList
+    TabOrder = 2
+    OnChange = ComboBoxFilterChange
+  end
+  object BtnRefresh: TButton
+    Left = 306
+    Height = 36
+    Top = 626
+    Width = 190
+    Caption = '模拟刷新进度'
+    TabOrder = 3
+    OnClick = BtnRefreshClick
+  end
+  object LabelStats: TLabel
+    Left = 512
+    Height = 28
+    Top = 632
+    Width = 590
+    AutoSize = False
+    Caption = '状态：准备就绪'
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 722
+    Width = 1120
+    Align = alBottom
+    Panels = <
+      item
+        Width = 560
+      end
+      item
+        Width = 560
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end

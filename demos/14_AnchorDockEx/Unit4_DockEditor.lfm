@@ -1,0 +1,36 @@
+object DockEditorForm: TDockEditorForm
+  Left = 250
+  Top = 140
+  Width = 600
+  Height = 520
+  Caption = '代码编辑区'
+  ClientHeight = 520
+  ClientWidth = 600
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Consolas'
+  OnCreate = FormCreate
+  LCLVersion = '4.8.0.0'
+  object Memo1: TMemo
+    Left = 0
+    Height = 520
+    Top = 0
+    Width = 600
+    Align = alClient
+    Lines.Strings = (
+      'program DockDemo;'
+      ''
+      'uses'
+      '  AnchorDocking, AnchorDockPanel, Unit1;'
+      ''
+      'begin'
+      '  DockMaster.MakeDockPanel(AnchorDockPanel1, admrpChild);'
+      '  DockMaster.OnCreateControl := @DockMasterCreateControl;'
+      '  DockMaster.ShowControl(''ProjectTree'', True);'
+      '  DockMaster.ShowControl(''ProjectEditor'', True);'
+      '  DockMaster.ShowControl(''ProjectProps'', True);'
+      'end.')
+    ScrollBars = ssBoth
+    TabOrder = 0
+  end
+end

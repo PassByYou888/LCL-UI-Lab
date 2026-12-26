@@ -1,0 +1,201 @@
+object Form1: TForm1
+  Left = 180
+  Top = 100
+  Width = 1000
+  Height = 720
+  Caption = 'LCL 控件普查实验 10 - 主菜单 / 右键菜单 / TActionList'
+  ClientHeight = 720
+  ClientWidth = 1000
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  Menu = MainMenu1
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object ActionList1: TActionList
+    Left = 48
+    Top = 12
+    object ActNew: TAction
+      Category = '文件'
+      Caption = '新建(&N)'
+      Hint = '新建文档|清空当前编辑区并重置文件名'
+      ShortCut = 16462
+      OnExecute = ActNewExecute
+    end
+    object ActOpen: TAction
+      Category = '文件'
+      Caption = '打开(&O)...'
+      Hint = '打开文档|调用 TOpenDialog 选择文本文件'
+      ShortCut = 16463
+      OnExecute = ActOpenExecute
+    end
+    object ActSave: TAction
+      Category = '文件'
+      Caption = '保存(&S)'
+      Hint = '保存文档|写入当前文件或调用 TSaveDialog'
+      ShortCut = 16467
+      OnExecute = ActSaveExecute
+    end
+    object ActShowLog: TAction
+      Category = '视图'
+      Caption = '显示日志面板'
+      Checked = True
+      Hint = '日志面板|切换右侧日志区域显示或隐藏'
+      ShortCut = 24652
+      OnExecute = ActShowLogExecute
+    end
+    object ActWordWrap: TAction
+      Category = '视图'
+      Caption = '编辑区自动换行'
+      Hint = '自动换行|切换编辑区 WordWrap 属性'
+      OnExecute = ActWordWrapExecute
+    end
+    object ActAbout: TAction
+      Category = '帮助'
+      Caption = '关于(&A)'
+      Hint = '关于本实验|显示实验工程与验证信息'
+      OnExecute = ActAboutExecute
+    end
+  end
+  object MainMenu1: TMainMenu
+    Left = 12
+    Top = 12
+    object MenuFile: TMenuItem
+      Caption = '文件(&F)'
+      object MenuNew: TMenuItem
+        Action = ActNew
+      end
+      object MenuOpen: TMenuItem
+        Action = ActOpen
+      end
+      object MenuSave: TMenuItem
+        Action = ActSave
+      end
+      object MenuSep1: TMenuItem
+        Caption = '-'
+      end
+      object MenuExit: TMenuItem
+        Caption = '退出(&X)'
+        Enabled = False
+        OnClick = MenuExitClick
+      end
+    end
+    object MenuView: TMenuItem
+      Caption = '视图(&V)'
+      object MenuShowLog: TMenuItem
+        Action = ActShowLog
+      end
+      object MenuWordWrap: TMenuItem
+        Action = ActWordWrap
+      end
+    end
+    object MenuHelp: TMenuItem
+      Caption = '帮助(&H)'
+      object MenuAbout: TMenuItem
+        Action = ActAbout
+      end
+    end
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 84
+    Top = 12
+    object PopNew: TMenuItem
+      Action = ActNew
+    end
+    object PopSave: TMenuItem
+      Action = ActSave
+    end
+    object PopSep1: TMenuItem
+      Caption = '-'
+    end
+    object PopWordWrap: TMenuItem
+      Action = ActWordWrap
+    end
+  end
+  object LabelDoc: TLabel
+    Left = 16
+    Height = 26
+    Top = 14
+    Width = 620
+    AutoSize = False
+    Caption = '编辑区（TMemo，右键可弹出 PopupMenu1，Action 与主菜单共用）'
+  end
+  object LabelLog: TLabel
+    Left = 652
+    Height = 26
+    Top = 14
+    Width = 332
+    AutoSize = False
+    Caption = '动作日志（TAction.OnExecute 记录）'
+  end
+  object MemoDoc: TMemo
+    Left = 16
+    Height = 560
+    Top = 46
+    Width = 620
+    Anchors = [akTop, akLeft, akBottom]
+    Lines.Strings = (
+      'TActionList 实验工程 10'
+      ''
+      '主菜单：文件 / 视图 / 帮助'
+      '右键菜单：新建、保存、自动换行'
+      ''
+      '菜单项与按钮通过 Action 属性绑定到 TAction，'
+      'Caption、ShortCut、Checked、Enabled 由 Action 统一管理。')
+    PopupMenu = PopupMenu1
+    ScrollBars = ssVertical
+    TabOrder = 0
+    OnChange = MemoDocChange
+  end
+  object MemoLog: TMemo
+    Left = 652
+    Height = 560
+    Top = 46
+    Width = 332
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 1
+  end
+  object BtnNew: TButton
+    Left = 16
+    Height = 36
+    Top = 620
+    Width = 150
+    Action = ActNew
+    TabOrder = 3
+  end
+  object BtnToggleLog: TButton
+    Left = 178
+    Height = 36
+    Top = 620
+    Width = 190
+    Action = ActShowLog
+    TabOrder = 4
+  end
+  object LabelHint: TLabel
+    Left = 384
+    Height = 28
+    Top = 624
+    Width = 600
+    AutoSize = False
+    Caption = '快捷键：Ctrl+N 新建，Ctrl+O 打开，Ctrl+S 保存，Ctrl+Shift+L 切换日志。'
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 692
+    Width = 1000
+    Align = alBottom
+    Panels = <
+      item
+        Width = 380
+      end
+      item
+        Width = 600
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end

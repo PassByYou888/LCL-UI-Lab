@@ -1,0 +1,31 @@
+object DockPropsForm: TDockPropsForm
+  Left = 280
+  Top = 190
+  Width = 360
+  Height = 420
+  Caption = '属性面板'
+  ClientHeight = 420
+  ClientWidth = 360
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  LCLVersion = '4.8.0.0'
+  object ListView1: TListView
+    Left = 0
+    Height = 420
+    Top = 0
+    Width = 360
+    Align = alClient
+    Columns = <
+      item
+        Width = 150
+      end
+      item
+        Width = 200
+      end>
+    RowSelect = True
+    TabOrder = 0
+    ViewStyle = vsReport
+  end
+end

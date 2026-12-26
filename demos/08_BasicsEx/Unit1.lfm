@@ -1,0 +1,332 @@
+object Form1: TForm1
+  Left = 180
+  Top = 100
+  Width = 1080
+  Height = 740
+  Caption = 'LCL 控件普查实验 08 - 选择/输入/图形基础控件'
+  ClientHeight = 740
+  ClientWidth = 1080
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PageControl1: TPageControl
+    Left = 12
+    Height = 640
+    Top = 10
+    Width = 1056
+    ActivePage = TabSheet1
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    TabOrder = 0
+    object TabSheet1: TTabSheet
+      Caption = '选择与输入控件'
+      object LabelCheckList: TLabel
+        Left = 16
+        Height = 26
+        Top = 10
+        Width = 316
+        AutoSize = False
+        Caption = 'TCheckListBox（CheckLst 单元）'
+      end
+      object CheckListBox1: TCheckListBox
+        Left = 16
+        Height = 196
+        Top = 40
+        Width = 316
+        TabOrder = 0
+        OnItemClick = CheckListBox1ItemClick
+        Items.Strings = (
+          'TButton / TBitBtn / TSpeedButton'
+          'TEdit / TMaskEdit / TLabeledEdit'
+          'TComboBox / TColorBox'
+          'TCheckBox / TRadioButton / TToggleBox'
+          'TCheckListBox / TCheckGroup / TRadioGroup'
+          'TSpinEdit / TFloatSpinEdit / TUpDown')
+        ItemHeight = 0
+      end
+      object LabelCombo: TLabel
+        Left = 16
+        Height = 26
+        Top = 248
+        Width = 316
+        AutoSize = False
+        Caption = 'TComboBox（Style=csDropDownList）'
+      end
+      object ComboBox1: TComboBox
+        Left = 16
+        Height = 32
+        Top = 278
+        Width = 316
+        Style = csDropDownList
+        TabOrder = 1
+        OnChange = ComboBox1Change
+        Items.Strings = (
+          'LCL 标准控件'
+          'LazControls 扩展控件'
+          'DateTimeCtrls 日期控件'
+          'SynEdit 代码编辑控件'
+          'TAChart 图表控件')
+      end
+      object LabelMask: TLabel
+        Left = 16
+        Height = 26
+        Top = 326
+        Width = 316
+        AutoSize = False
+        Caption = 'TMaskEdit（EditMask 输入掩码）'
+      end
+      object MaskEdit1: TMaskEdit
+        Left = 16
+        Height = 32
+        Top = 356
+        Width = 220
+        TabOrder = 2
+        Text = '192.168.1.10'
+        OnChange = MaskEdit1Change
+        EditMask = '000.000.000.000;1;_'
+      end
+      object LabelSpin: TLabel
+        Left = 16
+        Height = 26
+        Top = 404
+        Width = 316
+        AutoSize = False
+        Caption = 'TSpinEdit / TFloatSpinEdit（Spin 单元）'
+      end
+      object SpinEdit1: TSpinEdit
+        Left = 16
+        Height = 32
+        Top = 434
+        Width = 140
+        MaxValue = 10000
+        MinValue = 0
+        TabOrder = 3
+        Value = 320
+        OnChange = SpinEdit1Change
+      end
+      object FloatSpinEdit1: TFloatSpinEdit
+        Left = 176
+        Height = 32
+        Top = 434
+        Width = 156
+        Increment = 0.25
+        MaxValue = 1000.000000000000000000
+        MinValue = 0.000000000000000000
+        TabOrder = 4
+        Value = 3.500000000000000000
+        OnChange = FloatSpinEdit1Change
+      end
+      object LabelToggle: TLabel
+        Left = 16
+        Height = 26
+        Top = 486
+        Width = 316
+        AutoSize = False
+        Caption = '勾选/开关与状态指示'
+      end
+      object CheckBox1: TCheckBox
+        Left = 16
+        Height = 28
+        Top = 518
+        Width = 150
+        Caption = '启用自动保存'
+        Checked = True
+        TabOrder = 5
+        OnChange = CheckBox1Change
+      end
+      object ToggleBox1: TToggleBox
+        Left = 176
+        Height = 32
+        Top = 514
+        Width = 156
+        Caption = 'TToggleBox'
+        TabOrder = 6
+        OnChange = ToggleBox1Change
+      end
+      object StaticText1: TStaticText
+        Left = 360
+        Height = 34
+        Top = 40
+        Width = 500
+        AutoSize = False
+        BorderStyle = sbsSunken
+        Caption = 'TStaticText（只读状态显示）'
+        TabOrder = 7
+      end
+      object Memo1: TMemo
+        Left = 360
+        Height = 190
+        Top = 96
+        Width = 660
+        ReadOnly = True
+        ScrollBars = ssVertical
+        TabOrder = 8
+        WantTabs = True
+      end
+      object LabelRule: TLabel
+        Left = 360
+        Height = 26
+        Top = 308
+        Width = 640
+        AutoSize = False
+        Caption = '关键点：所有属性在 .lfm 中声明，.pas 只写事件逻辑与运行期数据。'
+      end
+      object MemoNotes: TMemo
+        Left = 360
+        Height = 230
+        Top = 344
+        Width = 660
+        Lines.Strings = (
+          '选型备忘：'
+          '1) TCheckListBox 适合“多选清单”，用 Checked[i] 读写勾选状态。'
+          '2) TComboBox.Style=csDropDownList 可避免自由输入，ItemIndex 从 0 开始。'
+          '3) TMaskEdit 用 EditMask 约束输入格式，Text 返回含掩码字符的文本。'
+          '4) TSpinEdit 适合整数，TFloatSpinEdit 适合小数；Value 直接读写。'
+          '5) TToggleBox 继承自 TCustomCheckBox，外观像按钮，触发 OnChange。')
+        ScrollBars = ssVertical
+        TabOrder = 9
+      end
+    end
+    object TabSheet2: TTabSheet
+      Caption = '图形与自绘控件'
+      object Shape1: TShape
+        Left = 20
+        Height = 110
+        Top = 28
+        Width = 130
+        Brush.Color = 16744448
+        Pen.Color = 12615680
+        Pen.Width = 2
+        Shape = stCircle
+      end
+      object Shape2: TShape
+        Left = 170
+        Height = 110
+        Top = 28
+        Width = 150
+        Brush.Color = 8454016
+        Pen.Color = 32768
+        Pen.Width = 2
+        Shape = stRoundRect
+      end
+      object Shape3: TShape
+        Left = 340
+        Height = 110
+        Top = 28
+        Width = 110
+        Brush.Color = 16764057
+        Pen.Color = 8388736
+        Pen.Width = 2
+        Shape = stDiamond
+      end
+      object Bevel1: TBevel
+        Left = 470
+        Height = 110
+        Top = 28
+        Width = 8
+        Shape = bsFrame
+        Style = bsLowered
+      end
+      object LabelShape: TLabel
+        Left = 500
+        Height = 90
+        Top = 28
+        Width = 430
+        AutoSize = False
+        Caption = 'TShape：stCircle / stRoundRect / stDiamond；TBevel：bsFrame + bsLowered。'
+        WordWrap = True
+      end
+      object PaintBox1: TPaintBox
+        Left = 20
+        Height = 230
+        Top = 170
+        Width = 520
+        OnPaint = PaintBox1Paint
+      end
+      object LabelScroll: TLabel
+        Left = 566
+        Height = 26
+        Top = 170
+        Width = 400
+        AutoSize = False
+        Caption = 'TScrollBar + TProgressBar 联动（OnScroll）'
+      end
+      object ProgressBar1: TProgressBar
+        Left = 566
+        Height = 28
+        Top = 204
+        Width = 430
+        Max = 100
+        Min = 0
+        Position = 40
+        TabOrder = 0
+      end
+      object ScrollBar1: TScrollBar
+        Left = 566
+        Height = 26
+        Top = 244
+        Width = 430
+        Kind = sbHorizontal
+        Max = 100
+        Min = 0
+        PageSize = 1
+        Position = 40
+        TabOrder = 1
+        OnScroll = ScrollBar1Scroll
+      end
+      object LabelScrollVal: TLabel
+        Left = 566
+        Height = 30
+        Top = 278
+        Width = 430
+        AutoSize = False
+        Caption = 'ScrollBar.Position = 40'
+      end
+      object BitBtn1: TBitBtn
+        Left = 566
+        Height = 40
+        Top = 332
+        Width = 160
+        Caption = '刷新画布'
+        TabOrder = 2
+        OnClick = BitBtn1Click
+      end
+      object SpeedButton1: TSpeedButton
+        Left = 742
+        Height = 40
+        Top = 332
+        Width = 160
+        Caption = 'TSpeedButton'
+        Flat = True
+        OnClick = SpeedButton1Click
+      end
+      object LabelPaintInfo: TLabel
+        Left = 566
+        Height = 160
+        Top = 396
+        Width = 430
+        AutoSize = False
+        Caption = 'TPaintBox.OnPaint 自绘：渐变进度条 + 迷你折线图；可复用 Z 系渲染思想。'
+        WordWrap = True
+      end
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 712
+    Width = 1080
+    Align = alBottom
+    Panels = <
+      item
+        Width = 400
+      end
+      item
+        Width = 660
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end

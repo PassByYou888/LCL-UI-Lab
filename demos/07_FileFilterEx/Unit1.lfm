@@ -1,0 +1,231 @@
+object Form1: TForm1
+  Left = 260
+  Top = 160
+  Width = 1020
+  Height = 700
+  Caption = 'LCL 高级控件实验 07 - 文件/Shell 控件与 FilterEdit 联动'
+  ClientHeight = 700
+  ClientWidth = 1020
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PageControl1: TPageControl
+    Left = 12
+    Height = 612
+    Top = 10
+    Width = 996
+    ActivePage = TabSheet1
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    TabOrder = 0
+    object TabSheet1: TTabSheet
+      Caption = '文件与 Shell 控件'
+      object LabelPath: TLabel
+        Left = 12
+        Height = 26
+        Top = 8
+        Width = 960
+        AutoSize = False
+        Caption = '当前选择路径：'
+      end
+      object ShellTreeView1: TShellTreeView
+        Left = 12
+        Height = 520
+        Top = 40
+        Width = 300
+        AutoExpand = True
+        ObjectTypes = [otFolders]
+        RowSelect = True
+        ShowLines = True
+        OnSelectionChanged = ShellTreeView1SelectionChanged
+      end
+      object LabelList: TLabel
+        Left = 328
+        Height = 26
+        Top = 8
+        Width = 640
+        AutoSize = False
+        Caption = 'TShellListView：与左侧 TShellTreeView 联动显示当前目录内容'
+      end
+      object ShellListView1: TShellListView
+        Left = 328
+        Height = 352
+        Top = 40
+        Width = 640
+        RowSelect = True
+        ViewStyle = vsReport
+      end
+      object GroupBox1: TGroupBox
+        Left = 328
+        Height = 160
+        Top = 400
+        Width = 640
+        Caption = 'TFilterComboBox + TListBox（filectrl 单元；TFileListBox 本机不可用，见知识库）'
+        object LabelFileList: TLabel
+          Left = 12
+          Height = 24
+          Top = 24
+          Width = 300
+          AutoSize = False
+          Caption = 'TListBox（手动填充当前目录）'
+        end
+        object ListBoxFiles: TListBox
+          Left = 12
+          Height = 100
+          Top = 50
+          Width = 300
+          TabOrder = 0
+          OnClick = ListBoxFilesClick
+        end
+        object FilterComboBox1: TFilterComboBox
+          Left = 328
+          Height = 30
+          Top = 50
+          Width = 288
+          TabOrder = 1
+          OnChange = FilterComboBox1Change
+        end
+        object LabelFilterInfo: TLabel
+          Left = 328
+          Height = 70
+          Top = 86
+          Width = 300
+          AutoSize = False
+          Caption = '选择过滤器后通过 ShellListView 属性同步 Mask 并刷新右侧列表。'
+          WordWrap = True
+        end
+      end
+    end
+    object TabSheet2: TTabSheet
+      Caption = 'LazControls 实时过滤'
+      object ListFilterEdit1: TListFilterEdit
+        Left = 12
+        Height = 32
+        Top = 8
+        Width = 360
+        TabOrder = 0
+        TextHint = '筛选 ListBox 项目...'
+      end
+      object ListBox1: TListBox
+        Left = 12
+        Height = 220
+        Top = 46
+        Width = 360
+        TabOrder = 1
+        Items.Strings = (
+          'TButton'
+          'TLabel'
+          'TEdit'
+          'TMemo'
+          'TListBox'
+          'TCheckListBox'
+          'TStringGrid'
+          'TCheckGroup'
+          'TRadioGroup'
+          'TProgressBar'
+          'TTrackBar'
+          'TColorBox')
+      end
+      object TreeFilterEdit1: TTreeFilterEdit
+        Left = 12
+        Height = 32
+        Top = 278
+        Width = 360
+        TabOrder = 2
+        TextHint = '筛选 TreeView 节点...'
+      end
+      object TreeView1: TTreeView
+        Left = 12
+        Height = 258
+        Top = 316
+        Width = 360
+        HideSelection = False
+        RowSelect = True
+        ShowLines = True
+        TabOrder = 3
+      end
+      object ListViewFilterEdit1: TListViewFilterEdit
+        Left = 388
+        Height = 32
+        Top = 8
+        Width = 596
+        TabOrder = 4
+        TextHint = '按所有列筛选 ListView...'
+      end
+      object ListView1: TListView
+        Left = 388
+        Height = 542
+        Top = 46
+        Width = 596
+        Columns = <
+          item
+            Caption = '控件 / 主题'
+            Width = 240
+          end
+          item
+            Caption = '所属包 / 分类'
+            Width = 200
+          end
+          item
+            Caption = '说明'
+            Width = 130
+          end>
+        GridLines = True
+        RowSelect = True
+        TabOrder = 5
+        ViewStyle = vsReport
+      end
+    end
+  end
+  object BtnApplyFilter: TButton
+    Left = 12
+    Height = 34
+    Top = 636
+    Width = 150
+    Caption = '设置筛选条件'
+    TabOrder = 1
+    OnClick = BtnApplyFilterClick
+  end
+  object BtnClearFilter: TButton
+    Left = 170
+    Height = 34
+    Top = 636
+    Width = 120
+    Caption = '清空筛选'
+    TabOrder = 2
+    OnClick = BtnClearFilterClick
+  end
+  object LabelHint: TLabel
+    Left = 306
+    Height = 26
+    Top = 642
+    Width = 560
+    AutoSize = False
+    Caption = '提示：ListFilterEdit / TreeFilterEdit / ListViewFilterEdit 在输入时实时过滤。'
+  end
+  object TimerInit: TTimer
+    Enabled = False
+    Interval = 250
+    OnTimer = TimerInitTimer
+    Left = 64
+    Top = 64
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 672
+    Width = 1020
+    Align = alBottom
+    Panels = <
+      item
+        Width = 360
+      end
+      item
+        Width = 620
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end

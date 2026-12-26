@@ -1,0 +1,146 @@
+# LCL-UI-Lab project definition for PascalMake (pmmake).
+# All paths are relative to this script; no absolute paths are stored.
+
+defaults begin
+  kind        = lcl;
+  apptype     = gui;
+  optimize    = 2;
+  debuginfo   = on;
+  modes       = Debug, Release;
+  defaultmode = Release;
+  unitpath    = '.';
+  output      = 'bin';
+  emitpaths   = off;
+  scan        = off;
+end;
+
+project LCLAdv_01_TreeList begin
+  source = 'demos\01_TreeListEx\LCLAdv_01_TreeList.lpr';
+  unit = 'demos\01_TreeListEx\Unit1.pas';
+  intdir = '..\..\Temp\dcu\01_TreeListEx';
+end;
+
+project LCLAdv_02_Grids begin
+  source = 'demos\02_GridsEx\LCLAdv_02_Grids.lpr';
+  unit = 'demos\02_GridsEx\Unit1.pas';
+  intdir = '..\..\Temp\dcu\02_GridsEx';
+end;
+
+project LCLAdv_03_Inputs begin
+  source = 'demos\03_InputsEx\LCLAdv_03_Inputs.lpr';
+  unit = 'demos\03_InputsEx\Unit1.pas';
+  requires = 'DateTimeCtrls';
+  intdir = '..\..\Temp\dcu\03_InputsEx';
+end;
+
+project LCLAdv_04_Layout begin
+  source = 'demos\04_LayoutEx\LCLAdv_04_Layout.lpr';
+  unit = 'demos\04_LayoutEx\Unit1.pas';
+  requires = 'LazControls';
+  intdir = '..\..\Temp\dcu\04_LayoutEx';
+end;
+
+project LCLAdv_05_VST begin
+  source = 'demos\05_VSTEx\LCLAdv_05_VST.lpr';
+  unit = 'demos\05_VSTEx\Unit1.pas';
+  requires = 'laz.virtualtreeview_package';
+  intdir = '..\..\Temp\dcu\05_VSTEx';
+end;
+
+project LCLAdv_06_Chart begin
+  source = 'demos\06_ChartEx\LCLAdv_06_Chart.lpr';
+  unit = 'demos\06_ChartEx\Unit1.pas';
+  requires = 'TAChartLazarusPkg';
+  intdir = '..\..\Temp\dcu\06_ChartEx';
+end;
+
+project LCLAdv_07_FileFilter begin
+  source = 'demos\07_FileFilterEx\LCLAdv_07_FileFilter.lpr';
+  unit = 'demos\07_FileFilterEx\Unit1.pas';
+  requires = 'LazControls';
+  intdir = '..\..\Temp\dcu\07_FileFilterEx';
+end;
+
+project LCLAdv_08_Basics begin
+  source = 'demos\08_BasicsEx\LCLAdv_08_Basics.lpr';
+  unit = 'demos\08_BasicsEx\Unit1.pas';
+  requires = 'LazControls';
+  intdir = '..\..\Temp\dcu\08_BasicsEx';
+end;
+
+project LCLAdv_09_SynEdit begin
+  source = 'demos\09_SynEditEx\LCLAdv_09_SynEdit.lpr';
+  unit = 'demos\09_SynEditEx\Unit1.pas';
+  requires = 'LazControls', 'SynEdit';
+  intdir = '..\..\Temp\dcu\09_SynEditEx';
+end;
+
+project LCLAdv_10_MenuActions begin
+  source = 'demos\10_MenuActionsEx\LCLAdv_10_MenuActions.lpr';
+  unit = 'demos\10_MenuActionsEx\Unit1.pas';
+  requires = 'LazControls', 'SynEdit';
+  intdir = '..\..\Temp\dcu\10_MenuActionsEx';
+end;
+
+project LCLAdv_11_ListViewTree begin
+  source = 'demos\11_ListViewTreeEx\LCLAdv_11_ListViewTree.lpr';
+  unit = 'demos\11_ListViewTreeEx\Unit1.pas';
+  requires = 'LazControls', 'SynEdit';
+  intdir = '..\..\Temp\dcu\11_ListViewTreeEx';
+end;
+
+project LCLAdv_12_SynEditAdv begin
+  source = 'demos\12_SynEditAdvEx\LCLAdv_12_SynEditAdv.lpr';
+  unit = 'demos\12_SynEditAdvEx\Unit1.pas';
+  requires = 'LazControls', 'SynEdit';
+  intdir = '..\..\Temp\dcu\12_SynEditAdvEx';
+end;
+
+project LCLAdv_13_CustomDraw begin
+  source = 'demos\13_CustomDrawEx\LCLAdv_13_CustomDraw.lpr';
+  unit = 'demos\13_CustomDrawEx\Unit1.pas';
+  requires = 'LazControls', 'SynEdit';
+  intdir = '..\..\Temp\dcu\13_CustomDrawEx';
+end;
+
+project LCLAdv_14_AnchorDock begin
+  source = 'demos\14_AnchorDockEx\LCLAdv_14_AnchorDock.lpr';
+  unit = 'demos\14_AnchorDockEx\Unit1.pas',
+         'demos\14_AnchorDockEx\Unit2_DockTree.pas',
+         'demos\14_AnchorDockEx\Unit3_DockProps.pas',
+         'demos\14_AnchorDockEx\Unit4_DockEditor.pas';
+  requires = 'AnchorDocking';
+  intdir = '..\..\Temp\dcu\14_AnchorDockEx';
+end;
+
+project LCLAdv_15_DragDrop begin
+  source = 'demos\15_DragDropEx\LCLAdv_15_DragDrop.lpr';
+  unit = 'demos\15_DragDropEx\Unit1.pas';
+  intdir = '..\..\Temp\dcu\15_DragDropEx';
+end;
+
+project LCLAdv_16_VirtualList begin
+  source = 'demos\16_VirtualListEx\LCLAdv_16_VirtualList.lpr';
+  unit = 'demos\16_VirtualListEx\Unit1.pas';
+  intdir = '..\..\Temp\dcu\16_VirtualListEx';
+end;
+
+project LCLAdv_17_SynEditFold begin
+  source = 'demos\17_SynEditFoldEx\LCLAdv_17_SynEditFold.lpr';
+  unit = 'demos\17_SynEditFoldEx\Unit1.pas';
+  requires = 'SynEdit';
+  intdir = '..\..\Temp\dcu\17_SynEditFoldEx';
+end;
+
+project LCLAdv_18_SynEditMulti begin
+  source = 'demos\18_SynEditMultiEx\LCLAdv_18_SynEditMulti.lpr';
+  unit = 'demos\18_SynEditMultiEx\Unit1.pas';
+  requires = 'SynEdit';
+  intdir = '..\..\Temp\dcu\18_SynEditMultiEx';
+end;
+
+project LCLAdv_19_TreeCustomDraw begin
+  source = 'demos\19_TreeCustomDrawEx\LCLAdv_19_TreeCustomDraw.lpr';
+  unit = 'demos\19_TreeCustomDrawEx\Unit1.pas';
+  intdir = '..\..\Temp\dcu\19_TreeCustomDrawEx';
+end;

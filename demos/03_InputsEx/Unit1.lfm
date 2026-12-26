@@ -1,0 +1,348 @@
+object Form1: TForm1
+  Left = 60
+  Height = 760
+  Top = 30
+  Width = 1120
+  Caption = 'LCL 高级控件实验 03 - SpinEdit / Calendar / DateTimePicker / ColorListBox / 选项组'
+  ClientHeight = 760
+  ClientWidth = 1120
+  Color = clBtnFace
+  Font.Height = -16
+  OnCreate = FormCreate
+  OnShow = FormShow
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 734
+    Width = 1120
+    Align = alBottom
+    Panels = <
+      item
+        Width = 560
+      end
+      item
+        Width = 540
+      end>
+    SimplePanel = False
+    TabOrder = 4
+  end
+  object GroupBoxNum: TGroupBox
+    Left = 12
+    Height = 330
+    Top = 12
+    Width = 540
+    Caption = ' 数字与文本输入 '
+    TabOrder = 0
+    object LabeledEditName: TLabeledEdit
+      Left = 96
+      Height = 30
+      Top = 40
+      Width = 408
+      EditLabel.Width = 60
+      EditLabel.Height = 22
+      EditLabel.Caption = '名称'
+      LabelPosition = lpLeft
+      LabelSpacing = 12
+      TabOrder = 0
+      Text = 'Pascal LCL'
+    end
+    object LabeledEditQty: TLabeledEdit
+      Left = 96
+      Height = 30
+      Top = 96
+      Width = 128
+      EditLabel.Width = 60
+      EditLabel.Height = 22
+      EditLabel.Caption = '数量'
+      LabelPosition = lpLeft
+      LabelSpacing = 12
+      TabOrder = 1
+      Text = '2'
+      OnChange = LabeledEditQtyChange
+    end
+    object UpDownQty: TUpDown
+      Left = 226
+      Height = 34
+      Top = 94
+      Width = 26
+      Associate = LabeledEditQty
+      AlignButton = udRight
+      Increment = 1
+      Max = 99
+      Min = 0
+      Orientation = udVertical
+      Position = 2
+      TabOrder = 2
+      Wrap = False
+      OnChangingEx = UpDownQtyChangingEx
+    end
+    object LabelSpin: TLabel
+      Left = 24
+      Height = 22
+      Top = 146
+      Width = 280
+      Caption = 'TSpinEdit (0..100, 步进 5)'
+    end
+    object SpinEdit1: TSpinEdit
+      Left = 24
+      Height = 30
+      Top = 174
+      Width = 180
+      Increment = 5
+      MaxValue = 100
+      MinValue = 0
+      TabOrder = 3
+      Value = 25
+      OnChange = SpinEdit1Change
+    end
+    object LabelFloat: TLabel
+      Left = 236
+      Height = 22
+      Top = 146
+      Width = 280
+      Caption = 'TFloatSpinEdit (0.10..99.90)'
+    end
+    object FloatSpinEdit1: TFloatSpinEdit
+      Left = 236
+      Height = 30
+      Top = 174
+      Width = 210
+      DecimalPlaces = 2
+      Increment = 0.5
+      MaxValue = 99.9
+      MinValue = 0.1
+      TabOrder = 4
+      Value = 12.5
+      OnChange = FloatSpinEdit1Change
+    end
+    object LabelNumSummary: TLabel
+      Left = 24
+      Height = 58
+      AutoSize = False
+      Top = 224
+      Width = 496
+      Caption = '数值摘要'
+      Font.Height = -16
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+    object LabelUpDownHint: TLabel
+      Left = 24
+      Height = 22
+      AutoSize = False
+      Top = 288
+      Width = 496
+      Caption = 'TUpDown 通过 Associate 绑定左侧 LabeledEdit，OnChangingEx 可拦截越界。'
+      Font.Color = clGray
+      ParentFont = False
+    end
+  end
+  object GroupBoxDate: TGroupBox
+    Left = 564
+    Height = 330
+    Top = 12
+    Width = 544
+    Caption = ' 日期与时间 '
+    TabOrder = 1
+    object Calendar1: TCalendar
+      Left = 20
+      Height = 228
+      Top = 36
+      Width = 256
+      TabOrder = 0
+      OnChange = Calendar1Change
+      OnDayChanged = Calendar1Change
+      OnMonthChanged = Calendar1Change
+      OnYearChanged = Calendar1Change
+    end
+    object LabelDateTimePicker: TLabel
+      Left = 292
+      Height = 22
+      Top = 38
+      Width = 240
+      Caption = 'TDateTimePicker (DateTimeCtrls)'
+    end
+    object DateTimePicker1: TDateTimePicker
+      Left = 292
+      Height = 30
+      Top = 66
+      Width = 232
+      Kind = dtkDate
+      TabOrder = 1
+      OnChange = DateTimePicker1Change
+    end
+    object LabelDateEdit: TLabel
+      Left = 292
+      Height = 22
+      Top = 108
+      Width = 240
+      Caption = 'TDateEdit (EditBtn，带日历下拉)'
+    end
+    object DateEdit1: TDateEdit
+      Left = 292
+      Height = 30
+      Top = 136
+      Width = 232
+      DefaultToday = True
+      TabOrder = 2
+      OnChange = DateEdit1Change
+    end
+    object LabelDateHint: TLabel
+      Left = 292
+      Height = 64
+      AutoSize = False
+      Top = 178
+      Width = 236
+      Caption = 'Calendar 使用 MinDate/MaxDate 限定范围 2026-01-01 ~ 2027-12-31。'
+      Font.Color = clGray
+      ParentFont = False
+      WordWrap = True
+    end
+    object LabelDateSummary: TLabel
+      Left = 20
+      Height = 44
+      AutoSize = False
+      Top = 282
+      Width = 512
+      Caption = '日期摘要'
+      Font.Height = -14
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+  object GroupBoxColor: TGroupBox
+    Left = 12
+    Height = 370
+    Top = 350
+    Width = 540
+    Caption = ' 颜色选择与预览 '
+    TabOrder = 2
+    object LabelColorBox: TLabel
+      Left = 20
+      Height = 22
+      Top = 30
+      Width = 280
+      Caption = 'TColorBox（下拉颜色选择器）'
+    end
+    object ColorBox1: TColorBox
+      Left = 20
+      Height = 30
+      Top = 58
+      Width = 240
+      Style = [cbStandardColors, cbExtendedColors, cbSystemColors, cbIncludeNone, cbPrettyNames]
+      TabOrder = 0
+      OnChange = ColorBox1Change
+    end
+    object LabelColorList: TLabel
+      Left = 20
+      Height = 22
+      Top = 100
+      Width = 220
+      Caption = 'TColorListBox（色块列表）'
+    end
+    object ColorListBox1: TColorListBox
+      Left = 20
+      Height = 214
+      Top = 128
+      Width = 240
+      ItemHeight = 26
+      Style = [cbStandardColors, cbExtendedColors, cbSystemColors, cbIncludeNone, cbPrettyNames]
+      TabOrder = 1
+      OnSelectionChange = ColorListBox1SelectionChange
+    end
+    object ColorPreview: TPanel
+      Left = 290
+      Height = 146
+      Top = 58
+      Width = 230
+      Caption = '颜色预览'
+      Color = clNavy
+      ParentColor = False
+      TabOrder = 2
+      OnClick = ColorPreviewClick
+    end
+    object LabelColorInfo: TLabel
+      Left = 290
+      Height = 120
+      AutoSize = False
+      Top = 220
+      Width = 230
+      Caption = '颜色信息'
+      Font.Height = -16
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+  object GroupBoxOptions: TGroupBox
+    Left = 564
+    Height = 370
+    Top = 350
+    Width = 544
+    Caption = ' 选项组控件 '
+    TabOrder = 3
+    object RadioGroup1: TRadioGroup
+      Left = 20
+      Height = 184
+      Top = 36
+      Width = 244
+      Caption = ' 运行模式 '
+      Columns = 1
+      ItemIndex = 0
+      Items.Strings = (
+        '标准模式'
+        '专家模式'
+        '调试模式')
+      TabOrder = 0
+      OnSelectionChanged = RadioGroup1SelectionChanged
+    end
+    object CheckGroup1: TCheckGroup
+      Left = 282
+      Height = 184
+      Top = 36
+      Width = 244
+      Caption = ' 附加选项 '
+      Columns = 2
+      Items.Strings = (
+        '自动保存'
+        '显示网格'
+        '启用日志'
+        '深色主题')
+      TabOrder = 1
+      OnItemClick = CheckGroup1ItemClick
+    end
+    object LabelOptionSummary: TLabel
+      Left = 20
+      Height = 92
+      AutoSize = False
+      Top = 236
+      Width = 504
+      Caption = '选项摘要'
+      Font.Height = -16
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+    object LabelOptionHint: TLabel
+      Left = 20
+      Height = 22
+      AutoSize = False
+      Top = 330
+      Width = 504
+      Caption = 'RadioGroup 用 OnSelectionChanged；CheckGroup 用 Checked[] 与 OnItemClick。'
+      Font.Color = clGray
+      ParentFont = False
+    end
+  end
+  object TimerInit: TTimer
+    Enabled = False
+    Interval = 150
+    OnTimer = TimerInitTimer
+    Left = 640
+    Top = 700
+  end
+end

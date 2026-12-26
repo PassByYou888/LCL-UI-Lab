@@ -1,0 +1,15 @@
+/bin/
+/Temp/
+*.exe
+*.ppu
+*.o
+*.or
+*.compiled
+*.lps
+*.res
+*.dbg
+*.bak
+*.identcache
+__history/
+__recovery/
+/.vs/

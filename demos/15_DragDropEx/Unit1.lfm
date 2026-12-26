@@ -1,0 +1,237 @@
+object Form1: TForm1
+  Left = 100
+  Top = 60
+  Width = 1180
+  Height = 800
+  Caption = 'LCL 控件普查实验 15 - 拖放（Drag && Drop）交互'
+  ClientHeight = 800
+  ClientWidth = 1180
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PanelTop: TPanel
+    Left = 0
+    Height = 64
+    Top = 0
+    Width = 1180
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 64
+    ClientWidth = 1180
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object LabelTitle: TLabel
+      Left = 16
+      Height = 28
+      Top = 8
+      Width = 560
+      AutoSize = False
+      Caption = '拖放（Drag && Drop）三类拖动交互实测'
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LabelHint: TLabel
+      Left = 16
+      Height = 24
+      Top = 38
+      Width = 700
+      AutoSize = False
+      Caption = '按住鼠标拖动：① 任务列表整行重排；② 待办 ↔ 已完成 双向互拖；③ 树节点拖到另一节点下改父级。'
+      Font.Color = clGray
+      ParentFont = False
+    end
+    object BtnReset: TButton
+      Left = 1042
+      Height = 36
+      Top = 14
+      Width = 122
+      Caption = '重置示例数据'
+      TabOrder = 0
+      OnClick = BtnResetClick
+    end
+  end
+  object GbList: TGroupBox
+    Left = 12
+    Height = 360
+    Top = 74
+    Width = 420
+    Caption = ' ① TListView 整行拖动排序（dmAutomatic） '
+    ClientHeight = 332
+    ClientWidth = 416
+    TabOrder = 1
+    object LvTasks: TListView
+      Left = 8
+      Height = 316
+      Top = 8
+      Width = 400
+      Align = alClient
+      BorderSpacing.Around = 8
+      Columns = <
+        item
+          Caption = '任务'
+          Width = 180
+        end
+        item
+          Caption = '负责组'
+          Width = 128
+        end
+        item
+          Caption = '序号'
+          Width = 56
+        end>
+      DragKind = dkDrag
+      DragMode = dmAutomatic
+      MultiSelect = True
+      RowSelect = True
+      TabOrder = 0
+      ViewStyle = vsReport
+      OnDragDrop = LvTasksDragDrop
+      OnDragOver = LvTasksDragOver
+      OnEndDrag = LvTasksEndDrag
+      OnStartDrag = LvTasksStartDrag
+    end
+  end
+  object GbLists: TGroupBox
+    Left = 442
+    Height = 360
+    Top = 74
+    Width = 362
+    Caption = ' ② 双 TListBox 互拖（待办 ↔ 已完成） '
+    ClientHeight = 332
+    ClientWidth = 358
+    TabOrder = 2
+    object LabelTodo: TLabel
+      Left = 12
+      Height = 24
+      Top = 8
+      Width = 60
+      AutoSize = False
+      Caption = '待办'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LabelDone: TLabel
+      Left = 184
+      Height = 24
+      Top = 8
+      Width = 80
+      AutoSize = False
+      Caption = '已完成'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LbTodo: TListBox
+      Left = 12
+      Height = 290
+      Top = 34
+      Width = 160
+      DragKind = dkDrag
+      DragMode = dmAutomatic
+      ItemHeight = 0
+      Items.Strings = (
+        '整理控件清单'
+        '补充截图'
+        '回写知识库'
+        '复核跨平台记录'
+        '补充属性表')
+      TabOrder = 0
+      OnDragDrop = ListsDragDrop
+      OnDragOver = ListsDragOver
+      OnEndDrag = ListsEndDrag
+      OnStartDrag = ListsStartDrag
+    end
+    object LbDone: TListBox
+      Left = 184
+      Height = 290
+      Top = 34
+      Width = 160
+      DragKind = dkDrag
+      DragMode = dmAutomatic
+      ItemHeight = 0
+      Items.Strings = (
+        '搭建实验工程'
+        '编译通过')
+      TabOrder = 1
+      OnDragDrop = ListsDragDrop
+      OnDragOver = ListsDragOver
+      OnEndDrag = ListsEndDrag
+      OnStartDrag = ListsStartDrag
+    end
+  end
+  object GbTree: TGroupBox
+    Left = 814
+    Height = 360
+    Top = 74
+    Width = 352
+    Caption = ' ③ TTreeView 拖节点改父级 '
+    ClientHeight = 332
+    ClientWidth = 348
+    TabOrder = 3
+    object TreeCats: TTreeView
+      Left = 8
+      Height = 316
+      Top = 8
+      Width = 332
+      Align = alClient
+      BorderSpacing.Around = 8
+      DragKind = dkDrag
+      DragMode = dmAutomatic
+      HideSelection = False
+      Indent = 24
+      Options = [tvoAutoItemHeight, tvoHideSelection, tvoKeepCollapsedNodes, tvoReadOnly, tvoShowButtons, tvoShowLines, tvoShowRoot, tvoToolTips]
+      TabOrder = 0
+      OnDragDrop = TreeCatsDragDrop
+      OnDragOver = TreeCatsDragOver
+      OnEndDrag = TreeCatsEndDrag
+      OnStartDrag = TreeCatsStartDrag
+    end
+  end
+  object GbLog: TGroupBox
+    Left = 12
+    Height = 286
+    Top = 442
+    Width = 1154
+    Caption = ' 拖放事件日志（OnStartDrag / OnDragOver / OnDragDrop / OnEndDrag） '
+    ClientHeight = 258
+    ClientWidth = 1150
+    TabOrder = 4
+    object MemoLog: TMemo
+      Left = 12
+      Height = 230
+      Top = 18
+      Width = 1126
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 772
+    Width = 1180
+    Align = alBottom
+    Panels = <
+      item
+        Width = 400
+      end
+      item
+        Width = 380
+      end
+      item
+        Width = 360
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end

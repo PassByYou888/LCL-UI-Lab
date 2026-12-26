@@ -1,0 +1,257 @@
+object Form1: TForm1
+  Left = 100
+  Top = 60
+  Width = 1180
+  Height = 840
+  Caption = 'LCL 控件普查实验 18 - SynEdit 多高亮器 LFM + Diff 折叠'
+  ClientHeight = 840
+  ClientWidth = 1180
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PanelTop: TPanel
+    Left = 0
+    Height = 58
+    Top = 0
+    Width = 1180
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 58
+    ClientWidth = 1180
+    Color = 16053492
+    ParentColor = False
+    TabOrder = 0
+    object LabelTitle: TLabel
+      Left = 16
+      Height = 30
+      Top = 13
+      Width = 512
+      AutoSize = False
+      Caption = 'TSynMemo 多高亮器：LFM + Diff 折叠'
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object BtnFoldLfm: TButton
+      Left = 536
+      Height = 38
+      Top = 10
+      Width = 124
+      Caption = '折叠 LFM'
+      TabOrder = 0
+      OnClick = BtnFoldLfmClick
+    end
+    object BtnFoldDiff: TButton
+      Left = 666
+      Height = 38
+      Top = 10
+      Width = 124
+      Caption = '折叠 Diff'
+      TabOrder = 1
+      OnClick = BtnFoldDiffClick
+    end
+    object BtnFoldInner: TButton
+      Left = 796
+      Height = 38
+      Top = 10
+      Width = 92
+      Caption = '折叠内层'
+      TabOrder = 2
+      OnClick = BtnFoldInnerClick
+    end
+    object BtnFoldAll: TButton
+      Left = 894
+      Height = 38
+      Top = 10
+      Width = 124
+      Caption = '全部折叠'
+      TabOrder = 3
+      OnClick = BtnFoldAllClick
+    end
+    object BtnUnfoldAll: TButton
+      Left = 1024
+      Height = 38
+      Top = 10
+      Width = 124
+      Caption = '全部展开'
+      TabOrder = 4
+      OnClick = BtnUnfoldAllClick
+    end
+  end
+  object PanelBottom: TPanel
+    Left = 0
+    Height = 142
+    Top = 670
+    Width = 1180
+    Align = alBottom
+    BevelOuter = bvLowered
+    Caption = ' '
+    ClientHeight = 142
+    ClientWidth = 1180
+    TabOrder = 1
+    object MemoLog: TMemo
+      Left = 8
+      Height = 126
+      Top = 8
+      Width = 1164
+      Align = alClient
+      BorderSpacing.Around = 8
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object PanelLeft: TPanel
+    Left = 0
+    Height = 612
+    Top = 58
+    Width = 570
+    Align = alLeft
+    BevelOuter = bvLowered
+    Caption = ' '
+    ClientHeight = 612
+    ClientWidth = 570
+    TabOrder = 2
+    object LabelLeft: TLabel
+      Left = 10
+      Height = 26
+      Top = 6
+      Width = 550
+      AutoSize = False
+      Caption = '左：TSynLFMSyn（.lfm 对象嵌套折叠）'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object SynMemoLfm: TSynMemo
+      Left = 1
+      Height = 577
+      Top = 34
+      Width = 568
+      Align = alClient
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      Font.Pitch = fpFixed
+      HideSelection = False
+      Lines.Strings = (
+        'object Form1: TForm1'
+        '  Left = 100'
+        '  Top = 80'
+        '  Width = 900'
+        '  Height = 600'
+        '  Caption = ''LFM 折叠演示'''
+        '  object PanelTop: TPanel'
+        '    Left = 0'
+        '    Height = 48'
+        '    Top = 0'
+        '    Width = 900'
+        '    Align = alTop'
+        '    object LabelTitle: TLabel'
+        '      Left = 16'
+        '      Top = 10'
+        '      Width = 400'
+        '      Height = 26'
+        '      Caption = ''标题'''
+        '    end'
+        '  end'
+        '  object PanelBody: TPanel'
+        '    Left = 0'
+        '    Height = 520'
+        '    Top = 48'
+        '    Width = 900'
+        '    Align = alClient'
+        '    object MemoLog: TMemo'
+        '      Left = 12'
+        '      Top = 12'
+        '      Width = 360'
+        '      Height = 240'
+        '      ReadOnly = True'
+        '    end'
+        '  end'
+        'end')
+      ParentFont = False
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+  end
+  object Splitter1: TSplitter
+    Left = 570
+    Height = 612
+    Top = 58
+    Width = 6
+    Align = alLeft
+    ResizeStyle = rsUpdate
+  end
+  object PanelRight: TPanel
+    Left = 576
+    Height = 612
+    Top = 58
+    Width = 604
+    Align = alClient
+    BevelOuter = bvLowered
+    Caption = ' '
+    ClientHeight = 612
+    ClientWidth = 604
+    TabOrder = 3
+    object LabelRight: TLabel
+      Left = 10
+      Height = 26
+      Top = 6
+      Width = 580
+      AutoSize = False
+      Caption = '右：TSynDiffSyn（unified diff 文件 / hunk 折叠）'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object SynMemoDiff: TSynMemo
+      Left = 1
+      Height = 577
+      Top = 34
+      Width = 602
+      Align = alClient
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      Font.Pitch = fpFixed
+      HideSelection = False
+      Lines.Strings = (
+        'diff --git a/src/Form1.lfm b/src/Form1.lfm'
+        'index 3f1a2b4..9c8d7e6 100644'
+        '--- a/src/Form1.lfm'
+        '+++ b/src/Form1.lfm'
+        '@@ -1,12 +1,14 @@'
+        ' object Form1: TForm1'
+        '   Caption = ''旧标题'''
+        '+  object PanelTop: TPanel'
+        '+    Align = alTop'
+        '+  end'
+        '   object MemoLog: TMemo'
+        '     ReadOnly = True'
+        '-    ScrollBars = ssNone'
+        '+    ScrollBars = ssVertical'
+        '   end'
+        ' end')
+      ParentFont = False
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 812
+    Width = 1180
+    Align = alBottom
+    Panels = <
+      item
+        Width = 680
+      end
+      item
+        Width = 500
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end

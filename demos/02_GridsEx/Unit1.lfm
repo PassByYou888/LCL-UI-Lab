@@ -1,0 +1,193 @@
+object Form1: TForm1
+  Left = 80
+  Height = 700
+  Top = 60
+  Width = 1100
+  Caption = 'LCL 高级控件实验 02 - StringGrid / ValueListEditor / HeaderControl / TrackBar'
+  ClientHeight = 700
+  ClientWidth = 1100
+  Color = clBtnFace
+  Font.Height = -16
+  OnCreate = FormCreate
+  OnShow = FormShow
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  object HeaderControl1: THeaderControl
+    Left = 0
+    Height = 36
+    Top = 0
+    Width = 1100
+    Align = alTop
+    DragReorder = False
+    Sections = <
+      item
+        Alignment = taLeftJustify
+        Text = '指标概览: 8 项'
+        Width = 310
+        Visible = True
+      end
+      item
+        Alignment = taLeftJustify
+        Text = '进度阈值: 60'
+        Width = 260
+        Visible = True
+      end
+      item
+        Alignment = taLeftJustify
+        Text = '选中行: 无'
+        Width = 290
+        Visible = True
+      end
+      item
+        Alignment = taLeftJustify
+        Text = '点击表头/拖动分隔线测试事件'
+        Width = 240
+        Visible = True
+      end>
+    OnSectionClick = HeaderControl1SectionClick
+    OnSectionResize = HeaderControl1SectionResize
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 674
+    Width = 1100
+    Align = alBottom
+    Panels = <
+      item
+        Width = 520
+      end
+      item
+        Width = 580
+      end>
+    SimplePanel = False
+    TabOrder = 3
+  end
+  object PanelRight: TPanel
+    Left = 660
+    Height = 638
+    Top = 36
+    Width = 440
+    Align = alRight
+    BevelOuter = bvNone
+    TabOrder = 1
+    object ValueListEditor1: TValueListEditor
+      Left = 0
+      Height = 270
+      Top = 0
+      Width = 440
+      Align = alTop
+      BorderSpacing.Around = 6
+      DisplayOptions = [doColumnTitles, doAutoColResize, doKeyColFixed]
+      DoubleBuffered = True
+      FixedCols = 0
+      KeyOptions = [keyEdit, keyAdd, keyDelete]
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goEditing, goAutoAddRows, goThumbTracking]
+      RowCount = 6
+      Strings.Strings = (
+        '行高=34'
+        '进度阈值=60'
+        '主题=海洋蓝'
+        '模式=标准'
+        '自动保存=是')
+      TabOrder = 0
+      ColWidths = (
+        150
+        250
+      )
+      OnGetPickList = ValueListEditor1GetPickList
+      OnStringsChange = ValueListEditor1StringsChange
+      OnValidate = ValueListEditor1Validate
+    end
+    object GroupBoxThreshold: TGroupBox
+      Left = 6
+      Height = 230
+      Top = 282
+      Width = 428
+      Caption = ' 进度阈值控制 (TTrackBar + TProgressBar) '
+      TabOrder = 1
+      object LabelThreshold: TLabel
+        Left = 18
+        Height = 22
+        Top = 28
+        Width = 380
+        Caption = '拖动滑块调整阈值，网格中的进度条按阈值变色：'
+      end
+      object TrackBar1: TTrackBar
+        Left = 18
+        Height = 40
+        Top = 62
+        Width = 390
+        Frequency = 10
+        Max = 100
+        Position = 60
+        TabOrder = 0
+        TickStyle = tsAuto
+        TickMarks = tmBoth
+        OnChange = TrackBar1Change
+      end
+      object ProgressBar1: TProgressBar
+        Left = 18
+        Height = 24
+        Top = 118
+        Width = 390
+        Max = 100
+        Position = 60
+        TabOrder = 1
+      end
+      object LabelProgress: TLabel
+        Left = 18
+        Height = 24
+        Top = 154
+        Width = 380
+        Caption = '当前阈值 60%，进度条同步显示 60%'
+        Font.Height = -16
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object LabelHint: TLabel
+        Left = 18
+        Height = 22
+        Top = 188
+        Width = 380
+        Caption = '提示：修改右侧表格并点击其它单元格可触发 OnValidate。'
+        Font.Color = clGray
+        ParentFont = False
+      end
+    end
+  end
+  object Grid1: TStringGrid
+    Left = 0
+    Height = 638
+    Top = 36
+    Width = 660
+    Align = alClient
+    ColCount = 5
+    DefaultColWidth = 115
+    DefaultRowHeight = 34
+    DoubleBuffered = True
+    FixedCols = 0
+    FixedRows = 1
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goEditing]
+    RowCount = 9
+    TabOrder = 2
+    OnDrawCell = Grid1DrawCell
+    OnEditingDone = Grid1EditingDone
+    OnSelectCell = Grid1SelectCell
+    OnSetEditText = Grid1SetEditText
+    ColWidths = (
+      150
+      100
+      80
+      190
+      120
+    )
+  end
+  object TimerInit: TTimer
+    Enabled = False
+    Interval = 150
+    OnTimer = TimerInitTimer
+    Left = 500
+    Top = 500
+  end
+end

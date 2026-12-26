@@ -1,0 +1,139 @@
+object Form1: TForm1
+  Left = 170
+  Top = 110
+  Width = 1010
+  Height = 720
+  Caption = 'LCL 控件普查实验 11 - TImageList / TTreeView / TListView'
+  ClientHeight = 720
+  ClientWidth = 1010
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object ImageListSmall: TImageList
+    Left = 24
+    Top = 12
+  end
+  object ImageListLarge: TImageList
+    Width = 32
+    Height = 32
+    Left = 64
+    Top = 12
+  end
+  object LabelTree: TLabel
+    Left = 16
+    Height = 26
+    Top = 14
+    Width = 300
+    AutoSize = False
+    Caption = 'TTreeView + ImageListSmall（目录树）'
+  end
+  object LabelList: TLabel
+    Left = 344
+    Height = 26
+    Top = 14
+    Width = 640
+    AutoSize = False
+    Caption = 'TListView（Columns / SmallImages / LargeImages / OnColumnClick）'
+  end
+  object TreeView1: TTreeView
+    Left = 16
+    Height = 556
+    Top = 46
+    Width = 310
+    Anchors = [akTop, akLeft, akBottom]
+    HideSelection = False
+    Images = ImageListSmall
+    Indent = 24
+    ReadOnly = True
+    TabOrder = 0
+    OnSelectionChanged = TreeView1SelectionChanged
+  end
+  object ListView1: TListView
+    Left = 344
+    Height = 556
+    Top = 46
+    Width = 650
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    Columns = <
+      item
+        Width = 270
+      end
+      item
+        Width = 130
+      end
+      item
+        Width = 110
+      end>
+    LargeImages = ImageListLarge
+    MultiSelect = True
+    RowSelect = True
+    SmallImages = ImageListSmall
+    TabOrder = 1
+    ViewStyle = vsReport
+    OnColumnClick = ListView1ColumnClick
+    OnSelectItem = ListView1SelectItem
+  end
+  object LabelView: TLabel
+    Left = 16
+    Height = 28
+    Top = 620
+    Width = 100
+    AutoSize = False
+    Caption = '视图模式：'
+  end
+  object ComboBoxView: TComboBox
+    Left = 116
+    Height = 34
+    Top = 616
+    Width = 230
+    ItemHeight = 0
+    Style = csDropDownList
+    TabOrder = 2
+    OnChange = ComboBoxViewChange
+  end
+  object CheckBoxCheck: TCheckBox
+    Left = 370
+    Height = 28
+    Top = 620
+    Width = 190
+    Caption = '显示复选框'
+    TabOrder = 3
+    OnChange = CheckBoxCheckChange
+  end
+  object CheckBoxMulti: TCheckBox
+    Left = 566
+    Height = 28
+    Top = 620
+    Width = 190
+    Caption = '允许多选'
+    TabOrder = 4
+    OnChange = CheckBoxMultiChange
+  end
+  object LabelHint: TLabel
+    Left = 764
+    Height = 28
+    Top = 620
+    Width = 230
+    AutoSize = False
+    Caption = '点击“大小”列头可切换排序'
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 692
+    Width = 1010
+    Align = alBottom
+    Panels = <
+      item
+        Width = 420
+      end
+      item
+        Width = 590
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end

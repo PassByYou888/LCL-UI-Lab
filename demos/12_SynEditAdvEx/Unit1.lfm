@@ -1,0 +1,176 @@
+object Form1: TForm1
+  Left = 160
+  Top = 90
+  Width = 1060
+  Height = 740
+  Caption = 'LCL 控件普查实验 12 - TSynMemo 搜索替换 / 书签'
+  ClientHeight = 740
+  ClientWidth = 1060
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object LabelEditor: TLabel
+    Left = 16
+    Height = 26
+    Top = 14
+    Width = 640
+    AutoSize = False
+    Caption = 'TSynMemo + TSynPythonSyn（行号 gutter + 书签标记）'
+  end
+  object SynMemo1: TSynMemo
+    Left = 16
+    Height = 600
+    Top = 46
+    Width = 650
+    Anchors = [akTop, akLeft, akBottom]
+    HideSelection = False
+    Lines.Strings = (
+      '# SynEdit advanced lab: search, replace and bookmarks'
+      'def make_sample(name):'
+      '    sample = name.strip()'
+      '    if not sample:'
+      '        return "empty"'
+      '    # sample: highlight and search target'
+      '    return sample.upper()'
+      ''
+      'def run_sample():'
+      '    sample = make_sample("  demo  ")'
+      '    print("result:", sample)'
+      '    return sample')
+    ScrollBars = ssBoth
+    TabOrder = 0
+    OnChange = SynMemo1Change
+    OnStatusChange = SynMemo1StatusChange
+  end
+  object LabelSearch: TLabel
+    Left = 682
+    Height = 26
+    Top = 14
+    Width = 362
+    AutoSize = False
+    Caption = '搜索 / 替换 / 书签（SynEditSearch API）'
+  end
+  object LabelPattern: TLabel
+    Left = 682
+    Height = 24
+    Top = 50
+    Width = 362
+    AutoSize = False
+    Caption = '查找内容：'
+  end
+  object EditSearch: TEdit
+    Left = 682
+    Height = 34
+    Top = 76
+    Width = 362
+    TabOrder = 1
+    Text = 'sample'
+  end
+  object CheckBoxSensitive: TCheckBox
+    Left = 682
+    Height = 28
+    Top = 118
+    Width = 160
+    Caption = '区分大小写'
+    TabOrder = 2
+  end
+  object CheckBoxWhole: TCheckBox
+    Left = 852
+    Height = 28
+    Top = 118
+    Width = 170
+    Caption = '全词匹配'
+    Checked = True
+    TabOrder = 3
+  end
+  object BtnFind: TButton
+    Left = 682
+    Height = 36
+    Top = 154
+    Width = 170
+    Caption = '查找下一个'
+    TabOrder = 4
+    OnClick = BtnFindClick
+  end
+  object BtnReplaceAll: TButton
+    Left = 862
+    Height = 36
+    Top = 154
+    Width = 182
+    Caption = '全部替换为大写'
+    TabOrder = 5
+    OnClick = BtnReplaceAllClick
+  end
+  object BtnSetBookmarks: TButton
+    Left = 682
+    Height = 36
+    Top = 198
+    Width = 180
+    Caption = '设置书签 0/1'
+    TabOrder = 6
+    OnClick = BtnSetBookmarksClick
+  end
+  object BtnGotoBookmark: TButton
+    Left = 874
+    Height = 36
+    Top = 198
+    Width = 170
+    Caption = '跳到书签 1'
+    TabOrder = 7
+    OnClick = BtnGotoBookmarkClick
+  end
+  object BtnClearBookmarks: TButton
+    Left = 682
+    Height = 36
+    Top = 242
+    Width = 362
+    Caption = '清除书签 0/1'
+    TabOrder = 8
+    OnClick = BtnClearBookmarksClick
+  end
+  object LabelLog: TLabel
+    Left = 682
+    Height = 24
+    Top = 288
+    Width = 362
+    AutoSize = False
+    Caption = '操作日志：'
+  end
+  object MemoLog: TMemo
+    Left = 682
+    Height = 300
+    Top = 316
+    Width = 362
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 9
+  end
+  object LabelHint: TLabel
+    Left = 682
+    Height = 56
+    Top = 624
+    Width = 362
+    AutoSize = False
+    Caption = '提示：书签 0/1 标在第 3/8 行；GotoBookMark(1) 跳到第 8 行。'
+    WordWrap = True
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 712
+    Width = 1060
+    Align = alBottom
+    Panels = <
+      item
+        Width = 500
+      end
+      item
+        Width = 560
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end

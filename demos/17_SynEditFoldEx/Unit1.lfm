@@ -1,0 +1,233 @@
+object Form1: TForm1
+  Left = 120
+  Top = 60
+  Width = 1180
+  Height = 820
+  Caption = 'LCL 控件普查实验 17 - SynEdit 代码折叠 / 折叠栏'
+  ClientHeight = 820
+  ClientWidth = 1180
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PanelTop: TPanel
+    Left = 0
+    Height = 58
+    Top = 0
+    Width = 1180
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 58
+    ClientWidth = 1180
+    Color = 16053492
+    ParentColor = False
+    TabOrder = 0
+    object LabelTitle: TLabel
+      Left = 18
+      Height = 30
+      Top = 13
+      Width = 760
+      AutoSize = False
+      Caption = 'TSynMemo + TSynJScriptSyn + TSynGutterCodeFolding 代码折叠实验'
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LabelLang: TLabel
+      Left = 700
+      Height = 26
+      Top = 17
+      Width = 460
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = '高亮器：TSynJScriptSyn（支持折叠）'
+    end
+  end
+  object PanelSide: TPanel
+    Left = 820
+    Height = 734
+    Top = 58
+    Width = 360
+    Align = alRight
+    BevelOuter = bvLowered
+    ClientHeight = 734
+    ClientWidth = 360
+    TabOrder = 1
+    object LabelOps: TLabel
+      Left = 16
+      Height = 26
+      Top = 14
+      Width = 328
+      AutoSize = False
+      Caption = '折叠操作（程序化 API + 折叠栏鼠标）'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object BtnFoldAll: TButton
+      Left = 16
+      Height = 38
+      Top = 50
+      Width = 328
+      Caption = '全部折叠  FoldAll(0)'
+      TabOrder = 0
+      OnClick = BtnFoldAllClick
+    end
+    object BtnUnfoldAll: TButton
+      Left = 16
+      Height = 38
+      Top = 96
+      Width = 328
+      Caption = '全部展开  UnfoldAll'
+      TabOrder = 1
+      OnClick = BtnUnfoldAllClick
+    end
+    object LabelLine: TLabel
+      Left = 16
+      Height = 26
+      Top = 150
+      Width = 136
+      AutoSize = False
+      Caption = '目标文本行号：'
+    end
+    object SpinEditLine: TSpinEdit
+      Left = 154
+      Height = 34
+      Top = 144
+      Width = 86
+      MaxValue = 200
+      MinValue = 1
+      TabOrder = 2
+      Value = 4
+    end
+    object BtnFoldLine: TButton
+      Left = 246
+      Height = 38
+      Top = 142
+      Width = 98
+      Caption = '折叠第 N 行'
+      TabOrder = 3
+      OnClick = BtnFoldLineClick
+    end
+    object BtnUnfoldLine: TButton
+      Left = 16
+      Height = 38
+      Top = 186
+      Width = 156
+      Caption = '展开第 N 行'
+      TabOrder = 4
+      OnClick = BtnUnfoldLineClick
+    end
+    object BtnFoldCaret: TButton
+      Left = 180
+      Height = 38
+      Top = 186
+      Width = 164
+      Caption = '折叠光标所在行'
+      TabOrder = 5
+      OnClick = BtnFoldCaretClick
+    end
+    object LabelInfo: TLabel
+      Left = 16
+      Height = 26
+      Top = 238
+      Width = 328
+      AutoSize = False
+      Caption = '状态：初始化中...'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object MemoLog: TMemo
+      Left = 16
+      Height = 430
+      Top = 272
+      Width = 328
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 5
+    end
+  end
+  object PanelEditor: TPanel
+    Left = 0
+    Height = 734
+    Top = 58
+    Width = 820
+    Align = alClient
+    BevelOuter = bvLowered
+    Caption = ' '
+    ClientHeight = 734
+    ClientWidth = 820
+    TabOrder = 2
+    object SynMemo1: TSynMemo
+      Left = 1
+      Height = 732
+      Top = 1
+      Width = 818
+      Align = alClient
+      Font.Height = -15
+      Font.Name = 'Consolas'
+      Font.Pitch = fpFixed
+      HideSelection = False
+      Lines.Strings = (
+        '// SynEdit 代码折叠实验：TSynJScriptSyn'
+        '// 大括号块由高亮器自动生成折叠区间'
+        ''
+        'function loadConfig(path) {'
+        '  if (!path) {'
+        '    return { ok: false };'
+        '  }'
+        '  const cfg = {'
+        '    theme: "dark",'
+        '    retries: 3,'
+        '    encoding: "utf8"'
+        '  };'
+        '  return { ok: true, cfg: cfg };'
+        '}'
+        ''
+        'function renderPanel(items) {'
+        '  for (let i = 0; i < items.length; i++) {'
+        '    if (items[i].visible) {'
+        '      drawItem(items[i]);'
+        '    } else {'
+        '      skipItem(items[i]);'
+        '    }'
+        '  }'
+        '  return items.length;'
+        '}'
+        ''
+        '// 折叠状态可以通过 FoldState 读取或写回'
+        'class Demo {'
+        '  constructor(name) {'
+        '    this.name = name;'
+        '  }'
+        '  show() {'
+        '    console.log(this.name);'
+        '  }'
+        '}')
+      ParentFont = False
+      ScrollBars = ssBoth
+      TabOrder = 0
+      OnStatusChange = SynMemo1StatusChange
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 792
+    Width = 1180
+    Align = alBottom
+    Panels = <
+      item
+        Width = 680
+      end
+      item
+        Width = 500
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+end
+

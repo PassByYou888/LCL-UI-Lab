@@ -1,0 +1,210 @@
+object Form1: TForm1
+  Left = 100
+  Height = 680
+  Top = 80
+  Width = 1000
+  Caption = 'LCL 高级控件实验 01 - TreeView / ListView / ToolBar / PopupMenu'
+  ClientHeight = 680
+  ClientWidth = 1000
+  Color = clBtnFace
+  Font.Height = -16
+  OnCreate = FormCreate
+  OnShow = FormShow
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  object ToolBar1: TToolBar
+    Left = 0
+    Height = 36
+    Top = 0
+    Width = 1000
+    Align = alTop
+    AutoSize = True
+    ButtonHeight = 32
+    ButtonWidth = 112
+    ShowCaptions = True
+    TabOrder = 0
+    object ToolButtonAdd: TToolButton
+      Left = 1
+      Top = 1
+      Caption = '新增节点'
+      OnClick = ToolButtonAddClick
+    end
+    object ToolButtonExpand: TToolButton
+      Left = 113
+      Top = 1
+      Caption = '展开全部'
+      OnClick = ToolButtonExpandClick
+    end
+    object ToolButtonCollapse: TToolButton
+      Left = 225
+      Top = 1
+      Caption = '折叠全部'
+      OnClick = ToolButtonCollapseClick
+    end
+    object ToolButtonSep1: TToolButton
+      Left = 337
+      Top = 1
+      Style = tbsSeparator
+    end
+    object ToolButtonSort: TToolButton
+      Left = 349
+      Top = 1
+      Caption = '排序列表'
+      DropdownMenu = PopupMenuSort
+      Style = tbsDropDown
+    end
+    object ToolButtonSep2: TToolButton
+      Left = 476
+      Top = 1
+      Style = tbsSeparator
+    end
+    object ToolButtonDelete: TToolButton
+      Left = 488
+      Top = 1
+      Caption = '删除所选'
+      OnClick = ToolButtonDeleteClick
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 654
+    Width = 1000
+    Align = alBottom
+    Panels = <
+      item
+        Width = 260
+      end
+      item
+        Width = 280
+      end
+      item
+        Width = 260
+      end
+      item
+        Width = 120
+      end>
+    SimplePanel = False
+    SizeGrip = True
+    TabOrder = 3
+  end
+  object TreeView1: TTreeView
+    Left = 0
+    Height = 618
+    Top = 36
+    Width = 340
+    Align = alLeft
+    HideSelection = False
+    HotTrack = True
+    Images = ImageList1
+    Indent = 20
+    RowSelect = True
+    ShowButtons = True
+    ShowLines = True
+    ShowRoot = True
+    TabOrder = 1
+    OnChange = TreeView1Change
+    OnExpanding = TreeView1Expanding
+    OnExpanded = TreeView1Expanded
+    OnCollapsed = TreeView1Collapsed
+    PopupMenu = PopupMenuTree
+  end
+  object Splitter1: TSplitter
+    Left = 340
+    Height = 618
+    Top = 36
+    Width = 6
+    Cursor = crHSplit
+  end
+  object ListView1: TListView
+    Left = 346
+    Height = 618
+    Top = 36
+    Width = 654
+    Align = alClient
+    AutoSort = True
+    AutoSortIndicator = True
+    AutoWidthLastColumn = True
+    Checkboxes = True
+    ColumnClick = True
+    Columns = <
+      item
+        Caption = '编号'
+        Width = 115
+      end
+      item
+        Caption = '节点名称'
+        Width = 225
+      end
+      item
+        Caption = '类型'
+        Width = 130
+      end
+      item
+        Caption = '状态'
+        Width = 130
+      end>
+    GridLines = True
+    HideSelection = False
+    RowSelect = True
+    SmallImages = ImageList1
+    SortType = stText
+    TabOrder = 2
+    ViewStyle = vsReport
+    OnColumnClick = ListView1ColumnClick
+    OnCompare = ListView1Compare
+    OnItemChecked = ListView1ItemChecked
+    OnSelectItem = ListView1SelectItem
+    PopupMenu = PopupMenuTree
+  end
+  object ImageList1: TImageList
+    Left = 20
+    Top = 600
+    Width = 16
+    Height = 16
+  end
+  object PopupMenuSort: TPopupMenu
+    Left = 220
+    Top = 560
+    object MenuItemSortCode: TMenuItem
+      Tag = 0
+      Caption = '按编号升序'
+      OnClick = SortMenuClick
+    end
+    object MenuItemSortName: TMenuItem
+      Tag = 1
+      Caption = '按名称升序'
+      OnClick = SortMenuClick
+    end
+    object MenuItemSortType: TMenuItem
+      Tag = 2
+      Caption = '按类型升序'
+      OnClick = SortMenuClick
+    end
+    object MenuItemSortStatus: TMenuItem
+      Tag = 3
+      Caption = '按状态降序'
+      OnClick = SortMenuClick
+    end
+  end
+  object PopupMenuTree: TPopupMenu
+    Left = 130
+    Top = 560
+    object MenuItemAddChild: TMenuItem
+      Caption = '新增子节点'
+      OnClick = ToolButtonAddClick
+    end
+    object MenuItemDeleteSelected: TMenuItem
+      Caption = '删除所选'
+      OnClick = ToolButtonDeleteClick
+    end
+    object MenuItemExpandAll: TMenuItem
+      Caption = '展开全部'
+      OnClick = ToolButtonExpandClick
+    end
+    object MenuItemCollapseAll: TMenuItem
+      Caption = '折叠全部'
+      OnClick = ToolButtonCollapseClick
+    end
+  end
+end
