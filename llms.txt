@@ -45,14 +45,15 @@ A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 26 standalone `.lfm
 - 23 23_LazReportEx: LazReport report bands, embedded TfrPreview and HTML export (TfrReport, TfrBandView, TfrMemoView, TfrDBDataSet, TfrPreview, TBufDataset, TfrHTMExportFilter)
 - 25 25_ChartToolsEx: TAChart interactive analysis toolset: datapoint click/hint, viewport zoom, legend series toggle and bitmap export (TChart, TLineSeries, TChartToolset, TDataPointClickTool, TDataPointHintTool, TZoomDragTool, TPanDragTool, TImage, TStatusBar)
 - 26 26_CoolBarEx: TCoolBar multi-band toolbar with embedded toolbar and search panel, ShowText/GrabStyle/GrabWidth/Themed switching and live band reflow (TCoolBar, TCoolBand, TToolBar, TToolButton, TPanel, TEdit, TComboBox, TListView, TSpinEdit, TStatusBar, TImageList, TTimer)
+- 27 27_LvlGraphEx: TLvlGraphControl auto-layout dependency graph: nodes/edges, shapes, selection, hover and critical-path highlight, DAG layering pitfalls (TLvlGraphControl, TLvlGraph, TLvlGraphNode, TLvlGraphEdge, TComboBox, TCheckBox, TButton, TMemo, TSplitter, TStatusBar, TTimer)
 
 ## Repository layout
-- `demos/` — 26 lab projects and SampleFiles.
-- `docs/screenshots/` — 99 runtime JPG screenshots.
+- `demos/` — 27 lab projects and SampleFiles.
+- `docs/screenshots/` — 104 runtime JPG screenshots.
 - `docs/UI_DESIGN.md` — design methodology, purpose and click paths.
 - `docs/EXPERIMENTS.md` — per-experiment controls and findings.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platforms.
-- `pmmake.pms` — PascalMake source of truth for all 26 projects.
+- `pmmake.pms` — PascalMake source of truth for all 27 projects.
 
 ## Limits
 - Windows x64 only was built and run; Linux/macOS and Delphi are not verified.

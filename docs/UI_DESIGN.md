@@ -221,6 +221,15 @@
 - 实测要点：`TCoolBand.Text` 通过 LFM 加载后若未在 Canvas 句柄就绪后重算 `FTextWidth/FTextHeight`，带标题会与带内控件重叠并贴底裁剪；在 `FormShow` 访 `Canvas.Handle`、微调 `Font.Height` 触发 `DoFontChanged` 并重设 Band.Text 可修复。带内顺序为抓取条→图标→标题→控件；三带总宽必须小于客户宽避免换行；`ShowText=False` 同时隐藏带首图标；Band 隐藏会连带隐藏宿主控件并自动重排。 
 
 
+### 27 · 27_LvlGraphEx — TLvlGraphControl 自动布局依赖图
+
+- 工程入口：`demos/27_LvlGraphEx/LCLAdv_27_LvlGraph.lpr`；可执行文件：`bin/LCLAdv_27_LvlGraph.exe`。
+- 涉及的控件：TLvlGraphControl、TLvlGraph、TLvlGraphNode、TLvlGraphEdge、TLvlGraphNodeStyle、TLvlGraphEdgeStyle、TLvlGraphCtrlOptions、TComboBox、TCheckBox、TButton、TMemo、TSplitter、TStatusBar、TTimer。
+- 界面用途：深色标题栏 + 左侧 300px 图谱控制台（重新加载示例图、重新自动布局、高亮关键路径、节点形状下拉、直线边/悬停高亮/减少回边复选框、恢复默认选项、事件日志）+ 右侧 `TLvlGraphControl` 白色画布（13 节点 / 19 边发布流水线 DAG）+ 底部 3 段状态栏。
+- 点击路径：启动后看自动分层 DAG；点击“高亮关键路径”把 10 条关键边置蓝；在“节点形状”切换 `矩形 lgnsRectangle`/`椭圆 lgnsEllipse`/`无节点 lgnsNone`；勾选“直线边”切换 `EdgeStyle.Shape`；勾选/取消“悬停高亮节点与相邻边”切换 `lgoHighlightNodeUnderMouse` 与 `lgoHighlightEdgeNearMouse`；勾选/取消“减少回边”切换 `lgoReduceBackEdges`；鼠标点击节点更新左侧“当前节点”与状态栏入/出边统计；点击“重新加载示例图”重建图，点击“重新自动布局”重算层级。`--state=1..5` 自动复现对应截图。
+- 实测要点：`TLvlGraphControl` 在 LazControls 的 `LvlGraphCtrl` 单元；用 `Graph.GetNode/GetEdge` 建图、`MakeFPColor` 上色并设 `Coloring=lgncNone`；节点高度随度数缩放，统一 `Edge.Weight=1.0` 可稳定高度；含环图用 DFS 分层会错位，应使用无环 DAG；`UpdateScrollBars` 常显滚动条；LFM 的 `TComboBox` 不要写 `Text`（默认 `csDropDown` 会触发 OS Code 6），用 `csDropDownList + ItemIndex`。
+
+
 ## 设计经验总结
 
 - **设计文件优先**：先在 `.lfm` 写完整控件树与事件名，再写 `.pas`；每个事件对象名必须在 `TForm1` 的 published 字段中同名声明。

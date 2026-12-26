@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> 面向 Lazarus 4.8 + FPC 3.2.2（LCL）的 UI 控件实证与研究型项目：26 个可编译的 `.lfm + .pas` 实验工程与 99 张实跑截图，沉淀高级控件的属性、事件、可复用写法与踩坑。
+> 面向 Lazarus 4.8 + FPC 3.2.2（LCL）的 UI 控件实证与研究型项目：27 个可编译的 `.lfm + .pas` 实验工程与 104 张实跑截图，沉淀高级控件的属性、事件、可复用写法与踩坑。
 
 中文版：[README.md](README.md) ｜ English: [README_en.md](README_en.md)
 
@@ -11,7 +11,7 @@
 
 ## 它能做什么
 
-- 给 Lazarus/FPC 开发者提供 26 个直接可编译、可改、可复制的 LCL 高级控件实验工程。
+- 给 Lazarus/FPC 开发者提供 27 个直接可编译、可改、可复制的 LCL 高级控件实验工程。
 - 每个实验都用 `.lfm` 设计文件与 `.pas` 逻辑成对实现，并配 2~5 张真实运行截图和逐条实测结论。
 - 覆盖树/列表/表格、虚拟树与 5 万条虚拟列表、TAChart 图表与交互工具集、文件过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、AnchorDocking 停靠与拖放、LazReport 报表、TTaskDialog 原生任务对话框、TAChart 图表工具集与 TCoolBar 多带工具栏。
 - 适合谁：准备做 Lazarus/FPC 桌面 UI 的开发者、需要给 AI 或新人一套可接手 UI 范本的团队。
@@ -19,11 +19,11 @@
 ## 快速开始
 
 ```powershell
-# 1. 预览 PascalMake 将管理的 26 个工程
+# 1. 预览 PascalMake 将管理的 27 个工程
 pmmake pmmake.pms --dry-run
 # 2. 由 pmmake.pms 生成/矫正 .lpi 工程文件
 pmmake pmmake.pms
-# 3. Release 模式全量重建全部 26 个实验
+# 3. Release 模式全量重建全部 27 个实验
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. 运行任一实验并切换截图状态
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -33,13 +33,13 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 
 ## 仓库结构
 
-- `demos/` — 26 个独立实验工程（`.lpr`、`.lfm`、`.pas`、由 pmmake 生成的 `.lpi`）与实验 07 使用的 `SampleFiles/`。
-- `docs/screenshots/` — 99 张真实运行截图。
+- `demos/` — 27 个独立实验工程（`.lpr`、`.lfm`、`.pas`、由 pmmake 生成的 `.lpi`）与实验 07 使用的 `SampleFiles/`。
+- `docs/screenshots/` — 104 张真实运行截图。
 - `docs/UI_DESIGN.md` — 实验方法、界面用途、点击路径与设计经验。
-- `docs/EXPERIMENTS.md` — 26 个实验的控件、事件、属性与踩坑清单。
+- `docs/EXPERIMENTS.md` — 27 个实验的控件、事件、属性与踩坑清单。
 - `docs/PLATFORM_COMPATIBILITY.md` — 已验证与未验证平台边界。
 - `source-data/lab-manifest.json` — 实验与截图说明的结构化清单。
-- `pmmake.pms` — 全部 26 个工程的唯一构建源头。
+- `pmmake.pms` — 全部 27 个工程的唯一构建源头。
 - `llms.txt` — 面向大语言模型的项目速查入口。
 
 ## 实验一览
@@ -71,12 +71,14 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 - **25 TAChart 交互分析工具集：数据点、缩放、图例切换与位图导出**：24 小时 CPU / 内存双曲线，左侧操作面板（全景、定位峰值、隐藏内存、导出 BMP 预览、清除标记），右侧 `TChart` 与底部状态栏；`TChartToolset` 声明 `TDataPointClickTool`、`TDataPointHintTool`、`TZoomDragTool`、`TPanDragTool`。 控件：TChart、TLineSeries、TChartToolset、TDataPointClickTool、TDataPointHintTool、TZoomDragTool、TPanDragTool、TImage、TTimer、TStatusBar。实测要点：数据点点击工具必须显式设置 `Shift = [ssLeft]`，默认空集合不触发 `OnPointClick`；程序化缩放要设置 `Chart1.LogicalExtent := DoubleRect(xmin, ymin, xmax, ymax)`，直接设置 `Axis.Range.Min/Max` 不会裁剪曲线；悬停提示由 `TDataPointHintTool.OnHint` 返回文本，`TZoomDragTool` 用 `Shift=[ssShift, ssLeft]`、`TPanDragTool` 用 `[ssCtrl, ssLeft]`；`TChart.SaveToBitmapFile` 导出位图到 `TImage` 预览；`TLineSeries.Active=False` 可隐藏图例系列。 工程：`demos/25_ChartToolsEx/LCLAdv_25_ChartTools.lpr`。
 - **26 TCoolBar 多带工具栏：带内嵌工具条、搜索面板与视图切换**：类下载器主窗，顶部 `TCoolBar` 三个 `TCoolBand` 同排（快捷操作、搜索与筛选、视图），分别承载 `TToolBar`（新建/开始/暂停）、内嵌 `TEdit + TComboBox` 搜索面板与视图工具条；左侧面板控制隐藏搜索带、ShowText、主题/经典外观、抓手样式与宽度、固定带顺序，右侧 `TListView` 实时筛选 7 条模拟任务。 控件：TCoolBar、TCoolBand、TToolBar、TToolButton、TPanel、TEdit、TComboBox、TListView、TSpinEdit、TSplitter、TStatusBar、TImageList、TTimer。实测要点：`TCoolBand.Text` 从 LFM 加载时若 `Canvas` 句柄尚未分配，`DoFontChanged` 直接返回，`FTextWidth/FTextHeight` 保持为 0，视觉上表现为带标题与带内控件重叠、文字贴底裁剪；在 `FormShow` 中先访问 `CoolBar1.Canvas.Handle`，再微调 `Font.Height` 触发 `DoFontChanged`，并重设每个 Band 的 `Text`，即可恢复正确布局；`ShowText=True` 时带内容顺序为抓取条→图标→标题→带内控件，Band 宽度必须给标题和控件同时留足空间，且三带总宽需小于窗体客户宽否则自动换行；`Band.Visible=False` 会隐藏对应带并自动重排其余带；`ShowText=False` 会同时隐藏带首图标；`GrabStyle/GrabWidth/Themed/FixedOrder` 均可运行期切换。 工程：`demos/26_CoolBarEx/LCLAdv_26_CoolBar.lpr`。
 
+- **27 TLvlGraphControl 自动布局依赖图：节点/边样式、选中高亮与关键路径**：以“LCL-UI-Lab 发布流水线”为例，13 个节点 / 19 条边构成无环 DAG，右侧 `TLvlGraphControl` 自动分层排布并循环展示需求、选型、知识库、设计、编码、构建、实跑、截图、文档、发布与归档；左侧控制台可重新加载、重新布局、高亮关键路径（10 条边）、切换矩形/椭圆/无节点、曲线/直线边、悬停高亮与 `lgoReduceBackEdges`，底部状态栏与单选日志实时反馈。 控件：TLvlGraphControl、TLvlGraph、TLvlGraphNode、TLvlGraphEdge、TLvlGraphNodeStyle、TLvlGraphEdgeStyle、TLvlGraphCtrlOptions、TComboBox、TCheckBox、TButton、TMemo、TSplitter、TStatusBar、TTimer。实测要点：`TLvlGraphControl` 位于 LazControls 的 `LvlGraphCtrl` 单元，需在工程引用 `LazControls`；节点与边通过 `Graph.GetNode/GetEdge` 创建，节点用 `MakeFPColor` 手工上色并设 `NodeStyle.Coloring=lgncNone`；`NodeStyle.Shape` 支持 `lgnsRectangle/lgnsEllipse/lgnsNone`，`EdgeStyle.Shape` 支持 `lgesCurved/lgesStraight`；`Options` 的 `lgoAutoLayout/lgoStraightenGraph/lgoMouseSelects/lgoHighlightNodeUnderMouse/lgoHighlightEdgeNearMouse/lgoReduceBackEdges` 可运行期切换；节点高度按 `Max(InWeight,OutWeight)` 缩放，统一 `Edge.Weight=1.0` 可得到稳定高度；`CreateTopologicalLevels` 对含环图用 DFS 跳过回边会导致层级错乱（回边目标可能落到最左层），应喂无环 DAG，`lgoReduceBackEdges` 只能降低已有回边的节点层级；`UpdateScrollBars` 始终调用 `ShowScrollBar(..., True)`，滚动条会常显；在 LFM 给 `TComboBox` 写 `Text` 且保持默认 `csDropDown` 会在 `CreateWnd` 触发 `OS Code 6: 句柄无效`，改用 `Style=csDropDownList` + `ItemIndex=0` 并去掉 `Text` 即可。 工程：`demos/27_LvlGraphEx/LCLAdv_27_LvlGraph.lpr`。
+
 ## 构建与验证
 
-- Windows x64 + Lazarus 4.8 / FPC 3.2.2：`pmmake pmmake.pms --dry-run` 输出 `projects=26 dproj=0 lpi=26 failed=0 warnings=0`，退出码 0。
-- `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=26 buildfailed=0`，退出码 0。
-- UI 合规：26 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
-- 截图：99 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2：`pmmake pmmake.pms --dry-run` 输出 `projects=27 dproj=0 lpi=27 failed=0 warnings=0`，退出码 0。
+- `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=27 buildfailed=0`，退出码 0。
+- UI 合规：27 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
+- 截图：104 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
 - 未验证：Linux / macOS / Delphi、高 DPI 与多显示器回归。详见 `docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 许可证
@@ -93,24 +95,24 @@ MIT，详见 [`LICENSE`](LICENSE)。第三方 LCL 组件说明见 [`THIRD_PARTY_
 ## 技术体系构成
 
 - 语言与框架：Object Pascal（`{$mode objfpc}`）、Lazarus 4.8 LCL、FPC 3.2.2。
-- 组织形式：26 个独立 `.lfm + .pas` 实验工程，统一由 `pmmake.pms` 生成 `.lpi` 并驱动构建。
-- 覆盖主题：树/列表/表格、输入与布局、虚拟树与虚拟列表、图表、文件与过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、停靠、拖放、函数绘图与表达式解析、TCoolBar 多带工具栏与带内嵌控件。
+- 组织形式：27 个独立 `.lfm + .pas` 实验工程，统一由 `pmmake.pms` 生成 `.lpi` 并驱动构建。
+- 覆盖主题：树/列表/表格、输入与布局、虚拟树与虚拟列表、图表、文件与过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、停靠、拖放、函数绘图与表达式解析、TCoolBar 多带工具栏与带内嵌控件、TLvlGraphControl 自动布局依赖图。
 - 实验记录：`docs/EXPERIMENTS.md`、`docs/UI_DESIGN.md`、`docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 代码量统计
 
-- 源码与工程文件：32 个 `.pas`、26 个 `.lpr`、32 个 `.lfm`、26 个 `.lpi`、1 个 `.pms`，另有实验 24 的 `.manifest`、`.rc`、`.res` 清单资源。
-- 行数：Pascal 代码（`.pas` + `.lpr`）约 9208 行，`.lfm` 设计文件约 5678 行，全部受控文本约 2 万行。
-- 截图：99 张真实运行窗口 JPG（`docs/screenshots/`）。
+- 源码与工程文件：33 个 `.pas`、27 个 `.lpr`、33 个 `.lfm`、27 个 `.lpi`、1 个 `.pms`，另有实验 24 的 `.manifest`、`.rc`、`.res` 清单资源。
+- 行数：Pascal 代码（`.pas` + `.lpr`）约 9740 行，`.lfm` 设计文件约 5920 行，全部受控文本约 2 万行。
+- 截图：104 张真实运行窗口 JPG（`docs/screenshots/`）。
 
 ## AI 重生成成本假设估算
 
-- 假设性估算：若由 AI 从零重写同等规模实验工程与文档，按约 2 万行级文本与 94 张截图复核计，属于中等规模；实际 token 消耗取决于模型与迭代次数。
+- 假设性估算：若由 AI 从零重写同等规模实验工程与文档，按约 2 万行级文本与 104 张截图复核计，属于中等规模；实际 token 消耗取决于模型与迭代次数。
 - 以上为假设性估算，不代表实际发生费用，代码也不一定全部由 AI 生成；仓库不提供费用承诺。
 
 ## Demo 截图
 
-以下 94 张截图均由本仓库实验程序实际运行产生，按实验分组排列，每张图上方一行说明其用途。
+以下 104 张截图均由本仓库实验程序实际运行产生，按实验分组排列，每张图上方一行说明其用途。
 
 ### 实验 01：TreeView / ListView / ToolBar / Splitter
 
@@ -620,3 +622,27 @@ XML 只读面板获得焦点（`09_SynEditEx`）。
 老张（QQ: 600585），GitHub：[PassByYou888](https://github.com/PassByYou888)。
 
 本仓库用于沉淀 Lazarus/FPC LCL 高级控件的可复现实证经验；欢迎通过 Issue / PR 交流，使用前请在本机自行编译验证。
+
+### 实验 27：TLvlGraphControl 自动布局依赖图 / 节点与边样式 / 关键路径高亮
+
+工程：`demos/27_LvlGraphEx/LCLAdv_27_LvlGraph.lpr`，启动 `bin/LCLAdv_27_LvlGraph.exe`。
+
+状态 1：默认 13 节点 / 19 边无环 DAG 从左到右自动分层，节点高度随度数缩放（`--state=1`）。
+
+![状态 1：默认 DAG 自动分层](docs/screenshots/27_LvlGraph_1.jpg)
+
+状态 2：程序化选中「构建」节点，左侧标签与状态栏显示入/出边统计（`--state=2`）。
+
+![状态 2：选中构建节点](docs/screenshots/27_LvlGraph_2.jpg)
+
+状态 3：节点改为椭圆（`lgnsEllipse`）、边改为直线（`lgesStraight`），选中「截图目检」（`--state=3`）。
+
+![状态 3：椭圆节点与直线边](docs/screenshots/27_LvlGraph_3.jpg)
+
+状态 4：悬停「文档」节点，相邻入/出边以高亮色显示（`--state=4`）。
+
+![状态 4：悬停高亮相邻边](docs/screenshots/27_LvlGraph_4.jpg)
+
+状态 5：关键路径 10 条边高亮并选中发布节点「Gitee」（`--state=5`）。
+
+![状态 5：关键路径高亮](docs/screenshots/27_LvlGraph_5.jpg)

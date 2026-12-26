@@ -1,6 +1,6 @@
 # 实验工程目录 / Demo Projects
 
-本目录包含 26 个独立 Lazarus 4.8/FPC 3.2.2 实验工程，全部以 `.lfm` 窗体设计文件 + `.pas` 事件逻辑成对实现。`SampleFiles/` 是实验 07 的示例文件目录，程序按可执行文件相对路径读取。
+本目录包含 27 个独立 Lazarus 4.8/FPC 3.2.2 实验工程，全部以 `.lfm` 窗体设计文件 + `.pas` 事件逻辑成对实现。`SampleFiles/` 是实验 07 的示例文件目录，程序按可执行文件相对路径读取。
 
 ## 目录说明
 
@@ -30,10 +30,11 @@
 - `24_TaskDialogEx/` — TTaskDialog 原生任务对话框；入口 `LCLAdv_24_TaskDialog.lpr`，可执行文件 `bin/LCLAdv_24_TaskDialog.exe`。
 - `25_ChartToolsEx/` — TAChart 交互分析工具集；入口 `LCLAdv_25_ChartTools.lpr`，可执行文件 `bin/LCLAdv_25_ChartTools.exe`。
 - `26_CoolBarEx/` — TCoolBar 多带工具栏与带内嵌搜索面板；入口 `LCLAdv_26_CoolBar.lpr`，可执行文件 `bin/LCLAdv_26_CoolBar.exe`。
+- `27_LvlGraphEx/` — TLvlGraphControl 自动布局依赖图；入口 `LCLAdv_27_LvlGraph.lpr`，可执行文件 `bin/LCLAdv_27_LvlGraph.exe`。
 
 ## 英文 / English
 
-This folder contains 26 standalone Lazarus 4.8 / FPC 3.2.2 lab projects. Each uses a `.lfm` form design file paired with `.pas` event logic. `SampleFiles/` is the sample data folder for lab 07 and is resolved relative to the executable.
+This folder contains 27 standalone Lazarus 4.8 / FPC 3.2.2 lab projects. Each uses a `.lfm` form design file paired with `.pas` event logic. `SampleFiles/` is the sample data folder for lab 07 and is resolved relative to the executable.
 
 - `01_TreeListEx/` — TreeView / ListView / ToolBar / Splitter; entry `LCLAdv_01_TreeList.lpr`, executable `bin/LCLAdv_01_TreeList.exe`.
 - `02_GridsEx/` — StringGrid custom draw / ValueListEditor / HeaderControl; entry `LCLAdv_02_Grids.lpr`, executable `bin/LCLAdv_02_Grids.exe`.
@@ -61,3 +62,4 @@ This folder contains 26 standalone Lazarus 4.8 / FPC 3.2.2 lab projects. Each us
 - `25_ChartToolsEx/` — TAChart 交互分析：TChart 双曲线 + TChartToolset（数据点点击/悬停/Shift 框选缩放/Ctrl 平移）+ LogicalExtent 视口缩放 + 位图导出与 TImage 预览；入口 `LCLAdv_25_ChartTools.lpr`，可执行文件 `bin/LCLAdv_25_ChartTools.exe`。
 - `25_ChartToolsEx/` — TAChart interactive analysis: dual TChart series + TChartToolset (datapoint click/hint, Shift-drag zoom, Ctrl-drag pan) + LogicalExtent viewport zoom + bitmap export with TImage preview; entry `LCLAdv_25_ChartTools.lpr`, executable `bin/LCLAdv_25_ChartTools.exe`.
 - `26_CoolBarEx/` — TCoolBar multi-band toolbar with embedded toolbar and search panel; entry `LCLAdv_26_CoolBar.lpr`, executable `bin/LCLAdv_26_CoolBar.exe`.
+- `27_LvlGraphEx/` — TLvlGraphControl auto-layout dependency graph; entry `LCLAdv_27_LvlGraph.lpr`, executable `bin/LCLAdv_27_LvlGraph.exe`.

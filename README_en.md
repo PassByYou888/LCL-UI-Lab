@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 26 compilable `.lfm + .pas` lab projects and 99 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
+> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 27 compilable `.lfm + .pas` lab projects and 104 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
 
 Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
@@ -19,11 +19,11 @@ Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 ## Quick Start
 
 ```powershell
-# 1. Preview the 26 projects managed by PascalMake
+# 1. Preview the 27 projects managed by PascalMake
 pmmake pmmake.pms --dry-run
 # 2. Generate or correct .lpi files from pmmake.pms
 pmmake pmmake.pms
-# 3. Rebuild all 26 labs in Release mode
+# 3. Rebuild all 27 labs in Release mode
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. Run a lab and switch its screenshot state
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -33,13 +33,13 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 
 ## Repository Layout
 
-- `demos/` — 26 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
-- `docs/screenshots/` — 99 real runtime screenshots.
+- `demos/` — 27 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
+- `docs/screenshots/` — 104 real runtime screenshots.
 - `docs/UI_DESIGN.md` — lab method, purpose, click paths and design lessons.
-- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 26 labs.
+- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 27 labs.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platform boundaries.
 - `source-data/lab-manifest.json` — structured lab and screenshot metadata.
-- `pmmake.pms` — single build source of truth for all 26 projects.
+- `pmmake.pms` — single build source of truth for all 27 projects.
 - `llms.txt` — compact entry point for large language models.
 
 ## Labs at a Glance
@@ -71,12 +71,14 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 - **25 TAChart interactive analysis toolset: datapoints, viewport zoom, legend toggle and bitmap export**: 24-hour CPU / memory dual series, a left action panel (overview, locate peak, hide memory, export BMP preview, clear marker), a right `TChart` and a bottom status bar; `TChartToolset` declares `TDataPointClickTool`, `TDataPointHintTool`, `TZoomDragTool` and `TPanDragTool`. Controls: TChart, TLineSeries, TChartToolset, TDataPointClickTool, TDataPointHintTool, TZoomDragTool, TPanDragTool, TImage, TTimer, TStatusBar. Findings: the datapoint click tool must explicitly set `Shift = [ssLeft]`; with the default empty set `OnPointClick` does not fire. Programmatic zoom requires `Chart1.LogicalExtent := DoubleRect(xmin, ymin, xmax, ymax)`; assigning `Axis.Range.Min/Max` does not clip the curves. Hover hints come from `TDataPointHintTool.OnHint`; `TZoomDragTool` uses `Shift=[ssShift, ssLeft]` and `TPanDragTool` uses `[ssCtrl, ssLeft]`; `TChart.SaveToBitmapFile` exports the bitmap for `TImage` preview; `TLineSeries.Active=False` hides a legend series. Project: `demos/25_ChartToolsEx/LCLAdv_25_ChartTools.lpr`.
 - **26 TCoolBar multi-band toolbar: embedded toolbar, search panel and view switcher**: A downloader-style main window with three `TCoolBand` items in one row (Quick Actions, Search and Filter, View) hosting a `TToolBar` (new/start/pause), an embedded `TEdit + TComboBox` search panel and a view toolbar; the left panel controls hiding the search band, ShowText, themed/classic look, grabber style/width and fixed order, while the right `TListView` filters 7 mock tasks live. Controls: TCoolBar, TCoolBand, TToolBar, TToolButton, TPanel, TEdit, TComboBox, TListView, TSpinEdit, TSplitter, TStatusBar, TImageList, TTimer. Findings: when `TCoolBand.Text` is streamed from LFM before the `Canvas` handle is allocated, `DoFontChanged` returns early and leaves `FTextWidth/FTextHeight` at 0, which shows up as band captions overlapping embedded controls and clipped at the bottom; in `FormShow`, touch `CoolBar1.Canvas.Handle`, nudge `Font.Height` to trigger `DoFontChanged`, and reassign each band Text to restore layout. With `ShowText=True` the band paints grabber, icon, caption, then control, so band width must fit both caption and control, and the sum of visible band widths must stay below the client width or bands wrap. `Band.Visible=False` hides a band and reflows the rest; `ShowText=False` also hides band header icons; `GrabStyle/GrabWidth/Themed/FixedOrder` all switch at runtime. Project: `demos/26_CoolBarEx/LCLAdv_26_CoolBar.lpr`.
 
+- **27 TLvlGraphControl auto-layout dependency graph: node/edge styles, selection and critical-path highlight**: A 13-node / 19-edge acyclic DAG models the LCL-UI-Lab release pipeline (requirements, selection, knowledge base, LFM design, coding, build, run, screenshot review, docs, publishing and archive) and is layered left-to-right by `TLvlGraphControl`. The left console reloads the graph, re-runs `AutoLayout`, highlights the 10-edge critical path, switches rectangle/ellipse/no-node shapes, curved/straight edges, hover highlight and `lgoReduceBackEdges`, while the status bar and event memo report selection and layout events. Controls: TLvlGraphControl, TLvlGraph, TLvlGraphNode, TLvlGraphEdge, TLvlGraphNodeStyle, TLvlGraphEdgeStyle, TLvlGraphCtrlOptions, TComboBox, TCheckBox, TButton, TMemo, TSplitter, TStatusBar, TTimer. Findings: `TLvlGraphControl` lives in LazControls (`LvlGraphCtrl` unit), so the project requires the `LazControls` package; create nodes/edges with `Graph.GetNode/GetEdge`, color nodes with `MakeFPColor` and keep `NodeStyle.Coloring=lgncNone`; `NodeStyle.Shape` supports `lgnsRectangle/lgnsEllipse/lgnsNone` and `EdgeStyle.Shape` supports `lgesCurved/lgesStraight`; `Options` toggles `lgoAutoLayout/lgoStraightenGraph/lgoMouseSelects/lgoHighlightNodeUnderMouse/lgoHighlightEdgeNearMouse/lgoReduceBackEdges` at runtime; node draw size scales with `Max(InWeight,OutWeight)`, and forcing all `Edge.Weight=1.0` yields uniform heights; `CreateTopologicalLevels` skips cycle-closing edges in DFS, so cyclic graphs produce unstable levels (a back-edge target can land in the leftmost level) — feed an acyclic DAG; `lgoReduceBackEdges` only lowers nodes that already have back edges; `UpdateScrollBars` unconditionally calls `ShowScrollBar(..., True)` so scrollbars stay visible; setting `Text` on an LFM `TComboBox` with default `csDropDown` triggers `OS Code 6: invalid handle` during `CreateWnd` — use `Style=csDropDownList`, `ItemIndex=0` and omit `Text`. Project: `demos/27_LvlGraphEx/LCLAdv_27_LvlGraph.lpr`.
+
 ## Build and Verification
 
 - Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=26 dproj=0 lpi=26 failed=0 warnings=0`, exit code 0.
 - `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=26 buildfailed=0`, exit code 0.
-- UI compliance: all 26 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
-- Screenshots: 99 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
+- UI compliance: all 27 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
+- Screenshots: 104 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
 - Not verified: Linux / macOS / Delphi, high-DPI and multi-monitor regression. See `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## License
@@ -93,24 +95,24 @@ MIT. See [`LICENSE`](LICENSE). Third-party LCL package notes: [`THIRD_PARTY_NOTI
 ## Technology Systems
 
 - Language and framework: Object Pascal (`{$mode objfpc}`), Lazarus 4.8 LCL, FPC 3.2.2.
-- Structure: 26 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
+- Structure: 27 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
 - Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop; function plotting and expression parsing; TCoolBar multi-band toolbars with embedded controls.
 - Notes: `docs/EXPERIMENTS.md`, `docs/UI_DESIGN.md`, `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## Code Statistics
 
 - Source and project files: 32 `.pas`, 26 `.lpr`, 32 `.lfm`, 26 `.lpi`, 1 `.pms`, plus the `.manifest`, `.rc` and `.res` resources for lab 24.
-- Lines: about 9208 lines of Pascal code (`.pas` + `.lpr`), about 5678 lines of `.lfm` design files, about 20000 lines of controlled text in total.
-- Screenshots: 99 real runtime window JPGs under `docs/screenshots/`.
+- Lines: about 9740 lines of Pascal code (`.pas` + `.lpr`), about 5920 lines of `.lfm` design files, about 20000 lines of controlled text in total.
+- Screenshots: 104 real runtime window JPGs under `docs/screenshots/`.
 
 ## Hypothetical AI Regeneration Cost Estimate
 
-- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 94 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
+- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 104 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
 - This is a hypothetical estimate, not an actual incurred cost; the code is not guaranteed to be entirely AI-generated, and no cost commitment is made.
 
 ## Demo Screenshots
 
-All 94 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
+All 104 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
 
 ### Lab 01: TreeView / ListView / ToolBar / Splitter
 
@@ -614,6 +616,29 @@ State 5: type filter set to Video narrows the task list to 2 items with a synchr
 
 ![State 5: Video type filter](docs/screenshots/26_CoolBar_5.jpg)
 
+### Lab 27: TLvlGraphControl auto-layout dependency graph / node and edge styles / critical path
+
+Project: `demos/27_LvlGraphEx/LCLAdv_27_LvlGraph.lpr`; executable `bin/LCLAdv_27_LvlGraph.exe`.
+
+State 1: default 13-node / 19-edge acyclic DAG auto-layered left-to-right, node height scaled by degree (`--state=1`).
+
+![State 1: default DAG auto layout](docs/screenshots/27_LvlGraph_1.jpg)
+
+State 2: programmatic selection of Build with in/out edge statistics in the label and status bar (`--state=2`).
+
+![State 2: Build node selected](docs/screenshots/27_LvlGraph_2.jpg)
+
+State 3: ellipse nodes (`lgnsEllipse`) and straight edges (`lgesStraight`), Review selected (`--state=3`).
+
+![State 3: ellipse nodes and straight edges](docs/screenshots/27_LvlGraph_3.jpg)
+
+State 4: hover on Docs highlights connected incoming/outgoing edges (`--state=4`).
+
+![State 4: hover highlights connected edges](docs/screenshots/27_LvlGraph_4.jpg)
+
+State 5: critical path of 10 edges highlighted with release node Gitee selected (`--state=5`).
+
+![State 5: critical path highlighted](docs/screenshots/27_LvlGraph_5.jpg)
 
 ## About the Author
 
