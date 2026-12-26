@@ -4,9 +4,9 @@
 
 - 操作系统：Windows x64。
 - 工具链：Lazarus 4.8，FPC 3.2.2（Win64）。
-- 构建：`pmmake pmmake.pms --dry-run` 发现 19 个 LPI 工程、0 失败；`pmmake pmmake.pms --build --mode=Release --rebuild` 结果 `builds=19 buildfailed=0`。
-- 运行截图：19 个实验共 62 张 JPG 均来自本仓库实验程序实际运行窗口；全部逐张目检。
-- 依赖包：LCL、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、laz.virtualtreeview_package（均为 Lazarus 4.8 自带包）。
+- 构建：`pmmake pmmake.pms --dry-run` 发现 21 个 LPI 工程、0 失败；`pmmake pmmake.pms --build --mode=Release --rebuild` 结果 `builds=21 buildfailed=0`。
+- 运行截图：21 个实验共 70 张 JPG 均来自本仓库实验程序实际运行窗口；全部逐张目检。
+- 依赖包：LCL、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、laz.virtualtreeview_package、lazplotfunction（均为 Lazarus 4.8 自带包；lazplotfunction 需先用 lazbuild 编译该包）。
 
 ## 未验证
 

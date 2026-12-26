@@ -1,7 +1,7 @@
 # LCL-UI-Lab
 
 ## Summary
-A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 19 standalone `.lfm + .pas` experiments and 62 real runtime screenshots. It documents advanced LCL controls, events, properties and pitfalls for Windows x64 desktop UI work.
+A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 21 standalone `.lfm + .pas` experiments and 70 real runtime screenshots. It documents advanced LCL controls, events, properties and pitfalls for Windows x64 desktop UI work.
 
 ## Key facts
 - Language: Object Pascal (Lazarus 4.8 / FPC 3.2.2, LCL, objfpc mode).
@@ -9,10 +9,10 @@ A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 19 standalone `.lfm
 - Mirror: https://gitee.com/passbyyou888/lcl-ui-lab
 - Project page: https://zpascal.net/project.html?id=lcl-ui-lab
 - License: MIT.
-- Verification: 19/19 LPI projects built on Windows x64 with pmmake; 62 runtime screenshots reviewed. Linux/macOS not verified.
+- Verification: 21/21 LPI projects built on Windows x64 with pmmake; 70 runtime screenshots reviewed. Linux/macOS not verified.
 
 ## Quick start
-1. Install Lazarus 4.8 or newer with the bundled packages SynEdit, LazControls, AnchorDocking, DateTimeCtrls, TAChart and laz.virtualtreeview_package.
+1. Install Lazarus 4.8 or newer with the bundled packages SynEdit, LazControls, AnchorDocking, DateTimeCtrls, TAChart, laz.virtualtreeview_package and lazplotfunction.
 2. Run `pmmake pmmake.pms --dry-run` and `pmmake pmmake.pms` to regenerate `.lpi` files.
 3. Run `pmmake pmmake.pms --build --mode=Release --rebuild`.
 4. Launch any `bin/LCLAdv_*.exe` with `--state=1`, `--state=2` or `--state=3` to switch visible states.
@@ -38,14 +38,16 @@ A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 19 standalone `.lfm
 - 17 17_SynEditFoldEx: SynEdit code folding (TSynEdit, TSynGutterCodeFolding, TSynJavaScriptSyn, CodeFold API)
 - 18 18_SynEditMultiEx: SynEdit dual-pane multi-highlighter and independent folding (Two TSynMemo controls, TSynLFMSyn, TSynDiffSyn, TSplitter, independent TSynGutterCodeFolding)
 - 19 19_TreeCustomDrawEx: TreeView advanced custom draw: progress bars, status chips and custom arrows (TTreeView (OnAdvancedCustomDrawItem / OnCustomDrawArrow), TTreeNode.DisplayRect, TStatusBar)
+- 20 20_PlotFunctionEx: TPlotFunctionPanel event-driven function plotting with presets, axes and grid (TPlotFunctionPanel, TPlotXAxis, TPlotYAxis, TTrackBar, TRadioGroup, TCheckBox, TStatusBar)
+- 21 21_PlotExpressionEx: TPlotExpressionPanel expression parser and A/B/C parameter plotting (TPlotExpressionPanel, TFPExpressionParser, TEdit, TRadioGroup, TStatusBar)
 
 ## Repository layout
-- `demos/` — 19 lab projects and SampleFiles.
-- `docs/screenshots/` — 62 runtime JPG screenshots.
+- `demos/` — 21 lab projects and SampleFiles.
+- `docs/screenshots/` — 70 runtime JPG screenshots.
 - `docs/UI_DESIGN.md` — design methodology, purpose and click paths.
 - `docs/EXPERIMENTS.md` — per-experiment controls and findings.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platforms.
-- `pmmake.pms` — PascalMake source of truth for all 19 projects.
+- `pmmake.pms` — PascalMake source of truth for all 21 projects.
 
 ## Limits
 - Windows x64 only was built and run; Linux/macOS and Delphi are not verified.

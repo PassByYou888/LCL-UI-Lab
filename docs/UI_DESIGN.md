@@ -164,6 +164,22 @@
 - 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
 - 实测要点：OnCustomDrawItem 只触发 cdPrePaint，叠加内容应在 OnAdvancedCustomDrawItem 的 cdPostPaint 绘制；方法内局部变量不要命名 Canvas；TTreeView 无 RowHeight；Graphics 无 RGB 函数需自建。
 
+### 20 · 20_PlotFunctionEx — TPlotFunctionPanel 事件驱动函数绘图
+
+- 工程入口：`demos/20_PlotFunctionEx/LCLAdv_20_PlotFunction.lpr`；可执行文件：`bin/LCLAdv_20_PlotFunction.exe`。
+- 涉及的控件：TPlotFunctionPanel、TPlotXAxis/TPlotYAxis、TTrackBar、TRadioGroup、TCheckBox、TStatusBar。
+- 界面用途：左栏选择函数预设、调线宽与 Active，右侧实时显示坐标轴、网格与函数曲线；状态栏回显区间与线宽。
+- 点击路径：启动后选择左侧预设单选 / 拖动 PlotLineWidth 滑块 / 勾选 Active，或使用 `--state=1|2|3|4` 重现截图状态。
+- 实测要点：`lazplotfunction` 包先用 lazbuild 编译；`OnCalcPlot` 为逐像素采样；`Origin/Interval/Ticks/TickMode` 决定坐标范围与刻度；`Caption.Title` 是对象属性；`Active=False` 只画网格。
+
+### 21 · 21_PlotExpressionEx — TPlotExpressionPanel 表达式解析与参数绘图
+
+- 工程入口：`demos/21_PlotExpressionEx/LCLAdv_21_PlotExpression.lpr`；可执行文件：`bin/LCLAdv_21_PlotExpression.exe`。
+- 涉及的控件：TPlotExpressionPanel、TFPExpressionParser、TEdit、TRadioGroup、TStatusBar。
+- 界面用途：表达式输入框 + a/b/c 参数框 + 预设单选，右侧实时重绘解析结果。
+- 点击路径：启动后修改 Expression 或 a/b/c 后点击“应用表达式”，或使用 `--state=1|2|3|4` 重现截图状态。
+- 实测要点：`fpexprpars` 默认不注册 `sin/cos/exp`，需 `Identifiers.AddFunction` 自建；非法表达式会在绘制阶段抛异常弹框，UI 先校验；`Identifiers.AddFloatVariable` 改参后需 Invalidate/Repaint。
+
 ## 设计经验总结
 
 - **设计文件优先**：先在 `.lfm` 写完整控件树与事件名，再写 `.pas`；每个事件对象名必须在 `TForm1` 的 published 字段中同名声明。

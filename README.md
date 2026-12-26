@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> 面向 Lazarus 4.8 + FPC 3.2.2（LCL）的 UI 控件实证与研究型项目：19 个可编译的 `.lfm + .pas` 实验工程与 62 张实跑截图，沉淀高级控件的属性、事件、可复用写法与踩坑。
+> 面向 Lazarus 4.8 + FPC 3.2.2（LCL）的 UI 控件实证与研究型项目：21 个可编译的 `.lfm + .pas` 实验工程与 70 张实跑截图，沉淀高级控件的属性、事件、可复用写法与踩坑。
 
 中文版：[README.md](README.md) ｜ English: [README_en.md](README_en.md)
 
@@ -11,7 +11,7 @@
 
 ## 它能做什么
 
-- 给 Lazarus/FPC 开发者提供 19 个直接可编译、可改、可复制的 LCL 高级控件实验工程。
+- 给 Lazarus/FPC 开发者提供 21 个直接可编译、可改、可复制的 LCL 高级控件实验工程。
 - 每个实验都用 `.lfm` 设计文件与 `.pas` 逻辑成对实现，并配 2~5 张真实运行截图和逐条实测结论。
 - 覆盖树/列表/表格、虚拟树与 5 万条虚拟列表、TAChart 图表、文件过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、AnchorDocking 停靠与拖放。
 - 适合谁：准备做 Lazarus/FPC 桌面 UI 的开发者、需要给 AI 或新人一套可接手 UI 范本的团队。
@@ -19,11 +19,11 @@
 ## 快速开始
 
 ```powershell
-# 1. 预览 PascalMake 将管理的 19 个工程
+# 1. 预览 PascalMake 将管理的 21 个工程
 pmmake pmmake.pms --dry-run
 # 2. 由 pmmake.pms 生成/矫正 .lpi 工程文件
 pmmake pmmake.pms
-# 3. Release 模式全量重建全部 19 个实验
+# 3. Release 模式全量重建全部 21 个实验
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. 运行任一实验并切换截图状态
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -33,13 +33,13 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 
 ## 仓库结构
 
-- `demos/` — 19 个独立实验工程（`.lpr`、`.lfm`、`.pas`、由 pmmake 生成的 `.lpi`）与实验 07 使用的 `SampleFiles/`。
-- `docs/screenshots/` — 62 张真实运行截图。
+- `demos/` — 21 个独立实验工程（`.lpr`、`.lfm`、`.pas`、由 pmmake 生成的 `.lpi`）与实验 07 使用的 `SampleFiles/`。
+- `docs/screenshots/` — 70 张真实运行截图。
 - `docs/UI_DESIGN.md` — 实验方法、界面用途、点击路径与设计经验。
-- `docs/EXPERIMENTS.md` — 19 个实验的控件、事件、属性与踩坑清单。
+- `docs/EXPERIMENTS.md` — 21 个实验的控件、事件、属性与踩坑清单。
 - `docs/PLATFORM_COMPATIBILITY.md` — 已验证与未验证平台边界。
 - `source-data/lab-manifest.json` — 实验与截图说明的结构化清单。
-- `pmmake.pms` — 全部 19 个工程的唯一构建源头。
+- `pmmake.pms` — 全部 21 个工程的唯一构建源头。
 - `llms.txt` — 面向大语言模型的项目速查入口。
 
 ## 实验一览
@@ -63,13 +63,15 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 - **17 SynEdit 代码折叠**：JavaScript 源码演示代码折叠槽的展开/折叠、FoldAll、单行折叠与行号跳转，以及 FoldState 状态显示。 控件：TSynEdit、TSynGutterCodeFolding、TSynJavaScriptSyn、CodeFold 相关 API。实测要点：CodeFoldAction 行号存在 off-by-one 现象，按截图与状态验证实际折叠起始行；折叠槽需配合 TSynGutterCodeFolding。 工程：`demos/17_SynEditFoldEx/LCLAdv_17_SynEditFold.lpr`。
 - **18 SynEdit 双栏多高亮器与独立折叠**：左栏 LFM 窗体定义、右栏统一 Diff：同一窗体中两个不同高亮器协同多个独立代码折叠容器。 控件：两个 TSynMemo、TSynLFMSyn、TSynDiffSyn、TSplitter、独立 TSynGutterCodeFolding。实测要点：TSplitter 在 LCL 4.8 没有 Behavior 属性；双 SynMemo 需分别挂高亮器与折叠槽，避免共享折叠状态。 工程：`demos/18_SynEditMultiEx/LCLAdv_18_SynEditMulti.lpr`。
 - **19 TreeView 高级自绘：进度条、状态徽章与自定义箭头**：交付计划树：在 cdPostPaint 阶段叠加进度条与四色状态徽章，并用 OnCustomDrawArrow 替换默认展开箭头。 控件：TTreeView（OnAdvancedCustomDrawItem / OnCustomDrawArrow）、TTreeNode.DisplayRect、TStatusBar。实测要点：OnCustomDrawItem 只触发 cdPrePaint，叠加内容应在 OnAdvancedCustomDrawItem 的 cdPostPaint 绘制；方法内局部变量不要命名 Canvas；TTreeView 无 RowHeight；Graphics 无 RGB 函数需自建。 工程：`demos/19_TreeCustomDrawEx/LCLAdv_19_TreeCustomDraw.lpr`。
+- **20 TPlotFunctionPanel 事件驱动函数绘图**：三种函数预设（二次函数、正弦叠加、衰减振荡）加 Active 关闭态：OnCalcPlot 按像素采样，坐标轴、刻度、网格与线宽联动。 控件：TPlotFunctionPanel、TPlotXAxis/TPlotYAxis、TTrackBar、TRadioGroup、TCheckBox、TStatusBar。实测要点：来自 `lazplotfunction` 包；`OnCalcPlot(const X: TPlotFloat; out Y: TPlotFloat)` 是采样回调；`XAxis/YAxis` 的 `Origin/Interval/Ticks/TickMode/GridInterval/GridColor/LegendFormat` 控制轴与网格；标题是 `Caption.Title` 对象属性；`Active=False` 只画网格。 工程：`demos/20_PlotFunctionEx/LCLAdv_20_PlotFunction.lpr`。
+- **21 TPlotExpressionPanel 表达式解析与参数绘图**：可编辑表达式加 a/b/c 参数框，三种预设与手改表达式实时重绘。 控件：TPlotExpressionPanel、TFPExpressionParser、TEdit、TRadioGroup、TStatusBar。实测要点：`Identifiers.AddFloatVariable` 运行期改参；`fpexprpars` 默认未注册 `sin/cos/exp`，必须用 `Identifiers.AddFunction('sin', 'F', 'F', @cb)` 注册；非法表达式会在绘制阶段抛 `EExprParser` 并弹异常框，UI 应先校验再应用。 工程：`demos/21_PlotExpressionEx/LCLAdv_21_PlotExpression.lpr`。
 
 ## 构建与验证
 
-- Windows x64 + Lazarus 4.8 / FPC 3.2.2：`pmmake pmmake.pms --dry-run` 输出 `projects=19 dproj=0 lpi=19 failed=0 warnings=0`，退出码 0。
-- `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=19 buildfailed=0`，退出码 0。
-- UI 合规：19 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
-- 截图：62 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2：`pmmake pmmake.pms --dry-run` 输出 `projects=21 dproj=0 lpi=21 failed=0 warnings=0`，退出码 0。
+- `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=21 buildfailed=0`，退出码 0。
+- UI 合规：21 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
+- 截图：70 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
 - 未验证：Linux / macOS / Delphi、高 DPI 与多显示器回归。详见 `docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 许可证
@@ -79,31 +81,31 @@ MIT，详见 [`LICENSE`](LICENSE)。第三方 LCL 组件说明见 [`THIRD_PARTY_
 ## 项目依赖关系
 
 - 构建工具：Lazarus 4.8（含 FPC 3.2.2）与 PascalMake（`pmmake`，仓库地址 https://github.com/PassByYou888/Z-PasMake ）。
-- 依赖包：LCL、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、laz.virtualtreeview_package，均为 Lazarus 发行版自带组件包，仓库不重复打包。
+- 依赖包：LCL、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、laz.virtualtreeview_package、lazplotfunction，均为 Lazarus 发行版自带组件包，仓库不重复打包。
 - 运行环境：Windows x64 桌面；Linux/macOS 与 Delphi 未验证，详见 `docs/PLATFORM_COMPATIBILITY.md`。
 - 许可与第三方说明：MIT（`LICENSE`）；第三方组件见 `THIRD_PARTY_NOTICES.md`。
 
 ## 技术体系构成
 
 - 语言与框架：Object Pascal（`{$mode objfpc}`）、Lazarus 4.8 LCL、FPC 3.2.2。
-- 组织形式：19 个独立 `.lfm + .pas` 实验工程，统一由 `pmmake.pms` 生成 `.lpi` 并驱动构建。
-- 覆盖主题：树/列表/表格、输入与布局、虚拟树与虚拟列表、图表、文件与过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、停靠、拖放。
+- 组织形式：21 个独立 `.lfm + .pas` 实验工程，统一由 `pmmake.pms` 生成 `.lpi` 并驱动构建。
+- 覆盖主题：树/列表/表格、输入与布局、虚拟树与虚拟列表、图表、文件与过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、停靠、拖放、函数绘图与表达式解析。
 - 实验记录：`docs/EXPERIMENTS.md`、`docs/UI_DESIGN.md`、`docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 代码量统计
 
-- 源码与工程文件：22 个 `.pas`、19 个 `.lpr`、22 个 `.lfm`、19 个 `.lpi`、1 个 `.pms`。
-- 行数：Pascal 代码（`.pas` + `.lpr`）约 6708 行，`.lfm` 设计文件约 4090 行，全部受控文本约 13587 行。
-- 截图：62 张真实运行窗口 JPG（`docs/screenshots/`）。
+- 源码与工程文件：24 个 `.pas`、21 个 `.lpr`、24 个 `.lfm`、21 个 `.lpi`、1 个 `.pms`。
+- 行数：Pascal 代码（`.pas` + `.lpr`）约 7335 行，`.lfm` 设计文件约 4522 行，全部受控文本约 21742 行。
+- 截图：70 张真实运行窗口 JPG（`docs/screenshots/`）。
 
 ## AI 重生成成本假设估算
 
-- 假设性估算：若由 AI 从零重写同等规模实验工程与文档，按约 2 万行级文本与 62 张截图复核计，属于中等规模；实际 token 消耗取决于模型与迭代次数。
+- 假设性估算：若由 AI 从零重写同等规模实验工程与文档，按约 2 万行级文本与 70 张截图复核计，属于中等规模；实际 token 消耗取决于模型与迭代次数。
 - 以上为假设性估算，不代表实际发生费用，代码也不一定全部由 AI 生成；仓库不提供费用承诺。
 
 ## Demo 截图
 
-以下 62 张截图均由本仓库实验程序实际运行产生，按实验分组排列，每张图上方一行说明其用途。
+以下 70 张截图均由本仓库实验程序实际运行产生，按实验分组排列，每张图上方一行说明其用途。
 
 ### 实验 01：TreeView / ListView / ToolBar / Splitter
 
@@ -428,6 +430,46 @@ XML 只读面板获得焦点（`09_SynEditEx`）。
 状态 3：全部任务完成 100%，满进度条与绿色徽章（`19_TreeCustomDrawEx`）。
 
 ![状态 3：全部任务完成 100%，满进度条与绿色徽章](docs/screenshots/19_TreeCustomDraw_3.jpg)
+
+### 实验 20：TPlotFunctionPanel 事件驱动函数绘图
+
+工程：`demos/20_PlotFunctionEx/LCLAdv_20_PlotFunction.lpr`，启动 `bin/LCLAdv_20_PlotFunction.exe`。
+
+状态 1：二次函数 y=0.18x²-2.4x+1，完整网格与坐标轴（`20_PlotFunctionEx`）。
+
+![状态 1：二次函数 y=0.18x²-2.4x+1，完整网格与坐标轴](docs/screenshots/20_PlotFunction_1.jpg)
+
+状态 2：正弦叠加，线宽 4，X [0,12] Y [-6,6]（`20_PlotFunctionEx`）。
+
+![状态 2：正弦叠加，线宽 4，X [0,12] Y [-6,6]](docs/screenshots/20_PlotFunction_2.jpg)
+
+状态 3：衰减振荡，X [0,24]，阻尼曲线（`20_PlotFunctionEx`）。
+
+![状态 3：衰减振荡，X [0,24]，阻尼曲线](docs/screenshots/20_PlotFunction_3.jpg)
+
+状态 4：Active=False，仅绘制坐标轴与网格（`20_PlotFunctionEx`）。
+
+![状态 4：Active=False，仅绘制坐标轴与网格](docs/screenshots/20_PlotFunction_4.jpg)
+
+### 实验 21：TPlotExpressionPanel 表达式解析与参数绘图
+
+工程：`demos/21_PlotExpressionEx/LCLAdv_21_PlotExpression.lpr`，启动 `bin/LCLAdv_21_PlotExpression.exe`。
+
+状态 1：表达式二次函数，a=0.18 b=-2.4 c=1（`21_PlotExpressionEx`）。
+
+![状态 1：表达式二次函数，a=0.18 b=-2.4 c=1](docs/screenshots/21_PlotExpression_1.jpg)
+
+状态 2：sin/cos 组合，a=4.2 b=1.0 c=1.6（`21_PlotExpressionEx`）。
+
+![状态 2：sin/cos 组合，a=4.2 b=1.0 c=1.6](docs/screenshots/21_PlotExpression_2.jpg)
+
+状态 3：exp 衰减振荡，a=8 b=0.12 c=1.45（`21_PlotExpressionEx`）。
+
+![状态 3：exp 衰减振荡，a=8 b=0.12 c=1.45](docs/screenshots/21_PlotExpression_3.jpg)
+
+状态 4：手改表达式 a*x*x/10 - b*sin(c*x)（`21_PlotExpressionEx`）。
+
+![状态 4：手改表达式 a*x*x/10 - b*sin(c*x)](docs/screenshots/21_PlotExpression_4.jpg)
 
 ## 关于作者
 

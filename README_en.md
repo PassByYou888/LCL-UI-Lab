@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 19 compilable `.lfm + .pas` lab projects and 62 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
+> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 21 compilable `.lfm + .pas` lab projects and 70 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
 
 Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
@@ -11,7 +11,7 @@ Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
 ## What It Does
 
-- Gives Lazarus/FPC developers 19 compilable, editable and copyable LCL advanced-control labs.
+- Gives Lazarus/FPC developers 21 compilable, editable and copyable LCL advanced-control labs.
 - Every lab pairs a real `.lfm` form design file with `.pas` event logic and ships 2-5 real runtime screenshots plus measured findings.
 - Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop.
 - For Lazarus/FPC desktop UI developers and teams who need UI examples that both humans and AI can pick up and maintain.
@@ -19,11 +19,11 @@ Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 ## Quick Start
 
 ```powershell
-# 1. Preview the 19 projects managed by PascalMake
+# 1. Preview the 21 projects managed by PascalMake
 pmmake pmmake.pms --dry-run
 # 2. Generate or correct .lpi files from pmmake.pms
 pmmake pmmake.pms
-# 3. Rebuild all 19 labs in Release mode
+# 3. Rebuild all 21 labs in Release mode
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. Run a lab and switch its screenshot state
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -33,13 +33,13 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 
 ## Repository Layout
 
-- `demos/` — 19 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
-- `docs/screenshots/` — 62 real runtime screenshots.
+- `demos/` — 21 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
+- `docs/screenshots/` — 70 real runtime screenshots.
 - `docs/UI_DESIGN.md` — lab method, purpose, click paths and design lessons.
-- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 19 labs.
+- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 21 labs.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platform boundaries.
 - `source-data/lab-manifest.json` — structured lab and screenshot metadata.
-- `pmmake.pms` — single build source of truth for all 19 projects.
+- `pmmake.pms` — single build source of truth for all 21 projects.
 - `llms.txt` — compact entry point for large language models.
 
 ## Labs at a Glance
@@ -63,13 +63,15 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 - **17 SynEdit code folding**: JavaScript source exercises folding gutter expand/collapse, FoldAll, single-line folding, line jumps and FoldState readout. Controls: TSynEdit, TSynGutterCodeFolding, TSynJavaScriptSyn, CodeFold API. Finding: CodeFoldAction line indexing showed an off-by-one effect locally; verify the collapsed start line visually; folding gutter requires TSynGutterCodeFolding. Project: `demos/17_SynEditFoldEx/LCLAdv_17_SynEditFold.lpr`.
 - **18 SynEdit dual-pane multi-highlighter and independent folding**: Left pane shows an LFM form definition, right pane a unified diff: two highlighters with independent folding containers in one form. Controls: Two TSynMemo controls, TSynLFMSyn, TSynDiffSyn, TSplitter, independent TSynGutterCodeFolding. Finding: TSplitter has no Behavior property in LCL 4.8; each TSynMemo needs its own highlighter and folding gutter to avoid shared fold state. Project: `demos/18_SynEditMultiEx/LCLAdv_18_SynEditMulti.lpr`.
 - **19 TreeView advanced custom draw: progress bars, status chips and custom arrows**: Delivery plan tree: overlays progress bars and four-color status chips in cdPostPaint, and replaces default expand arrows with OnCustomDrawArrow. Controls: TTreeView (OnAdvancedCustomDrawItem / OnCustomDrawArrow), TTreeNode.DisplayRect, TStatusBar. Finding: OnCustomDrawItem only fires cdPrePaint, so overlay drawing belongs in OnAdvancedCustomDrawItem at cdPostPaint; avoid naming locals Canvas; TTreeView has no RowHeight; Graphics lacks RGB, so provide a helper. Project: `demos/19_TreeCustomDrawEx/LCLAdv_19_TreeCustomDraw.lpr`.
+- **20 TPlotFunctionPanel event-driven function plotting**: Three presets (quadratic, sine sum, damped oscillation) plus an Active-off state: OnCalcPlot samples each pixel while axes, ticks, grid and line width update live. Controls: TPlotFunctionPanel, TPlotXAxis/TPlotYAxis, TTrackBar, TRadioGroup, TCheckBox, TStatusBar. Finding: comes from the `lazplotfunction` package; `OnCalcPlot(const X: TPlotFloat; out Y: TPlotFloat)` is the sampling callback; `XAxis/YAxis` expose `Origin/Interval/Ticks/TickMode/GridInterval/GridColor/LegendFormat`; the title is the object property `Caption.Title`; `Active=False` draws grid only. Project: `demos/20_PlotFunctionEx/LCLAdv_20_PlotFunction.lpr`.
+- **21 TPlotExpressionPanel expression parser and parameter plotting**: Editable expression plus a/b/c parameter edits; three presets and a hand-edited expression redraw live. Controls: TPlotExpressionPanel, TFPExpressionParser, TEdit, TRadioGroup, TStatusBar. Finding: `Identifiers.AddFloatVariable` updates parameters at runtime; `fpexprpars` does not register `sin/cos/exp` by default, so register them with `Identifiers.AddFunction('sin', 'F', 'F', @cb)`; invalid expressions raise `EExprParser` during painting and open an exception dialog, so validate first. Project: `demos/21_PlotExpressionEx/LCLAdv_21_PlotExpression.lpr`.
 
 ## Build and Verification
 
-- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=19 dproj=0 lpi=19 failed=0 warnings=0`, exit code 0.
-- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=19 buildfailed=0`, exit code 0.
-- UI compliance: all 19 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
-- Screenshots: 62 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=21 dproj=0 lpi=21 failed=0 warnings=0`, exit code 0.
+- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=21 buildfailed=0`, exit code 0.
+- UI compliance: all 21 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
+- Screenshots: 70 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
 - Not verified: Linux / macOS / Delphi, high-DPI and multi-monitor regression. See `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## License
@@ -79,31 +81,31 @@ MIT. See [`LICENSE`](LICENSE). Third-party LCL package notes: [`THIRD_PARTY_NOTI
 ## Dependencies
 
 - Build tools: Lazarus 4.8 (with FPC 3.2.2) and PascalMake (`pmmake`, https://github.com/PassByYou888/Z-PasMake ).
-- Packages: LCL, SynEdit, LazControls, AnchorDocking, DateTimeCtrls, TAChart and laz.virtualtreeview_package, all bundled with the Lazarus distribution; this repository does not vendor them.
+- Packages: LCL, SynEdit, LazControls, AnchorDocking, DateTimeCtrls, TAChart, laz.virtualtreeview_package and lazplotfunction, all bundled with the Lazarus distribution; this repository does not vendor them.
 - Runtime: Windows x64 desktop; Linux/macOS and Delphi are not verified. See `docs/PLATFORM_COMPATIBILITY.md`.
 - License and notices: MIT (`LICENSE`); third-party packages in `THIRD_PARTY_NOTICES.md`.
 
 ## Technology Systems
 
 - Language and framework: Object Pascal (`{$mode objfpc}`), Lazarus 4.8 LCL, FPC 3.2.2.
-- Structure: 19 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
-- Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop.
+- Structure: 21 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
+- Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop; function plotting and expression parsing.
 - Notes: `docs/EXPERIMENTS.md`, `docs/UI_DESIGN.md`, `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## Code Statistics
 
-- Source and project files: 22 `.pas`, 19 `.lpr`, 22 `.lfm`, 19 `.lpi`, 1 `.pms`.
-- Lines: about 6708 lines of Pascal code (`.pas` + `.lpr`), about 4090 lines of `.lfm` design files, about 13587 lines of controlled text in total.
-- Screenshots: 62 real runtime window JPGs under `docs/screenshots/`.
+- Source and project files: 24 `.pas`, 21 `.lpr`, 24 `.lfm`, 21 `.lpi`, 1 `.pms`.
+- Lines: about 7335 lines of Pascal code (`.pas` + `.lpr`), about 4522 lines of `.lfm` design files, about 21742 lines of controlled text in total.
+- Screenshots: 70 real runtime window JPGs under `docs/screenshots/`.
 
 ## Hypothetical AI Regeneration Cost Estimate
 
-- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 62 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
+- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 70 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
 - This is a hypothetical estimate, not an actual incurred cost; the code is not guaranteed to be entirely AI-generated, and no cost commitment is made.
 
 ## Demo Screenshots
 
-All 62 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
+All 70 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
 
 ### Lab 01: TreeView / ListView / ToolBar / Splitter
 
@@ -428,6 +430,46 @@ State 2: after one advance, root 73% and architecture design 100% (`19_TreeCusto
 State 3: all tasks complete at 100% with full progress bars and green chips (`19_TreeCustomDrawEx`).
 
 ![State 3: all tasks complete at 100% with full progress bars and green chips](docs/screenshots/19_TreeCustomDraw_3.jpg)
+
+### Lab 20: TPlotFunctionPanel event-driven function plotting
+
+Project: `demos/20_PlotFunctionEx/LCLAdv_20_PlotFunction.lpr`; launch `bin/LCLAdv_20_PlotFunction.exe`.
+
+State 1: quadratic y=0.18x²-2.4x+1 with full grid and axes (`20_PlotFunctionEx`).
+
+![State 1: quadratic y=0.18x²-2.4x+1 with full grid and axes](docs/screenshots/20_PlotFunction_1.jpg)
+
+State 2: sine sum, 4 px line, X [0,12] Y [-6,6] (`20_PlotFunctionEx`).
+
+![State 2: sine sum, 4 px line, X [0,12] Y [-6,6]](docs/screenshots/20_PlotFunction_2.jpg)
+
+State 3: damped oscillation over X [0,24] (`20_PlotFunctionEx`).
+
+![State 3: damped oscillation over X [0,24]](docs/screenshots/20_PlotFunction_3.jpg)
+
+State 4: Active=False, axes and grid only (`20_PlotFunctionEx`).
+
+![State 4: Active=False, axes and grid only](docs/screenshots/20_PlotFunction_4.jpg)
+
+### Lab 21: TPlotExpressionPanel expression parser and parameter plotting
+
+Project: `demos/21_PlotExpressionEx/LCLAdv_21_PlotExpression.lpr`; launch `bin/LCLAdv_21_PlotExpression.exe`.
+
+State 1: quadratic expression, a=0.18 b=-2.4 c=1 (`21_PlotExpressionEx`).
+
+![State 1: quadratic expression, a=0.18 b=-2.4 c=1](docs/screenshots/21_PlotExpression_1.jpg)
+
+State 2: sin/cos combination, a=4.2 b=1.0 c=1.6 (`21_PlotExpressionEx`).
+
+![State 2: sin/cos combination, a=4.2 b=1.0 c=1.6](docs/screenshots/21_PlotExpression_2.jpg)
+
+State 3: exp damped oscillation, a=8 b=0.12 c=1.45 (`21_PlotExpressionEx`).
+
+![State 3: exp damped oscillation, a=8 b=0.12 c=1.45](docs/screenshots/21_PlotExpression_3.jpg)
+
+State 4: hand-edited expression a*x*x/10 - b*sin(c*x) (`21_PlotExpressionEx`).
+
+![State 4: hand-edited expression a*x*x/10 - b*sin(c*x)](docs/screenshots/21_PlotExpression_4.jpg)
 
 ## About the Author
 

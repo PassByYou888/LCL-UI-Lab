@@ -137,6 +137,20 @@
 - 展示内容：交付计划树：在 cdPostPaint 阶段叠加进度条与四色状态徽章，并用 OnCustomDrawArrow 替换默认展开箭头。
 - 实测结论：OnCustomDrawItem 只触发 cdPrePaint，叠加内容应在 OnAdvancedCustomDrawItem 的 cdPostPaint 绘制；方法内局部变量不要命名 Canvas；TTreeView 无 RowHeight；Graphics 无 RGB 函数需自建。
 
+### 20 TPlotFunctionPanel 事件驱动函数绘图
+
+- 目录：`demos/20_PlotFunctionEx`；工程入口：`LCLAdv_20_PlotFunction.lpr`；可执行文件 `bin/LCLAdv_20_PlotFunction.exe`。
+- 控件：TPlotFunctionPanel、TPlotXAxis/TPlotYAxis、TTrackBar、TRadioGroup、TCheckBox、TStatusBar
+- 展示内容：二次函数、正弦叠加、衰减振荡三种预设与 Active 关闭态，展示坐标轴、刻度、网格、标题与线宽联动。
+- 实测结论：`lazplotfunction` 包需先用 lazbuild 编译；`OnCalcPlot(const X: TPlotFloat; out Y: TPlotFloat)` 是逐像素采样回调；`XAxis/YAxis` 通过 `Origin/Interval/Ticks/TickMode/GridInterval/GridColor/LegendFormat` 配置；`Caption.Title` 为对象属性；`Active=False` 只保留网格。
+
+### 21 TPlotExpressionPanel 表达式解析与参数绘图
+
+- 目录：`demos/21_PlotExpressionEx`；工程入口：`LCLAdv_21_PlotExpression.lpr`；可执行文件 `bin/LCLAdv_21_PlotExpression.exe`。
+- 控件：TPlotExpressionPanel、TFPExpressionParser、TEdit、TRadioGroup、TStatusBar
+- 展示内容：可编辑表达式与 a/b/c 参数输入，三种预设及手改表达式实时重绘。
+- 实测结论：`Identifiers.AddFloatVariable` 可在运行期改参数；`fpexprpars` 默认**没有**注册 `sin/cos/exp`，需用 `Identifiers.AddFunction('sin','F','F',@cb)` 自建；非法表达式会在绘制阶段抛 `EExprParser` 并弹异常框，UI 应先校验。
+
 ## English
 
 ### 01 TreeView / ListView / ToolBar / Splitter

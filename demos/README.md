@@ -1,6 +1,6 @@
 # 实验工程目录 / Demo Projects
 
-本目录包含 19 个独立 Lazarus 4.8/FPC 3.2.2 实验工程，全部以 `.lfm` 窗体设计文件 + `.pas` 事件逻辑成对实现。`SampleFiles/` 是实验 07 的示例文件目录，程序按可执行文件相对路径读取。
+本目录包含 21 个独立 Lazarus 4.8/FPC 3.2.2 实验工程，全部以 `.lfm` 窗体设计文件 + `.pas` 事件逻辑成对实现。`SampleFiles/` 是实验 07 的示例文件目录，程序按可执行文件相对路径读取。
 
 ## 目录说明
 
@@ -23,10 +23,12 @@
 - `17_SynEditFoldEx/` — SynEdit 代码折叠；入口 `LCLAdv_17_SynEditFold.lpr`，可执行文件 `bin/LCLAdv_17_SynEditFold.exe`。
 - `18_SynEditMultiEx/` — SynEdit 双栏多高亮器与独立折叠；入口 `LCLAdv_18_SynEditMulti.lpr`，可执行文件 `bin/LCLAdv_18_SynEditMulti.exe`。
 - `19_TreeCustomDrawEx/` — TreeView 高级自绘：进度条、状态徽章与自定义箭头；入口 `LCLAdv_19_TreeCustomDraw.lpr`，可执行文件 `bin/LCLAdv_19_TreeCustomDraw.exe`。
+- `20_PlotFunctionEx/` — TPlotFunctionPanel 事件驱动函数绘图（预设曲线、坐标轴、网格、Active 开关）；入口 `LCLAdv_20_PlotFunction.lpr`，可执行文件 `bin/LCLAdv_20_PlotFunction.exe`。
+- `21_PlotExpressionEx/` — TPlotExpressionPanel 表达式解析与 A/B/C 参数绘图；入口 `LCLAdv_21_PlotExpression.lpr`，可执行文件 `bin/LCLAdv_21_PlotExpression.exe`。
 
 ## 英文 / English
 
-This folder contains 19 standalone Lazarus 4.8 / FPC 3.2.2 lab projects. Each uses a `.lfm` form design file paired with `.pas` event logic. `SampleFiles/` is the sample data folder for lab 07 and is resolved relative to the executable.
+This folder contains 21 standalone Lazarus 4.8 / FPC 3.2.2 lab projects. Each uses a `.lfm` form design file paired with `.pas` event logic. `SampleFiles/` is the sample data folder for lab 07 and is resolved relative to the executable.
 
 - `01_TreeListEx/` — TreeView / ListView / ToolBar / Splitter; entry `LCLAdv_01_TreeList.lpr`, executable `bin/LCLAdv_01_TreeList.exe`.
 - `02_GridsEx/` — StringGrid custom draw / ValueListEditor / HeaderControl; entry `LCLAdv_02_Grids.lpr`, executable `bin/LCLAdv_02_Grids.exe`.
