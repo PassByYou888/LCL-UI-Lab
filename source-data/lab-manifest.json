@@ -691,6 +691,48 @@
       "lab": "21",
       "caption_zh": "状态 4：手改表达式 a*x*x/10 - b*sin(c*x)",
       "caption_en": "State 4: hand-edited expression a*x*x/10 - b*sin(c*x)"
+    },
+    {
+      "file": "docs/screenshots/22_AnchorFloat_1.jpg",
+      "lab": "22",
+      "caption_zh": "状态 1：默认三栏停靠布局",
+      "caption_en": "State 1: default three-pane docked layout"
+    },
+    {
+      "file": "docs/screenshots/22_AnchorFloat_2.jpg",
+      "lab": "22",
+      "caption_zh": "状态 2：ManualFloat 后主窗体（属性面板浮动）",
+      "caption_en": "State 2: main form after ManualFloat (properties floating)"
+    },
+    {
+      "file": "docs/screenshots/22_AnchorFloat_2_float.jpg",
+      "lab": "22",
+      "caption_zh": "状态 2：浮动属性面板窗口（运行时标题）",
+      "caption_en": "State 2: floating properties window (runtime title)"
+    },
+    {
+      "file": "docs/screenshots/22_AnchorFloat_3.jpg",
+      "lab": "22",
+      "caption_zh": "状态 3：浮动布局已保存到 XML",
+      "caption_en": "State 3: floating layout saved to XML"
+    },
+    {
+      "file": "docs/screenshots/22_AnchorFloat_3_float.jpg",
+      "lab": "22",
+      "caption_zh": "状态 3：浮动属性面板窗口",
+      "caption_en": "State 3: floating properties window"
+    },
+    {
+      "file": "docs/screenshots/22_AnchorFloat_4.jpg",
+      "lab": "22",
+      "caption_zh": "状态 4：加载 XML 布局后恢复浮动（IsFloating=True）",
+      "caption_en": "State 4: layout loaded from XML and floating restored (IsFloating=True)"
+    },
+    {
+      "file": "docs/screenshots/22_AnchorFloat_4_float.jpg",
+      "lab": "22",
+      "caption_zh": "状态 4：从 XML 恢复的浮动属性面板",
+      "caption_en": "State 4: floating properties panel restored from XML"
     }
   ]
 }
