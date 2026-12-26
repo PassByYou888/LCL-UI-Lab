@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 21 compilable `.lfm + .pas` lab projects and 70 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
+> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 22 compilable `.lfm + .pas` lab projects and 77 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
 
 Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
@@ -11,7 +11,7 @@ Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
 ## What It Does
 
-- Gives Lazarus/FPC developers 21 compilable, editable and copyable LCL advanced-control labs.
+- Gives Lazarus/FPC developers 22 compilable, editable and copyable LCL advanced-control labs.
 - Every lab pairs a real `.lfm` form design file with `.pas` event logic and ships 2-5 real runtime screenshots plus measured findings.
 - Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop.
 - For Lazarus/FPC desktop UI developers and teams who need UI examples that both humans and AI can pick up and maintain.
@@ -23,7 +23,7 @@ Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 pmmake pmmake.pms --dry-run
 # 2. Generate or correct .lpi files from pmmake.pms
 pmmake pmmake.pms
-# 3. Rebuild all 21 labs in Release mode
+# 3. Rebuild all 22 labs in Release mode
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. Run a lab and switch its screenshot state
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -36,10 +36,10 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 - `demos/` — 21 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
 - `docs/screenshots/` — 70 real runtime screenshots.
 - `docs/UI_DESIGN.md` — lab method, purpose, click paths and design lessons.
-- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 21 labs.
+- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 22 labs.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platform boundaries.
 - `source-data/lab-manifest.json` — structured lab and screenshot metadata.
-- `pmmake.pms` — single build source of truth for all 21 projects.
+- `pmmake.pms` — single build source of truth for all 22 projects.
 - `llms.txt` — compact entry point for large language models.
 
 ## Labs at a Glance
@@ -65,12 +65,13 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 - **19 TreeView advanced custom draw: progress bars, status chips and custom arrows**: Delivery plan tree: overlays progress bars and four-color status chips in cdPostPaint, and replaces default expand arrows with OnCustomDrawArrow. Controls: TTreeView (OnAdvancedCustomDrawItem / OnCustomDrawArrow), TTreeNode.DisplayRect, TStatusBar. Finding: OnCustomDrawItem only fires cdPrePaint, so overlay drawing belongs in OnAdvancedCustomDrawItem at cdPostPaint; avoid naming locals Canvas; TTreeView has no RowHeight; Graphics lacks RGB, so provide a helper. Project: `demos/19_TreeCustomDrawEx/LCLAdv_19_TreeCustomDraw.lpr`.
 - **20 TPlotFunctionPanel event-driven function plotting**: Three presets (quadratic, sine sum, damped oscillation) plus an Active-off state: OnCalcPlot samples each pixel while axes, ticks, grid and line width update live. Controls: TPlotFunctionPanel, TPlotXAxis/TPlotYAxis, TTrackBar, TRadioGroup, TCheckBox, TStatusBar. Finding: comes from the `lazplotfunction` package; `OnCalcPlot(const X: TPlotFloat; out Y: TPlotFloat)` is the sampling callback; `XAxis/YAxis` expose `Origin/Interval/Ticks/TickMode/GridInterval/GridColor/LegendFormat`; the title is the object property `Caption.Title`; `Active=False` draws grid only. Project: `demos/20_PlotFunctionEx/LCLAdv_20_PlotFunction.lpr`.
 - **21 TPlotExpressionPanel expression parser and parameter plotting**: Editable expression plus a/b/c parameter edits; three presets and a hand-edited expression redraw live. Controls: TPlotExpressionPanel, TFPExpressionParser, TEdit, TRadioGroup, TStatusBar. Finding: `Identifiers.AddFloatVariable` updates parameters at runtime; `fpexprpars` does not register `sin/cos/exp` by default, so register them with `Identifiers.AddFunction('sin', 'F', 'F', @cb)`; invalid expressions raise `EExprParser` during painting and open an exception dialog, so validate first. Project: `demos/21_PlotExpressionEx/LCLAdv_21_PlotExpression.lpr`.
+- **22 AnchorDocking manual float and layout persistence**: Builds on Lab 14 to verify `ManualFloat` on the properties panel, `SaveLayoutToConfig`/`LoadLayoutFromConfig` XML persistence, restoring the floating state after reload, redocking and layout reset. Controls: TAnchorDockPanel, TAnchorDockMaster, TXMLConfigStorage, TButton, TStatusBar. Finding: `ManualFloat(AControl)` calls `GetAnchorSite` then `Site.Undock`, producing a top-level `TAnchorDockHostSite` (TCustomForm) window; saving needs both `SaveLayoutToConfig` and `SaveSettingsToConfig` followed by `WriteToDisk`; loading uses `TXMLConfigStorage.Create(File, True)` with `LoadLayoutFromConfig(XMLConfig, True)` and `LoadSettingsFromConfig`; `OnCreateControl` must return the existing live form by Name; redocking uses `ManualDock(GetAnchorSite(Ctl), AnchorDockPanel1, alRight)`; runtime Caption/BorderStyle changes on floating windows are not restored from the layout XML. Project: `demos/22_AnchorFloatPersistEx/LCLAdv_22_AnchorFloat.lpr`.
 
 ## Build and Verification
 
 - Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=21 dproj=0 lpi=21 failed=0 warnings=0`, exit code 0.
 - `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=21 buildfailed=0`, exit code 0.
-- UI compliance: all 21 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
+- UI compliance: all 22 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
 - Screenshots: 70 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
 - Not verified: Linux / macOS / Delphi, high-DPI and multi-monitor regression. See `docs/PLATFORM_COMPATIBILITY.md`.
 
@@ -95,7 +96,7 @@ MIT. See [`LICENSE`](LICENSE). Third-party LCL package notes: [`THIRD_PARTY_NOTI
 ## Code Statistics
 
 - Source and project files: 24 `.pas`, 21 `.lpr`, 24 `.lfm`, 21 `.lpi`, 1 `.pms`.
-- Lines: about 7335 lines of Pascal code (`.pas` + `.lpr`), about 4522 lines of `.lfm` design files, about 21742 lines of controlled text in total.
+- Lines: about 7823 lines of Pascal code (`.pas` + `.lpr`), about 4742 lines of `.lfm` design files, about 18198 lines of controlled text in total.
 - Screenshots: 70 real runtime window JPGs under `docs/screenshots/`.
 
 ## Hypothetical AI Regeneration Cost Estimate
@@ -470,6 +471,38 @@ State 3: exp damped oscillation, a=8 b=0.12 c=1.45 (`21_PlotExpressionEx`).
 State 4: hand-edited expression a*x*x/10 - b*sin(c*x) (`21_PlotExpressionEx`).
 
 ![State 4: hand-edited expression a*x*x/10 - b*sin(c*x)](docs/screenshots/21_PlotExpression_4.jpg)
+
+### Lab 22: AnchorDocking manual float and layout persistence
+
+Project: `demos/22_AnchorFloatPersistEx/LCLAdv_22_AnchorFloat.lpr`; launch `bin/LCLAdv_22_AnchorFloat.exe`.
+
+State 1: default three-pane docked layout (project tree, code editor, properties) with a cached default layout XML (`22_AnchorFloatPersistEx`).
+
+![State 1: default three-pane docked layout](docs/screenshots/22_AnchorFloat_1.jpg)
+
+State 2: after `ManualFloat(ProjectProps)` the properties panel pops out as an independent floating window; the main form shows two panes (`22_AnchorFloatPersistEx`).
+
+![State 2: properties panel floated with ManualFloat](docs/screenshots/22_AnchorFloat_2.jpg)
+
+The floating properties window in State 2 (title set at runtime to the ManualFloat caption, `22_AnchorFloatPersistEx`).
+
+![State 2 floating properties window](docs/screenshots/22_AnchorFloat_2_float.jpg)
+
+State 3: floating layout saved to `lcl_lab22_layout.xml` via `SaveLayoutToConfig`/`SaveSettingsToConfig` (`22_AnchorFloatPersistEx`).
+
+![State 3: floating layout saved to XML](docs/screenshots/22_AnchorFloat_3.jpg)
+
+The corresponding floating properties window in State 3 (`22_AnchorFloatPersistEx`).
+
+![State 3 floating properties window](docs/screenshots/22_AnchorFloat_3_float.jpg)
+
+State 4: after redocking and loading the layout XML again, the properties panel is restored as floating (IsFloating=True, `22_AnchorFloatPersistEx`).
+
+![State 4: layout loaded from XML and floating restored](docs/screenshots/22_AnchorFloat_4.jpg)
+
+The restored floating properties window in State 4 (caption returns to the control caption, `22_AnchorFloatPersistEx`).
+
+![State 4 restored floating properties window](docs/screenshots/22_AnchorFloat_4_float.jpg)
 
 ## About the Author
 

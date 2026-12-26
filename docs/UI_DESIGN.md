@@ -180,6 +180,14 @@
 - 点击路径：启动后修改 Expression 或 a/b/c 后点击“应用表达式”，或使用 `--state=1|2|3|4` 重现截图状态。
 - 实测要点：`fpexprpars` 默认不注册 `sin/cos/exp`，需 `Identifiers.AddFunction` 自建；非法表达式会在绘制阶段抛异常弹框，UI 先校验；`Identifiers.AddFloatVariable` 改参后需 Invalidate/Repaint。
 
+### 22 · 22_AnchorFloatPersistEx — AnchorDocking 浮动与布局持久化
+
+- 工程入口：`demos/22_AnchorFloatPersistEx/LCLAdv_22_AnchorFloat.lpr`；可执行文件：`bin/LCLAdv_22_AnchorFloat.exe`。
+- 涉及的控件：TAnchorDockPanel、TAnchorDockMaster、TXMLConfigStorage、TButton、TStatusBar、TLabel。
+- 界面用途：顶部 5 个按钮（浮动属性 / 重新停靠 / 保存布局 / 加载布局 / 重置布局）+ 三栏停靠工作区；状态栏实时显示 `IsFloating` 与布局文件名。
+- 点击路径：启动后点“浮动属性”弹出属性面板、“保存布局”写 XML、“重新停靠”回主窗、“加载布局”从 XML 恢复浮动状态、“重置布局”恢复三栏；或使用 `--state=1|2|3|4` 重现截图状态。
+- 实测要点：`ManualFloat` 创建顶层 `TAnchorDockHostSite`；保存/加载 XML 需成对使用布局配置与设置配置；加载后状态栏需重新按 `IsFloating` 刷新；浮动窗口运行时改的 Caption/BorderStyle 不随 XML 恢复。
+
 ## 设计经验总结
 
 - **设计文件优先**：先在 `.lfm` 写完整控件树与事件名，再写 `.pas`；每个事件对象名必须在 `TForm1` 的 published 字段中同名声明。

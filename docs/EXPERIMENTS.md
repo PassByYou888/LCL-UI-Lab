@@ -285,3 +285,17 @@
 - Controls: TTreeView (OnAdvancedCustomDrawItem / OnCustomDrawArrow), TTreeNode.DisplayRect, TStatusBar
 - What it shows: Delivery plan tree: overlays progress bars and four-color status chips in cdPostPaint, and replaces default expand arrows with OnCustomDrawArrow.
 - Findings: OnCustomDrawItem only fires cdPrePaint, so overlay drawing belongs in OnAdvancedCustomDrawItem at cdPostPaint; avoid naming locals Canvas; TTreeView has no RowHeight; Graphics lacks RGB, so provide a helper.
+
+### 22 AnchorDocking manual float and layout persistence
+
+- Folder: `demos/22_AnchorFloatPersistEx`; project entry: `LCLAdv_22_AnchorFloat.lpr`; executable: `bin/LCLAdv_22_AnchorFloat.exe`.
+- Controls: TAnchorDockPanel, TAnchorDockMaster, TXMLConfigStorage, TButton, TStatusBar, TLabel
+- What it shows: Three-pane docked workspace; `ManualFloat` pops the properties panel into a top-level floating window; XML layout save/load restores the floating state after redocking; reset returns all panels.
+- Findings: `ManualFloat` calls `GetAnchorSite(AControl).Undock`, producing a `TAnchorDockHostSite` (TCustomForm) top-level window; save requires `SaveLayoutToConfig` + `SaveSettingsToConfig` + `WriteToDisk`; load uses `TXMLConfigStorage.Create(File, True)`, `LoadLayoutFromConfig(XMLConfig, True)` and `LoadSettingsFromConfig`; keep `OnCreateControl` returning existing forms by Name so loading reuses them; runtime `Caption`/`BorderStyle` of the floating host are not persisted by the layout XML.
+
+### 22 AnchorDocking 手动浮动与布局持久化
+
+- 目录：`demos/22_AnchorFloatPersistEx`；工程入口：`LCLAdv_22_AnchorFloat.lpr`；可执行文件 `bin/LCLAdv_22_AnchorFloat.exe`。
+- 控件：TAnchorDockPanel、TAnchorDockMaster、TXMLConfigStorage、TButton、TStatusBar、TLabel。
+- 展示内容：三栏停靠工作区；`ManualFloat` 把属性面板弹出为顶层浮动窗口；保存 XML 布局后重新停靠再加载可恢复浮动状态；重置按钮恢复全部面板。
+- 实测要点：`ManualFloat` 内部 `GetAnchorSite(AControl).Undock`，产出顶层 `TAnchorDockHostSite`（TCustomForm）窗口；保存需 `SaveLayoutToConfig` + `SaveSettingsToConfig` 后再 `WriteToDisk`；加载用 `TXMLConfigStorage.Create(File, True)` 与 `LoadLayoutFromConfig(XMLConfig, True)`、`LoadSettingsFromConfig`；`OnCreateControl` 按 Name 返回已有存活窗体；浮动宿主运行时设置的 `Caption`/`BorderStyle` 不会由布局 XML 恢复。

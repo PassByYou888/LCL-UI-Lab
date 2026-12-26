@@ -1,6 +1,6 @@
 # 实验工程目录 / Demo Projects
 
-本目录包含 21 个独立 Lazarus 4.8/FPC 3.2.2 实验工程，全部以 `.lfm` 窗体设计文件 + `.pas` 事件逻辑成对实现。`SampleFiles/` 是实验 07 的示例文件目录，程序按可执行文件相对路径读取。
+本目录包含 22 个独立 Lazarus 4.8/FPC 3.2.2 实验工程，全部以 `.lfm` 窗体设计文件 + `.pas` 事件逻辑成对实现。`SampleFiles/` 是实验 07 的示例文件目录，程序按可执行文件相对路径读取。
 
 ## 目录说明
 
@@ -49,3 +49,4 @@ This folder contains 21 standalone Lazarus 4.8 / FPC 3.2.2 lab projects. Each us
 - `17_SynEditFoldEx/` — SynEdit code folding; entry `LCLAdv_17_SynEditFold.lpr`, executable `bin/LCLAdv_17_SynEditFold.exe`.
 - `18_SynEditMultiEx/` — SynEdit dual-pane multi-highlighter and independent folding; entry `LCLAdv_18_SynEditMulti.lpr`, executable `bin/LCLAdv_18_SynEditMulti.exe`.
 - `19_TreeCustomDrawEx/` — TreeView advanced custom draw: progress bars, status chips and custom arrows; entry `LCLAdv_19_TreeCustomDraw.lpr`, executable `bin/LCLAdv_19_TreeCustomDraw.exe`.
+- `22_AnchorFloatPersistEx/` — AnchorDocking `ManualFloat` 浮动与 XML 布局持久化；入口 `LCLAdv_22_AnchorFloat.lpr`，可执行文件 `bin/LCLAdv_22_AnchorFloat.exe`。
