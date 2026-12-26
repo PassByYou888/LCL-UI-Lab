@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 29 compilable `.lfm + .pas` lab projects and 116 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
+> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 30 compilable `.lfm + .pas` lab projects and 122 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
 
 Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
@@ -11,19 +11,19 @@ Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
 ## What It Does
 
-- Gives Lazarus/FPC developers 29 compilable, editable and copyable LCL advanced-control labs.
+- Gives Lazarus/FPC developers 30 compilable, editable and copyable LCL advanced-control labs.
 - Every lab pairs a real `.lfm` form design file with `.pas` event logic and ships 2-6 real runtime screenshots plus measured findings.
-- Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop; TTaskDialog and TChartToolset; TCoolBar multi-band toolbars with embedded controls; tool-flow canvas with node palette, custom-drawn graph, inspector and run monitor; command palette with fuzzy search and queued toast notifications.
+- Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop; TTaskDialog and TChartToolset; TCoolBar multi-band toolbars with embedded controls; tool-flow canvas with node palette, custom-drawn graph, inspector and run monitor; command palette with fuzzy search and queued toast notifications; multi-select workflow outline tree with in-place rename and owner-drawn status combo.
 - For Lazarus/FPC desktop UI developers and teams who need UI examples that both humans and AI can pick up and maintain.
 
 ## Quick Start
 
 ```powershell
-# 1. Preview the 29 projects managed by PascalMake
+# 1. Preview the 30 projects managed by PascalMake
 pmmake pmmake.pms --dry-run
 # 2. Generate or correct .lpi files from pmmake.pms
 pmmake pmmake.pms
-# 3. Rebuild all 29 labs in Release mode
+# 3. Rebuild all 30 labs in Release mode
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. Run a lab and switch its screenshot state
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -33,13 +33,13 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 
 ## Repository Layout
 
-- `demos/` — 29 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
-- `docs/screenshots/` — 116 real runtime screenshots.
+- `demos/` — 30 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
+- `docs/screenshots/` — 122 real runtime screenshots.
 - `docs/UI_DESIGN.md` — lab method, purpose, click paths and design lessons.
-- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 29 labs.
+- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 30 labs.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platform boundaries.
 - `source-data/lab-manifest.json` — structured lab and screenshot metadata.
-- `pmmake.pms` — single build source of truth for all 29 projects.
+- `pmmake.pms` — single build source of truth for all 30 projects.
 - `llms.txt` — compact entry point for large language models.
 
 ## Labs at a Glance
@@ -78,12 +78,15 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 
 - **29 Command palette and notification center: Ctrl+K fuzzy search, custom-drawn candidates and queued toasts**: A tool-flow desktop workspace with a dark header and toolbar (open palette / toast demo / category filter / reset), a left overview panel (today runs / available commands / recent commands), recent list and quick actions, a 4-column command cheat sheet (29 commands in 6 categories, filterable by category, double-click to run), a centered 700x470 Ctrl+K command palette (search edit, hit count, owner-drawn rows with category strip / title / category+hint / shortcut, Up/Down/Enter/Esc keyboard navigation), and a top-right toast card (accent strip, title, message and countdown progress bar, fed by a queue). Controls: TPanel, TListView, TListBox (lbOwnerDrawFixed + OnDrawItem), TEdit (TextHint + OnKeyDown), TComboBox, TProgressBar, TStatusBar, TTimer, TButton, TLabel. Findings: `{$R *.lfm}` must appear before `implementation`; without it the project still compiles but the form resource is not linked, producing an empty form at runtime with no exception. `TPanel` has no `Layout` property (an LFM entry raises Unknown property). `TStatusBar.SimplePanel` defaults to True in LCL, so `Panels[].Text` stays invisible until `SimplePanel = False` is set explicitly in LFM, and the StatusBar must precede the Align=alClient panel. The palette uses `TPanel + TEdit + owner-draw TListBox` (fixed `ItemHeight=46`, invalidate after selection changes); `TEdit.TextHint` hides while the edit has focus, so move focus to the list for the empty-query screenshot; scoring covers title, category, shortcut, hint and keywords with subsequence matching, and an empty query ranks recent commands first; the toast queue stores `title#1message#1color#1autohide` in a TStringList and a TTimer decrements the progress bar, dequeuing the next toast at zero. Project: `demos/29_CommandPaletteEx/LCLAdv_29_CommandPalette.lpr`.
 
+
+- **30 Workflow outline and status editor: multi-select TreeView, in-place rename, state icons and owner-drawn status combo**: A release-pipeline outline with a dark header and toolbar (Rename F2 / Cycle Status / Mark Done / Expand All / Collapse All / Reset), four metric cards (11 tasks / 2 running / 2 blocked / 1 done), a left `TreeOutline` of 16 nodes (root + 4 stages + 11 tasks) using a custom `TOutlineNode` via `OnCreateNodeClass` (OwnerName / Status / Progress), four-color `StateImages` dots, Ctrl/Shift multi-select, `RowSelect` full-row highlighting and in-place rename via `OnEditing/OnEdited`, and a right inspector with the selected node name and multi-select hint, an owner-drawn 46px status combo (dot + status name + description), progress bar and percentage, owner edit, status legend and word-wrapped log. Stage and root statuses roll up from leaf tasks (Blocked first, then Done, then Running) with average progress; batch status edits refresh the metric cards. Controls: TTreeView (OnCreateNodeClass / OnEditing / OnEdited / OnEditingEnd / OnSelectionChanged / OnKeyDown), TComboBox (csOwnerDrawFixed + OnDrawItem + OnMeasureItem), TProgressBar, TPanel, TEdit, TMemo, TStatusBar, TImageList, TTimer, TButton, TLabel, TShape. Findings: `TTreeView` and `TComboBox` do not publish `DoubleBuffered` in LCL 4.8, so an LFM entry raises `EReadError: Unknown property "DoubleBuffered"` at startup; `TTreeNode.EditText` returns whether editing was already active before the call rather than whether this call succeeded, so check `TreeOutline.IsEditing` afterwards; `TProgressBar` has no `BarColor`; `DrawText` is unavailable in LCL/FPC, so use `Canvas.TextRect`; `TreeOutline.ScrollBars=ssVertical` removes the unnecessary horizontal scrollbar; `MemoLog.WordWrap=True` and `ScrollBars=ssVertical` keep log lines readable; iterate multi-selection with `Node.Selected or Node.MultiSelected`, keep root/stages read-only and roll up their state; `OnEdited` can trim, limit length and fall back to the old name when empty. Project: `demos/30_WorkflowOutlineEx/LCLAdv_30_WorkflowOutline.lpr`.
+
 ## Build and Verification
 
-- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=29 dproj=0 lpi=29 failed=0 warnings=0`, exit code 0.
-- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=29 buildfailed=0`, exit code 0.
-- UI compliance: all 29 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
-- Screenshots: 116 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=30 dproj=0 lpi=30 failed=0 warnings=0`, exit code 0.
+- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=30 buildfailed=0`, exit code 0.
+- UI compliance: all 30 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
+- Screenshots: 122 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
 - Not verified: Linux / macOS / Delphi, high-DPI and multi-monitor regression. See `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## License
@@ -100,24 +103,24 @@ MIT. See [`LICENSE`](LICENSE). Third-party LCL package notes: [`THIRD_PARTY_NOTI
 ## Technology Systems
 
 - Language and framework: Object Pascal (`{$mode objfpc}`), Lazarus 4.8 LCL, FPC 3.2.2.
-- Structure: 29 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
-- Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop; function plotting and expression parsing; TCoolBar multi-band toolbars with embedded controls; tool-flow canvas with node palette, custom-drawn graph, inspector and run monitor; command palette and notification center.
+- Structure: 30 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
+- Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop; function plotting and expression parsing; TCoolBar multi-band toolbars with embedded controls; tool-flow canvas with node palette, custom-drawn graph, inspector and run monitor; command palette and notification center; workflow outline tree with status inspector.
 - Notes: `docs/EXPERIMENTS.md`, `docs/UI_DESIGN.md`, `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## Code Statistics
 
-- Source and project files: 35 `.pas`, 29 `.lpr`, 35 `.lfm`, 29 `.lpi`, 1 `.pms`, plus the `.manifest`, `.rc` and `.res` resources for lab 24.
-- Lines: about 12530 lines of Pascal code (`.pas` + `.lpr`), about 7000 lines of `.lfm` design files, about 20000 lines of controlled text in total.
-- Screenshots: 116 real runtime window JPGs under `docs/screenshots/`.
+- Source and project files: 36 `.pas`, 30 `.lpr`, 36 `.lfm`, 30 `.lpi`, 1 `.pms`, plus the `.manifest`, `.rc` and `.res` resources for lab 24.
+- Lines: about 14700 lines of Pascal code (`.pas` + `.lpr`), about 7700 lines of `.lfm` design files, about 22000 lines of controlled text in total.
+- Screenshots: 122 real runtime window JPGs under `docs/screenshots/`.
 
 ## Hypothetical AI Regeneration Cost Estimate
 
-- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 116 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
+- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 122 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
 - This is a hypothetical estimate, not an actual incurred cost; the code is not guaranteed to be entirely AI-generated, and no cost commitment is made.
 
 ## Demo Screenshots
 
-All 116 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
+All 122 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
 
 ### Lab 01: TreeView / ListView / ToolBar / Splitter
 
@@ -702,6 +705,36 @@ State 5: after executing Publish Site a toast appears at the top right with 68% 
 State 6: the Run category filter is active, Pause Run has executed and the toast reports 2 more notifications queued (`--state=6`).
 
 ![State 6: category filter and queued notifications](docs/screenshots/29_CommandPalette_6.jpg)
+
+
+
+### Lab 30: Workflow outline and status editor / multi-select TreeView / in-place rename / owner-drawn status combo
+
+Project: `demos/30_WorkflowOutlineEx/LCLAdv_30_WorkflowOutline.lpr`; executable `bin/LCLAdv_30_WorkflowOutline.exe`.
+
+State 1: all stages expanded with Implement Lab 30 selected; the inspector shows Running 42% (`--state=1`).
+
+![State 1: expanded workflow outline with a running node selected](docs/screenshots/30_WorkflowOutline_1.jpg)
+
+State 2: Ctrl multi-select of 3 cross-stage tasks (Confirm Lab Checklist / Build Windows x64 Package / Archive G Drive and Knowledge Base); the inspector shows 3 selected for batch apply (`--state=2`).
+
+![State 2: cross-stage multi-selection and batch hint](docs/screenshots/30_WorkflowOutline_2.jpg)
+
+State 3: F2 or Rename opens the in-place editor with the full node text selected and the log reports IsEditing=True (`--state=3`).
+
+![State 3: in-place rename editor](docs/screenshots/30_WorkflowOutline_3.jpg)
+
+State 4: 3 selected tasks are marked Done at 100%; the completed metric rises to 4 (`--state=4`).
+
+![State 4: batch mark done at 100%](docs/screenshots/30_WorkflowOutline_4.jpg)
+
+State 5: stages 03 and 04 are collapsed while keeping stage summary rows and four-color status icons (`--state=5`).
+
+![State 5: two stages collapsed with summary rows](docs/screenshots/30_WorkflowOutline_5.jpg)
+
+State 6: all stages collapsed to 4 summary rows; the root shows a read-only rollup of 28% (`--state=6`).
+
+![State 6: all stages collapsed to summaries](docs/screenshots/30_WorkflowOutline_6.jpg)
 
 ## About the Author
 

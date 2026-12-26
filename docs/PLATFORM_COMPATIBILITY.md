@@ -4,9 +4,9 @@
 
 - 操作系统：Windows x64。
 - 工具链：Lazarus 4.8，FPC 3.2.2（Win64）。
-- 构建：`pmmake pmmake.pms --dry-run` 发现 29 个 LPI 工程、0 失败；`pmmake pmmake.pms --build --mode=Release --rebuild` 结果 `builds=29 buildfailed=0`。
-- 运行截图：29 个实验共 116 张 JPG 均来自本仓库实验程序实际运行窗口；全部逐张目检。
-- 依赖包：LCL、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、LazReport、laz.virtualtreeview_package、lazplotfunction（均为 Lazarus 4.8 自带包；lazplotfunction 需先用 lazbuild 编译该包）；实验 24 另用 `windres` 预编译 Common Controls v6 清单资源，`.manifest/.rc/.res` 随仓库提供；实验 25 依赖 TAChart 的 `TChartToolset` 交互工具（`TDataPointClickTool`/`TDataPointHintTool`/`TZoomDragTool`/`TPanDragTool`），Windows x64 实测通过；实验 26 使用标准 LCL `TCoolBar/TCoolBand`（需注意 LCL 4.8 的 Band 文字度量初始化顺序），Windows x64 实测通过；实验 27 使用 LazControls 的 `TLvlGraphControl`（需引用 `LazControls` 包；含环图自动分层不稳定，示例采用无环 DAG），Windows x64 实测通过；实验 28 只用标准 LCL 控件（`TPaintBox` 自绘画布 + `TListBox` owner-draw + `TValueListEditor` + `TListView` + `TProgressBar` + `TMemo` + `TTimer`），无额外包依赖，Windows x64 实测通过；实验 29 只用标准 LCL 控件（`TPanel` 浮层 + 自绘 `TListBox` 命令候选 + `TEdit.TextHint` + `TListView` + `TProgressBar` 通知倒计时 + `TTimer` + `TStatusBar`），无额外包依赖，Windows x64 实测通过；Linux/macOS 未验证。
+- 构建：`pmmake pmmake.pms --dry-run` 发现 30 个 LPI 工程、0 失败；`pmmake pmmake.pms --build --mode=Release --rebuild` 结果 `builds=30 buildfailed=0`。
+- 运行截图：30 个实验共 122 张 JPG 均来自本仓库实验程序实际运行窗口；全部逐张目检。
+- 依赖包：LCL、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、LazReport、laz.virtualtreeview_package、lazplotfunction（均为 Lazarus 4.8 自带包；lazplotfunction 需先用 lazbuild 编译该包）；实验 24 另用 `windres` 预编译 Common Controls v6 清单资源，`.manifest/.rc/.res` 随仓库提供；实验 25 依赖 TAChart 的 `TChartToolset` 交互工具（`TDataPointClickTool`/`TDataPointHintTool`/`TZoomDragTool`/`TPanDragTool`），Windows x64 实测通过；实验 26 使用标准 LCL `TCoolBar/TCoolBand`（需注意 LCL 4.8 的 Band 文字度量初始化顺序），Windows x64 实测通过；实验 27 使用 LazControls 的 `TLvlGraphControl`（需引用 `LazControls` 包；含环图自动分层不稳定，示例采用无环 DAG），Windows x64 实测通过；实验 28 只用标准 LCL 控件（`TPaintBox` 自绘画布 + `TListBox` owner-draw + `TValueListEditor` + `TListView` + `TProgressBar` + `TMemo` + `TTimer`），无额外包依赖，Windows x64 实测通过；实验 29 只用标准 LCL 控件（`TPanel` 浮层 + 自绘 `TListBox` 命令候选 + `TEdit.TextHint` + `TListView` + `TProgressBar` 通知倒计时 + `TTimer` + `TStatusBar`），无额外包依赖，Windows x64 实测通过；实验 30 只用标准 LCL 控件（`TTreeView` 自定义节点类与多选 + `StateImages` + `csOwnerDrawFixed` 的 `TComboBox` + `TProgressBar` + `TMemo` + `TStatusBar`），无额外包依赖，Windows x64 实测通过；Linux/macOS 未验证。
 
 ## 未验证
 

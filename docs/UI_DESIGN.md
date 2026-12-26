@@ -247,6 +247,16 @@
 - 点击路径：启动即看到 29 条命令速查表与选中“发布到站点”；点击“打开命令面板”或按 Ctrl+K 弹出面板，输入“发布”实时过滤为 4 条，输入“运行”为 7 条，↑/↓ 选择、Enter 执行、Esc 关闭；在速查表用“分类筛选”切到“运行”只剩 5 条，双击任意行执行命令；点击“通知队列演示”或快捷按钮触发右上角通知卡，进度条倒计时结束后自动展示队列下一条；点击“重置工作区”恢复初始最近执行与统计。`--state=1..6` 自动复现对应截图。
 - 实测要点：工具流桌面软件可复用“Ctrl+K 命令面板 + 自绘候选列表 + 右上角队列 Toast”模式：`TPanel + TEdit + lbOwnerDrawFixed 的 TListBox` 足够做出成熟观感；`.lfm` 必须与 `.pas` 成对并确认 `{$R *.lfm}` 存在；`TStatusBar` 记得 `SimplePanel=False` 并排在 alClient 主面板之前；`TPanel` 无 `Layout` 属性；空查询截图时把焦点交给列表让 `TextHint` 保持可见；候选评分覆盖多字段并支持子序列匹配，空查询按最近命令置顶；Toast 队列字符串打包 `#1` 分隔并按 Timer 递减进度条。
 
+
+### 30 · 30_WorkflowOutlineEx — 流程大纲与状态编辑器（TreeView 多选 / 就地重命名 / OwnerDraw 状态下拉）
+
+- 工程入口：`demos/30_WorkflowOutlineEx/LCLAdv_30_WorkflowOutline.lpr`；可执行文件：`bin/LCLAdv_30_WorkflowOutline.exe`。
+- 涉及的控件：TTreeView（自定义 `TTreeNode` 子类、多选、整行选中、状态图标、就地编辑）、TComboBox（`csOwnerDrawFixed` 自绘双行下拉）、TProgressBar、TPanel、TEdit、TMemo、TStatusBar、TImageList、TTimer、TButton、TLabel、TShape。
+- 界面用途：1280×800 浅色工具流“流程大纲与状态编辑器”。68px 深色页头（标题“流程大纲与状态编辑器”、副标题“TreeView 自定义节点类 · 多选 · 就地重命名 · 状态图标 · OwnerDraw 下拉 · 阶段汇总”、右上“F2 重命名 · Space 切换状态”徽标）；52px 工具栏（重命名 F2 / 切换状态 / 标记完成 / 展开全部 / 折叠全部 / 重置，右侧提示“Ctrl / Shift 多选 · 批量修改状态与进度”）；4 个指标卡（任务节点 11 / 运行中 2 / 阻塞 2 / 已完成 1）；左侧白卡“发布流水线大纲”（根 `v1.9.0 发布流水线`、4 个阶段、11 个任务，四色状态圆点）；右侧白卡“节点检查器”（选中节点名称、选中数/批量提示、状态 OwnerDraw 下拉、完成度进度条与百分比、负责人编辑框、状态图例、只读日志 Memo、底部说明）；底部 3 段状态栏。
+- 点击路径：启动默认展开全部阶段并选中“实现实验 30 控件”，右侧显示运行中 42%；按住 Ctrl 点选“确认实验清单 / 构建 Windows x64 包 / 归档 G 盘与知识库”呈现 3 行多选，右侧显示“已选 3 项 · 批量应用”；按 F2 或点“重命名 F2”在树节点上打开就地编辑框（文本全选，Enter 提交、Esc 取消）；在“状态（自绘下拉）”切换状态或点“切换状态”，多选后点“标记完成”批量设已完成并自动 100%；“展开全部 / 折叠全部”控制阶段展开，折叠后阶段行保留汇总圆点；点“重置”恢复初始流水线。`--state=1..6` 自动复现六张截图。
+- 实测要点：层级任务大纲用 `TTreeView` + `OnCreateNodeClass` 自定义节点类即可实现业务字段（负责人/状态/进度）而不依赖额外树控件；`MultiSelect + MultiSelectStyle=[msControlSelect,msShiftSelect]` + `RowSelect=True` 提供整行多选，遍历时同时看 `Selected` 与 `MultiSelected`；`StateImages` + `StateIndex` 用 18×18 位图清单画状态圆点；`OnEditing` 可拒绝根节点编辑，`OnEdited` 的 `var S` 适合直接校验名称；状态检查器用 `csOwnerDrawFixed` + `ItemHeight=46` + `OnDrawItem/OnMeasureItem` 做双行彩色下拉；阶段/根状态由叶子自动汇总，避免用户误改；LFM 里不要给 `TTreeView/TComboBox` 写 `DoubleBuffered`，`EditText` 返回值只看调用前状态、要用 `IsEditing` 判断，`TProgressBar` 无 `BarColor`，`DrawText` 改 `TextRect`，TreeView 设 `ScrollBars=ssVertical`，Memo 设 `WordWrap=True`。
+
+
 ## 设计经验总结
 
 - **设计文件优先**：先在 `.lfm` 写完整控件树与事件名，再写 `.pas`；每个事件对象名必须在 `TForm1` 的 published 字段中同名声明。
@@ -261,3 +271,5 @@
 - **报表与打印**：LazReport 用 `TfrReport` + `.lrf`（`TfrBandView` band + `TfrMemoView` 文本/字段）+ `TfrDBDataSet` 绑定数据集 + `TfrPreview` 内嵌预览，`ExportTo` 可导 HTML 等；本机注意 `TfrReport` 首次创建预热与 `TBufDataset` 字段运行时建。
 - **工具流/节点编辑器**：采用“标准 LCL 侧栏（自绘列表 + TValueListEditor 检查器 + TListView 执行表 + TMemo 日志）+ TPaintBox 自绘画布”的组合；画布用世界/屏幕坐标变换与 `TBitmap` 双缓冲，拖放挂宿主 `TPanel`，鼠标交互用状态机，连线用 BFS 判环 + Kahn 拓扑排序，撤销/重做用快照栈；这比纯自绘整窗更容易维护，也更贴近真实桌面工具。
 - **命令面板与通知中心**：工具流/IDE 类桌面软件可直接复用“Ctrl+K 命令面板（`TPanel` 浮层 + `TEdit.TextHint` + 自绘 `TListBox` 候选）+ 右上角队列 Toast（色条 + 标题 + 消息 + `TProgressBar` 倒计时）”模式；注意 `.lfm` 必须有 `{$R *.lfm}` 才会链接窗体资源，`TPanel` 没有 `Layout` 属性，`TStatusBar` 必须显式 `SimplePanel=False` 且排在 alClient 面板之前，改 `.lfm` 后要 `lazbuild -B` 重编资源。
+
+- **流程大纲与状态检查器**：工具流中“阶段 → 任务”的层级大纲优先用 `TTreeView` + `OnCreateNodeClass` 自定义 `TTreeNode` 子类承载业务字段，配 `StateImages` 状态圆点、`RowSelect` 整行高亮、`MultiSelect` + `MultiSelectStyle=[msControlSelect,msShiftSelect]` 多选批量改状态、`OnEditing/OnEdited` 就地重命名；右侧检查器用 `csOwnerDrawFixed` + `OnDrawItem/OnMeasureItem` 做彩色双行状态下拉；仅叶子可编辑，阶段/根自动汇总；注意 LCL 4.8 的 `TTreeView/TComboBox` 无 published `DoubleBuffered`，`TTreeNode.EditText` 返回值不是成功标志（看 `TreeOutline.IsEditing`），`TProgressBar` 无 `BarColor`，`DrawText` 用 `Canvas.TextRect` 替代。

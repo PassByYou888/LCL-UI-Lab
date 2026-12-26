@@ -1,6 +1,6 @@
 {
   "project": "LCL-UI-Lab",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "toolchain": "Lazarus 4.8 / FPC 3.2.2 Win64",
   "labs": [
     {
@@ -362,6 +362,21 @@
       "project": "LCLAdv_29_CommandPalette",
       "exe": "LCLAdv_29_CommandPalette.exe",
       "controls": "TPanel, TListView, TListBox (lbOwnerDrawFixed + OnDrawItem), TEdit (TextHint + OnKeyDown), TComboBox, TProgressBar, TStatusBar, TTimer, TButton, TLabel",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3",
+        "--state=4",
+        "--state=5",
+        "--state=6"
+      ]
+    },
+    {
+      "id": "30",
+      "dir": "30_WorkflowOutlineEx",
+      "project": "LCLAdv_30_WorkflowOutline",
+      "exe": "LCLAdv_30_WorkflowOutline.exe",
+      "controls": "TTreeView (custom TTreeNode via OnCreateNodeClass, MultiSelect, RowSelect, StateImages, in-place edit, custom expand sign), TComboBox (csOwnerDrawFixed + OnDrawItem + OnMeasureItem), TProgressBar, TPanel, TEdit, TMemo, TStatusBar, TImageList, TTimer, TButton, TLabel, TShape",
       "state_args": [
         "--state=1",
         "--state=2",
@@ -1068,6 +1083,42 @@
       "lab": "29",
       "caption_zh": "状态 6：分类筛选“运行”后执行“暂停运行”，通知队列还有 2 条待展示",
       "caption_en": "State 6: Run category filter, Pause Run executed, toast queue with 2 pending notifications"
+    },
+    {
+      "file": "docs/screenshots/30_WorkflowOutline_1.jpg",
+      "lab": "30",
+      "caption_zh": "状态 1：默认展开全部阶段，选中「实现实验 30 控件」，右侧检查器显示运行中 42%",
+      "caption_en": "State 1: all stages expanded with Implement Lab 30 selected; inspector shows Running 42%"
+    },
+    {
+      "file": "docs/screenshots/30_WorkflowOutline_2.jpg",
+      "lab": "30",
+      "caption_zh": "状态 2：Ctrl 多选 3 个跨阶段任务（确认实验清单 / 构建 Windows x64 包 / 归档 G 盘与知识库），检查器显示已选 3 项批量应用",
+      "caption_en": "State 2: Ctrl multi-select of 3 cross-stage tasks; inspector shows 3 selected for batch apply"
+    },
+    {
+      "file": "docs/screenshots/30_WorkflowOutline_3.jpg",
+      "lab": "30",
+      "caption_zh": "状态 3：按 F2 或「重命名」打开就地编辑器，节点文本「实现实验 30 控件」全选待输入",
+      "caption_en": "State 3: in-place rename editor opened with the full node text selected"
+    },
+    {
+      "file": "docs/screenshots/30_WorkflowOutline_4.jpg",
+      "lab": "30",
+      "caption_zh": "状态 4：多选 3 个任务并点击「标记完成」，状态变已完成且进度 100%，指标卡已完成增至 4",
+      "caption_en": "State 4: 3 multi-selected tasks marked Done at 100%, completed metric rises to 4"
+    },
+    {
+      "file": "docs/screenshots/30_WorkflowOutline_5.jpg",
+      "lab": "30",
+      "caption_zh": "状态 5：折叠阶段 03 / 04，保留阶段汇总行与四色状态图标",
+      "caption_en": "State 5: stages 03 and 04 collapsed while keeping stage summary rows and status icons"
+    },
+    {
+      "file": "docs/screenshots/30_WorkflowOutline_6.jpg",
+      "lab": "30",
+      "caption_zh": "状态 6：全部阶段折叠，仅显示根与 4 个阶段汇总行，根节点只读汇总 28%",
+      "caption_en": "State 6: all stages collapsed to 4 summary rows; root shows read-only rollup 28%"
     }
   ]
 }
