@@ -157,3 +157,10 @@ project LCLAdv_21_PlotExpression begin
   requires = 'lazplotfunction';
   intdir = '..\..\Temp\dcu\21_PlotExpressionEx';
 end;
+
+project LCLAdv_22_AnchorFloat begin
+  source = 'demos\22_AnchorFloatPersistEx\LCLAdv_22_AnchorFloat.lpr';
+  unit = 'demos\22_AnchorFloatPersistEx\Unit1.pas';
+  requires = 'AnchorDocking';
+  intdir = '..\..\Temp\dcu\22_AnchorFloatPersistEx';
+end;

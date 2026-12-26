@@ -1,0 +1,124 @@
+object Form1: TForm1
+  Left = 130
+  Top = 70
+  Width = 1180
+  Height = 820
+  Caption = 'LCL 控件普查实验 22 - AnchorDocking 浮动与布局持久化'
+  ClientHeight = 820
+  ClientWidth = 1180
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PanelTop: TPanel
+    Left = 0
+    Height = 76
+    Top = 0
+    Width = 1180
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 76
+    ClientWidth = 1180
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object LabelTitle: TLabel
+      Left = 16
+      Height = 28
+      Top = 8
+      Width = 620
+      AutoSize = False
+      Caption = 'AnchorDocking 浮动与布局持久化（实验 22）'
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LabelHint: TLabel
+      Left = 16
+      Height = 22
+      Top = 42
+      Width = 616
+      AutoSize = False
+      Caption = 'ManualFloat 手动浮动 / SaveLayoutToConfig / LoadLayoutFromConfig 读写 XML 布局 / 重置布局'
+      Font.Color = clGray
+      ParentFont = False
+    end
+    object BtnFloat: TButton
+      Left = 640
+      Height = 38
+      Top = 18
+      Width = 100
+      Caption = '浮动属性'
+      TabOrder = 1
+      OnClick = BtnFloatClick
+    end
+    object BtnDock: TButton
+      Left = 744
+      Height = 38
+      Top = 18
+      Width = 100
+      Caption = '重新停靠'
+      TabOrder = 2
+      OnClick = BtnDockClick
+    end
+    object BtnSave: TButton
+      Left = 848
+      Height = 38
+      Top = 18
+      Width = 100
+      Caption = '保存布局'
+      TabOrder = 3
+      OnClick = BtnSaveClick
+    end
+    object BtnLoad: TButton
+      Left = 952
+      Height = 38
+      Top = 18
+      Width = 100
+      Caption = '加载布局'
+      TabOrder = 4
+      OnClick = BtnLoadClick
+    end
+    object BtnReset: TButton
+      Left = 1056
+      Height = 38
+      Top = 18
+      Width = 100
+      Caption = '重置布局'
+      TabOrder = 5
+      OnClick = BtnResetClick
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 792
+    Width = 1180
+    Align = alBottom
+    Panels = <
+      item
+        Width = 340
+      end
+      item
+        Width = 360
+      end
+      item
+        Width = 460
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+  object AnchorDockPanel1: TAnchorDockPanel
+    Left = 0
+    Height = 716
+    Top = 76
+    Width = 1180
+    Align = alClient
+    BevelOuter = bvNone
+    Caption = 'AnchorDockPanel1'
+    TabOrder = 2
+  end
+end

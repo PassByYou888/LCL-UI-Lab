@@ -1,0 +1,25 @@
+object DockTreeForm: TDockTreeForm
+  Left = 220
+  Top = 160
+  Width = 320
+  Height = 460
+  Caption = '项目目录'
+  ClientHeight = 460
+  ClientWidth = 320
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  LCLVersion = '4.8.0.0'
+  object TreeView1: TTreeView
+    Left = 0
+    Height = 460
+    Top = 0
+    Width = 320
+    Align = alClient
+    HideSelection = False
+    Indent = 24
+    ReadOnly = True
+    TabOrder = 0
+  end
+end
