@@ -1,0 +1,192 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'LCL 控件实验 24 - TTaskDialog 任务对话框'
+  ClientHeight = 760
+  ClientWidth = 1120
+  Color = clWhite
+  Font.Height = -19
+  Font.Name = 'Microsoft YaHei UI'
+  OnShow = FormShow
+  Position = poScreenCenter
+  object PanelTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1120
+    Height = 100
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 16316664
+    ParentBackground = False
+    TabOrder = 0
+    object LabelTitle: TLabel
+      Left = 28
+      Top = 16
+      Width = 520
+      Height = 34
+      Caption = 'TTaskDialog · 原生任务对话框'
+      Font.Height = -25
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LabelHint: TLabel
+      Left = 30
+      Top = 58
+      Width = 900
+      Height = 24
+      Caption = '实验 24｜命令链接、验证复选框、单选任务、查询输入、进度条与页脚信息'
+      Font.Height = -17
+      Font.Color = 7303023
+      ParentFont = False
+    end
+  end
+  object PanelLeft: TPanel
+    Left = 0
+    Top = 100
+    Width = 330
+    Height = 635
+    Align = alLeft
+    BevelOuter = bvNone
+    Color = 15790320
+    ParentBackground = False
+    TabOrder = 1
+    object LabelSection: TLabel
+      Left = 24
+      Top = 18
+      Width = 200
+      Height = 22
+      Caption = '选择任务对话框场景'
+      Font.Height = -17
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object BtnInfo: TButton
+      Left = 24
+      Top = 52
+      Width = 280
+      Height = 50
+      Caption = '1  信息确认 + 展开详情'
+      TabOrder = 0
+      OnClick = BtnInfoClick
+    end
+    object BtnWarn: TButton
+      Left = 24
+      Top = 112
+      Width = 280
+      Height = 50
+      Caption = '2  警告 + 验证复选框'
+      TabOrder = 1
+      OnClick = BtnWarnClick
+    end
+    object BtnCommand: TButton
+      Left = 24
+      Top = 172
+      Width = 280
+      Height = 50
+      Caption = '3  自定义命令链接'
+      TabOrder = 2
+      OnClick = BtnCommandClick
+    end
+    object BtnRadio: TButton
+      Left = 24
+      Top = 232
+      Width = 280
+      Height = 50
+      Caption = '4  单选任务 + 复选框'
+      TabOrder = 3
+      OnClick = BtnRadioClick
+    end
+    object BtnProgress: TButton
+      Left = 24
+      Top = 292
+      Width = 280
+      Height = 50
+      Caption = '5  进度条任务（回调定时）'
+      TabOrder = 4
+      OnClick = BtnProgressClick
+    end
+    object BtnQuery: TButton
+      Left = 24
+      Top = 352
+      Width = 280
+      Height = 50
+      Caption = '6  查询输入（自定义按钮）'
+      TabOrder = 5
+      OnClick = BtnQueryClick
+    end
+    object LabelTip: TLabel
+      Left = 24
+      Top = 430
+      Width = 280
+      Height = 120
+      AutoSize = False
+      Caption = '提示：每个场景都是模态 Assistant 对话框，关闭后返回 ModalResult；可在右侧日志查看结果与复选/单选状态。'
+      Font.Height = -16
+      Font.Color = 8289918
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+  object PanelMain: TPanel
+    Left = 330
+    Top = 100
+    Width = 790
+    Height = 635
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 2
+    object LabelLog: TLabel
+      Left = 24
+      Top = 18
+      Width = 180
+      Height = 24
+      Caption = '运行日志 / 返回结果'
+      Font.Height = -18
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object MemoLog: TMemo
+      Left = 24
+      Top = 52
+      Width = 742
+      Height = 545
+      Font.Height = -18
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Top = 735
+    Width = 1120
+    Height = 25
+    Panels = <
+      item
+        Width = 420
+      end
+      item
+        Width = 220
+      end
+      item
+        Width = 50
+      end
+    >
+    SimplePanel = False
+  end
+  object TimerAuto: TTimer
+    Enabled = False
+    OnTimer = TimerAutoTimer
+    Left = 1000
+    Top = 40
+  end
+  object TaskDialog1: TTaskDialog
+    Caption = 'LCL-UI-Lab'
+    Title = '任务对话框'
+    MainIcon = tdiInformation
+    Left = 940
+    Top = 40
+  end
+end

@@ -1,6 +1,6 @@
 {
   "project": "LCL-UI-Lab",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "toolchain": "Lazarus 4.8 / FPC 3.2.2 Win64",
   "labs": [
     {
@@ -281,6 +281,21 @@
         "--state=2",
         "--state=3",
         "--state=4"
+      ]
+    },
+    {
+      "id": "24",
+      "dir": "24_TaskDialogEx",
+      "project": "LCLAdv_24_TaskDialog",
+      "exe": "LCLAdv_24_TaskDialog.exe",
+      "controls": "TTaskDialog, TTaskDialogButtons, TTaskDialogProgressBar, TTaskDialogRadioButtonItem, TTimer, TStatusBar",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3",
+        "--state=4",
+        "--state=5",
+        "--state=6"
       ]
     }
   ],
@@ -770,6 +785,48 @@
       "lab": "23",
       "caption_zh": "状态 4：OnePage 单页适配查看整张报表",
       "caption_en": "State 4: OnePage fit shows the whole page"
+    },
+    {
+      "file": "docs/screenshots/24_TaskDialog_1.jpg",
+      "lab": "24",
+      "caption_zh": "状态 1：原生 TTaskDialog 信息确认，展开详情与页脚信息",
+      "caption_en": "State 1: native TTaskDialog information prompt with expanded details and footer"
+    },
+    {
+      "file": "docs/screenshots/24_TaskDialog_2.jpg",
+      "lab": "24",
+      "caption_zh": "状态 2：警告图标、Yes/No/Cancel 与验证复选框",
+      "caption_en": "State 2: warning icon, Yes/No/Cancel buttons and verification checkbox"
+    },
+    {
+      "file": "docs/screenshots/24_TaskDialog_3.jpg",
+      "lab": "24",
+      "caption_zh": "状态 3：自定义命令链接（标题 + CommandLinkHint 说明）",
+      "caption_en": "State 3: custom command links with captions and CommandLinkHint descriptions"
+    },
+    {
+      "file": "docs/screenshots/24_TaskDialog_4.jpg",
+      "lab": "24",
+      "caption_zh": "状态 4：单选任务按钮组与预选验证复选框",
+      "caption_en": "State 4: radio button task group with pre-checked verification checkbox"
+    },
+    {
+      "file": "docs/screenshots/24_TaskDialog_5.jpg",
+      "lab": "24",
+      "caption_zh": "状态 5：OnTimer 回调驱动的原生进度条",
+      "caption_en": "State 5: native progress bar driven by the OnTimer callback"
+    },
+    {
+      "file": "docs/screenshots/24_TaskDialog_6.jpg",
+      "lab": "24",
+      "caption_zh": "状态 6：SimpleQuery 触发 LCL 仿真任务对话框的查询输入",
+      "caption_en": "State 6: SimpleQuery input in the LCL emulated task dialog"
+    },
+    {
+      "file": "docs/screenshots/24_TaskDialog_7.jpg",
+      "lab": "24",
+      "caption_zh": "主窗口：六个任务对话框场景入口与运行日志",
+      "caption_en": "Main window: six task dialog scenarios with the runtime log"
     }
   ]
 }

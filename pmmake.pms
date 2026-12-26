@@ -171,3 +171,10 @@ project LCLAdv_23_LazReport begin
   requires = 'lazreport';
   intdir = '..\..\Temp\dcu\23_LazReportEx';
 end;
+
+project LCLAdv_24_TaskDialog begin
+  source = 'demos\24_TaskDialogEx\LCLAdv_24_TaskDialog.lpr';
+  unit = 'demos\24_TaskDialogEx\Unit1.pas';
+  intdir = '..\..\Temp\dcu\24_TaskDialogEx';
+end;
+
