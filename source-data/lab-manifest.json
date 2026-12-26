@@ -1,6 +1,6 @@
 {
   "project": "LCL-UI-Lab",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "toolchain": "Lazarus 4.8 / FPC 3.2.2 Win64",
   "labs": [
     {
@@ -339,6 +339,21 @@
         "--state=3",
         "--state=4",
         "--state=5"
+      ]
+    },
+    {
+      "id": "28",
+      "dir": "28_ToolFlowCanvasEx",
+      "project": "LCLAdv_28_ToolFlow",
+      "exe": "LCLAdv_28_ToolFlow.exe",
+      "controls": "TPaintBox, TPanel, TListBox (lbOwnerDrawFixed), TValueListEditor, TListView, TProgressBar, TMemo, TEdit, TSplitter, TStatusBar, TButton, TTimer",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3",
+        "--state=4",
+        "--state=5",
+        "--state=6"
       ]
     }
   ],

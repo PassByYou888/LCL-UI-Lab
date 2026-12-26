@@ -1,0 +1,456 @@
+object Form1: TForm1
+  Left = 80
+  Top = 40
+  Width = 1400
+  Height = 860
+  Caption = 'LCL 高级控件实验 28 - 工具流工作台（节点画布 / 工具面板 / 检查器 / 运行监视）'
+  ClientHeight = 860
+  ClientWidth = 1400
+  Color = clBtnFace
+  Constraints.MinHeight = 720
+  Constraints.MinWidth = 1180
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  KeyPreview = True
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PanelHeader: TPanel
+    Left = 0
+    Height = 60
+    Top = 0
+    Width = 1400
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 2758415
+    ParentBackground = False
+    TabOrder = 0
+    object LabelTitle: TLabel
+      Left = 18
+      Height = 30
+      Top = 5
+      Width = 700
+      AutoSize = False
+      Caption = '工具流工作台 · 节点画布与运行监视'
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object LabelSub: TLabel
+      Left = 20
+      Height = 20
+      Top = 34
+      Width = 900
+      AutoSize = False
+      Caption = '工具面板拖放 · 节点画布缩放/平移/框选 · 参数检查器 · 执行状态与进度联动'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object PanelToolbar: TPanel
+    Left = 0
+    Height = 48
+    Top = 60
+    Width = 1400
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object BtnRun: TButton
+      Left = 12
+      Height = 32
+      Top = 8
+      Width = 78
+      Caption = '▶ 运行'
+      TabOrder = 0
+      OnClick = BtnRunClick
+    end
+    object BtnPause: TButton
+      Left = 94
+      Height = 32
+      Top = 8
+      Width = 70
+      Caption = '暂停'
+      TabOrder = 1
+      OnClick = BtnPauseClick
+    end
+    object BtnStop: TButton
+      Left = 168
+      Height = 32
+      Top = 8
+      Width = 70
+      Caption = '停止'
+      TabOrder = 2
+      OnClick = BtnStopClick
+    end
+    object BtnUndo: TButton
+      Left = 256
+      Height = 32
+      Top = 8
+      Width = 68
+      Caption = '撤销'
+      TabOrder = 3
+      OnClick = BtnUndoClick
+    end
+    object BtnRedo: TButton
+      Left = 328
+      Height = 32
+      Top = 8
+      Width = 68
+      Caption = '重做'
+      TabOrder = 4
+      OnClick = BtnRedoClick
+    end
+    object BtnDelete: TButton
+      Left = 400
+      Height = 32
+      Top = 8
+      Width = 68
+      Caption = '删除'
+      TabOrder = 5
+      OnClick = BtnDeleteClick
+    end
+    object BtnFit: TButton
+      Left = 486
+      Height = 32
+      Top = 8
+      Width = 84
+      Caption = '适应画布'
+      TabOrder = 6
+      OnClick = BtnFitClick
+    end
+    object BtnZoomOut: TButton
+      Left = 586
+      Height = 32
+      Top = 8
+      Width = 42
+      Caption = '－'
+      TabOrder = 7
+      OnClick = BtnZoomOutClick
+    end
+    object LabelZoom: TLabel
+      Left = 632
+      Height = 24
+      Top = 12
+      Width = 62
+      Alignment = taCenter
+      AutoSize = False
+      Caption = '91%'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object BtnZoomIn: TButton
+      Left = 698
+      Height = 32
+      Top = 8
+      Width = 42
+      Caption = '＋'
+      TabOrder = 8
+      OnClick = BtnZoomInClick
+    end
+    object LabelToolbarHint: TLabel
+      Left = 770
+      Height = 22
+      Top = 13
+      Width = 420
+      AutoSize = False
+      Caption = '工作流：内容生产自动化 · 双击工具快速添加 · Ctrl+Z 撤销'
+      Font.Color = 9139300
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 834
+    Width = 1400
+    Panels = <
+      item
+        Width = 420
+      end
+      item
+        Width = 520
+      end
+      item
+        Width = 260
+      end>
+    SimplePanel = False
+  end
+  object PanelMain: TPanel
+    Left = 0
+    Height = 726
+    Top = 108
+    Width = 1400
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 2
+    object PanelLeft: TPanel
+      Left = 0
+      Height = 726
+      Top = 0
+      Width = 220
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = 16381425
+      ParentBackground = False
+      TabOrder = 0
+      object LabelPaletteTitle: TLabel
+        Left = 12
+        Height = 24
+        Top = 8
+        Width = 180
+        AutoSize = False
+        Caption = '工具面板'
+        Font.Height = -18
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object LabelPaletteCount: TLabel
+        Left = 14
+        Height = 18
+        Top = 34
+        Width = 180
+        AutoSize = False
+        Caption = '13 个工具'
+        Font.Color = 9139300
+        Font.Height = -14
+        Font.Name = 'Microsoft YaHei'
+        ParentFont = False
+      end
+      object EditSearch: TEdit
+        Left = 10
+        Height = 30
+        Top = 58
+        Width = 200
+        TextHint = '搜索工具…'
+        TabOrder = 0
+        OnChange = EditSearchChange
+      end
+      object ListBoxPalette: TListBox
+        Left = 0
+        Height = 584
+        Top = 96
+        Width = 220
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        BorderStyle = bsNone
+        Color = clWhite
+        ItemHeight = 48
+        Style = lbOwnerDrawFixed
+        TabOrder = 1
+        OnDblClick = ListBoxPaletteDblClick
+        OnDrawItem = ListBoxPaletteDrawItem
+        OnEndDrag = ListBoxPaletteEndDrag
+        OnMouseDown = ListBoxPaletteMouseDown
+      end
+      object LabelPaletteTip: TLabel
+        Left = 10
+        Height = 34
+        Top = 688
+        Width = 200
+        Anchors = [akLeft, akBottom, akRight]
+        AutoSize = False
+        Caption = '拖到画布放置 · 双击快速添加'
+        Font.Color = 9139300
+        Font.Height = -14
+        Font.Name = 'Microsoft YaHei'
+        ParentFont = False
+      end
+    end
+    object Splitter1: TSplitter
+      Left = 220
+      Height = 726
+      Top = 0
+      Width = 4
+      Align = alLeft
+      Color = 15788258
+      MinSize = 180
+    end
+    object PanelRight: TPanel
+      Left = 1090
+      Height = 726
+      Top = 0
+      Width = 310
+      Align = alRight
+      BevelOuter = bvNone
+      Color = 16579320
+      ParentBackground = False
+      TabOrder = 2
+      object LabelInspectorTitle: TLabel
+        Left = 10
+        Height = 22
+        Top = 8
+        Width = 270
+        AutoSize = False
+        Caption = '参数检查器'
+        Font.Height = -17
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object LabelInspectorSub: TLabel
+        Left = 12
+        Height = 18
+        Top = 32
+        Width = 280
+        AutoSize = False
+        Caption = '未选择节点'
+        Font.Color = 9139300
+        Font.Height = -14
+        Font.Name = 'Microsoft YaHei'
+        ParentFont = False
+      end
+      object ValueListEditor1: TValueListEditor
+        Left = 8
+        Height = 280
+        Top = 54
+        Width = 294
+        Anchors = [akTop, akLeft, akRight]
+        DisplayOptions = [doColumnTitles, doAutoColResize, doKeyColFixed]
+        DoubleBuffered = True
+        FixedCols = 0
+        KeyOptions = []
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goEditing, goThumbTracking]
+        TabOrder = 0
+        ColWidths = (
+          92
+          200
+        )
+        OnGetPickList = ValueListEditor1GetPickList
+        OnValidate = ValueListEditor1Validate
+      end
+      object LabelRunTitle: TLabel
+        Left = 10
+        Height = 22
+        Top = 342
+        Width = 270
+        AutoSize = False
+        Caption = '运行监视'
+        Font.Height = -17
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object LabelRunSummary: TLabel
+        Left = 12
+        Height = 18
+        Top = 366
+        Width = 282
+        AutoSize = False
+        Caption = '○ 空闲 · 0 / 7 步'
+        Font.Color = 9139300
+        Font.Height = -14
+        Font.Name = 'Microsoft YaHei'
+        ParentFont = False
+      end
+      object ProgressBar1: TProgressBar
+        Left = 10
+        Height = 14
+        Top = 390
+        Width = 290
+        Anchors = [akTop, akLeft, akRight]
+        Max = 100
+        Position = 0
+      end
+      object ListViewRun: TListView
+        Left = 8
+        Height = 190
+        Top = 412
+        Width = 294
+        Anchors = [akTop, akLeft, akRight]
+        Columns = <
+          item
+            Caption = '#'
+            Width = 24
+          end
+          item
+            Caption = '步骤'
+            Width = 122
+          end
+          item
+            Caption = '状态'
+            Width = 82
+          end
+          item
+            Caption = '耗时'
+            Width = 54
+          end>
+        Font.Height = -14
+        Font.Name = 'Microsoft YaHei'
+        GridLines = True
+        ReadOnly = True
+        RowSelect = True
+        ShowColumnHeaders = True
+        ViewStyle = vsReport
+        ParentFont = False
+        TabOrder = 1
+      end
+      object MemoLog: TMemo
+        Left = 8
+        Height = 108
+        Top = 608
+        Width = 294
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        Color = clWhite
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssAutoVertical
+        TabOrder = 2
+        WordWrap = True
+      end
+    end
+    object PanelCanvasHost: TPanel
+      Left = 224
+      Height = 726
+      Top = 0
+      Width = 866
+      Align = alClient
+      BevelOuter = bvNone
+      Color = 16579320
+      ParentBackground = False
+      TabOrder = 1
+      OnDragDrop = PanelCanvasHostDragDrop
+      OnDragOver = PanelCanvasHostDragOver
+      object CanvasBox: TPaintBox
+        Left = 0
+        Height = 726
+        Top = 0
+        Width = 866
+        Align = alClient
+        OnMouseDown = CanvasBoxMouseDown
+        OnMouseMove = CanvasBoxMouseMove
+        OnMouseUp = CanvasBoxMouseUp
+        OnMouseWheelDown = CanvasBoxMouseWheelDown
+        OnMouseWheelUp = CanvasBoxMouseWheelUp
+        OnPaint = CanvasBoxPaint
+      end
+    end
+  end
+  object Timer1: TTimer
+    Interval = 160
+    OnTimer = Timer1Timer
+    Left = 640
+    Top = 420
+  end
+  object TimerRun: TTimer
+    Enabled = False
+    Interval = 90
+    OnTimer = TimerRunTimer
+    Left = 700
+    Top = 420
+  end
+end
+

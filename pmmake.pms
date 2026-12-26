@@ -197,3 +197,9 @@ project LCLAdv_27_LvlGraph begin
   requires = 'LazControls';
   intdir = '..\..\Temp\dcu\27_LvlGraphEx';
 end;
+
+project LCLAdv_28_ToolFlow begin
+  source = 'demos\28_ToolFlowCanvasEx\LCLAdv_28_ToolFlow.lpr';
+  unit = 'demos\28_ToolFlowCanvasEx\Unit1.pas';
+  intdir = '..\..\Temp\dcu\28_ToolFlowCanvasEx';
+end;
