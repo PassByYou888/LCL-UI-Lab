@@ -209,3 +209,9 @@ project LCLAdv_29_CommandPalette begin
   unit = 'demos\29_CommandPaletteEx\Unit1.pas';
   intdir = '..\..\Temp\dcu\29_CommandPaletteEx';
 end;
+
+project LCLAdv_30_WorkflowOutline begin
+  source = 'demos\30_WorkflowOutlineEx\LCLAdv_30_WorkflowOutline.lpr';
+  unit = 'demos\30_WorkflowOutlineEx\Unit1.pas';
+  intdir = '..\..\Temp\dcu\30_WorkflowOutlineEx';
+end;

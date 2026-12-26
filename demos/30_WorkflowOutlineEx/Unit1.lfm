@@ -1,0 +1,720 @@
+object Form1: TForm1
+  Left = 4
+  Top = 4
+  Width = 1280
+  Height = 800
+  Caption = 'LCL 高级控件实验 30 - 流程大纲与状态编辑器（TreeView 多选 / 就地编辑 / 自绘下拉）'
+  ClientHeight = 800
+  ClientWidth = 1280
+  Color = 16381425
+  Constraints.MinHeight = 720
+  Constraints.MinWidth = 1100
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  KeyPreview = True
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PanelHeader: TPanel
+    Left = 0
+    Height = 68
+    Top = 0
+    Width = 1280
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 2562065
+    ParentBackground = False
+    TabOrder = 0
+    object LabelBrand: TLabel
+      Left = 20
+      Height = 32
+      Top = 7
+      Width = 620
+      AutoSize = False
+      Caption = '流程大纲与状态编辑器'
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object LabelBrandSub: TLabel
+      Left = 22
+      Height = 20
+      Top = 42
+      Width = 900
+      AutoSize = False
+      Caption = 'TreeView 自定义节点类 · 多选 · 就地重命名 · 状态图标 · OwnerDraw 下拉 · 阶段汇总'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 12100500
+      ParentColor = False
+      ParentFont = False
+    end
+    object PanelBadge: TPanel
+      Left = 1048
+      Height = 34
+      Top = 17
+      Width = 212
+      Anchors = [akTop, akRight]
+      BevelOuter = bvNone
+      Caption = 'F2 重命名 · Space 切换状态'
+      Color = 16155195
+      Alignment = taCenter
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentBackground = False
+      ParentFont = False
+      TabOrder = 0
+    end
+  end
+  object PanelToolbar: TPanel
+    Left = 0
+    Height = 52
+    Top = 68
+    Width = 1280
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object BtnRename: TButton
+      Left = 14
+      Height = 36
+      Top = 8
+      Width = 138
+      Caption = '✎ 重命名  F2'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 0
+      OnClick = BtnRenameClick
+    end
+    object BtnCycle: TButton
+      Left = 160
+      Height = 36
+      Top = 8
+      Width = 132
+      Caption = '● 切换状态'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = BtnCycleClick
+    end
+    object BtnMarkDone: TButton
+      Left = 300
+      Height = 36
+      Top = 8
+      Width = 120
+      Caption = '✓ 标记完成'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = BtnMarkDoneClick
+    end
+    object BtnExpandAll: TButton
+      Left = 436
+      Height = 36
+      Top = 8
+      Width = 100
+      Caption = '展开全部'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 3
+      OnClick = BtnExpandAllClick
+    end
+    object BtnCollapseAll: TButton
+      Left = 544
+      Height = 36
+      Top = 8
+      Width = 100
+      Caption = '折叠全部'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 4
+      OnClick = BtnCollapseAllClick
+    end
+    object BtnReset: TButton
+      Left = 652
+      Height = 36
+      Top = 8
+      Width = 88
+      Caption = '重置'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 5
+      OnClick = BtnResetClick
+    end
+    object LabelToolbarHint: TLabel
+      Left = 850
+      Height = 20
+      Top = 16
+      Width = 410
+      Alignment = taRightJustify
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      Caption = 'Ctrl / Shift 多选 · 批量修改状态与进度'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 9139300
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object PanelMetrics: TPanel
+    Left = 0
+    Height = 78
+    Top = 120
+    Width = 1280
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 16381425
+    ParentBackground = False
+    TabOrder = 2
+    object PanelMetric1: TPanel
+      Left = 14
+      Height = 62
+      Top = 8
+      Width = 306
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 0
+      object LabelMetricTasksVal: TLabel
+        Left = 16
+        Height = 30
+        Top = 5
+        Width = 60
+        Caption = '10'
+        Font.Height = -26
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        Font.Color = 2758415
+        ParentColor = False
+        ParentFont = False
+      end
+      object LabelMetricTasksCap: TLabel
+        Left = 16
+        Height = 18
+        Top = 37
+        Width = 220
+        Caption = '任务节点 · 4 个阶段'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei'
+        Font.Color = 9139300
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+    object PanelMetric2: TPanel
+      Left = 330
+      Height = 62
+      Top = 8
+      Width = 306
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 1
+      object LabelMetricRunningVal: TLabel
+        Left = 16
+        Height = 30
+        Top = 5
+        Width = 60
+        Caption = '2'
+        Font.Height = -26
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        Font.Color = 16155195
+        ParentColor = False
+        ParentFont = False
+      end
+      object LabelMetricRunningCap: TLabel
+        Left = 16
+        Height = 18
+        Top = 37
+        Width = 220
+        Caption = '运行中'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei'
+        Font.Color = 9139300
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+    object PanelMetric3: TPanel
+      Left = 646
+      Height = 62
+      Top = 8
+      Width = 306
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 2
+      object LabelMetricBlockedVal: TLabel
+        Left = 16
+        Height = 30
+        Top = 5
+        Width = 60
+        Caption = '2'
+        Font.Height = -26
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        Font.Color = 761589
+        ParentColor = False
+        ParentFont = False
+      end
+      object LabelMetricBlockedCap: TLabel
+        Left = 16
+        Height = 18
+        Top = 37
+        Width = 220
+        Caption = '阻塞'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei'
+        Font.Color = 9139300
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+    object PanelMetric4: TPanel
+      Left = 962
+      Height = 62
+      Top = 8
+      Width = 306
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 3
+      object LabelMetricDoneVal: TLabel
+        Left = 16
+        Height = 30
+        Top = 5
+        Width = 60
+        Caption = '1'
+        Font.Height = -26
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        Font.Color = 6210850
+        ParentColor = False
+        ParentFont = False
+      end
+      object LabelMetricDoneCap: TLabel
+        Left = 16
+        Height = 18
+        Top = 37
+        Width = 220
+        Caption = '已完成'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei'
+        Font.Color = 9139300
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 772
+    Width = 1280
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei'
+    ParentFont = False
+    SimplePanel = False
+    Panels = <
+      item
+        Width = 480
+      end
+      item
+        Width = 360
+      end
+      item
+        Width = 240
+      end>
+  end
+  object PanelLeft: TPanel
+    Left = 14
+    Height = 558
+    Top = 200
+    Width = 842
+    Anchors = [akTop, akLeft, akBottom]
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    object PanelTreeHeader: TPanel
+      Left = 0
+      Height = 48
+      Top = 0
+      Width = 842
+      Align = alTop
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 0
+      object LabelTreeTitle: TLabel
+        Left = 18
+        Height = 24
+        Top = 12
+        Width = 260
+        Caption = '发布流水线大纲'
+        Font.Height = -18
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        Font.Color = 2758415
+        ParentColor = False
+        ParentFont = False
+      end
+      object LabelTreeCount: TLabel
+        Left = 560
+        Height = 20
+        Top = 15
+        Width = 264
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = '15 个节点 / 10 个任务'
+        Font.Height = -15
+        Font.Name = 'Microsoft YaHei'
+        Font.Color = 9139300
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+    object ShapeDivider1: TShape
+      Left = 18
+      Height = 1
+      Top = 48
+      Width = 806
+      Anchors = [akTop, akLeft, akRight]
+      Brush.Color = 15788258
+      Pen.Style = psClear
+    end
+    object TreeOutline: TTreeView
+      Left = 0
+      Height = 500
+      Top = 48
+      Width = 842
+      Align = alClient
+      BorderSpacing.Around = 10
+      BorderStyle = bsNone
+      Color = clWhite
+      BackgroundColor = clWhite
+      ExpandSignColor = 9139300
+      ExpandSignSize = 18
+      ExpandSignType = tvestArrowFill
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei'
+      HotTrack = True
+      HotTrackColor = 16706267
+      Indent = 24
+      MultiSelect = True
+      MultiSelectStyle = [msControlSelect, msShiftSelect]
+      Options = [tvoAllowMultiselect, tvoAutoExpand, tvoAutoItemHeight, tvoKeepCollapsedNodes, tvoRowSelect, tvoShowButtons, tvoShowLines, tvoShowRoot, tvoToolTips]
+      RowSelect = True
+      ScrollBars = ssVertical
+      SelectionColor = 16706267
+      SelectionFontColor = 9058846
+      SelectionFontColorUsed = True
+      ShowButtons = True
+      ShowHint = True
+      ShowLines = True
+      ShowRoot = True
+      StateImages = ImageListState
+      StateImagesWidth = 18
+      TabOrder = 0
+      ToolTips = True
+      TreeLineColor = 15788258
+      OnCreateNodeClass = TreeOutlineCreateNodeClass
+      OnEdited = TreeOutlineEdited
+      OnEditing = TreeOutlineEditing
+      OnEditingEnd = TreeOutlineEditingEnd
+      OnKeyDown = TreeOutlineKeyDown
+      OnSelectionChanged = TreeOutlineSelectionChanged
+    end
+  end
+  object PanelRight: TPanel
+    Left = 870
+    Height = 558
+    Top = 200
+    Width = 396
+    Anchors = [akTop, akRight, akBottom]
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 5
+    object LabelInspectorTitle: TLabel
+      Left = 22
+      Height = 24
+      Top = 16
+      Width = 260
+      Caption = '节点检查器'
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      Font.Color = 2758415
+      ParentColor = False
+      ParentFont = False
+    end
+    object LabelSelName: TLabel
+      Left = 22
+      Height = 28
+      Top = 46
+      Width = 352
+      AutoSize = False
+      Caption = '实现实验 30 控件'
+      Font.Height = -20
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      Font.Color = 2758415
+      ParentColor = False
+      ParentFont = False
+      ShowHint = True
+    end
+    object LabelSelHint: TLabel
+      Left = 22
+      Height = 20
+      Top = 78
+      Width = 352
+      AutoSize = False
+      Caption = '已选 1 项 · 单选'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 9139300
+      ParentColor = False
+      ParentFont = False
+    end
+    object ShapeDivider2: TShape
+      Left = 22
+      Height = 1
+      Top = 108
+      Width = 352
+      Brush.Color = 15788258
+      Pen.Style = psClear
+    end
+    object LabelStatusCap: TLabel
+      Left = 22
+      Height = 20
+      Top = 120
+      Width = 180
+      Caption = '状态（自绘下拉）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 2758415
+      ParentColor = False
+      ParentFont = False
+    end
+    object ComboBoxStatus: TComboBox
+      Left = 22
+      Height = 46
+      Top = 144
+      Width = 352
+      ItemHeight = 46
+      Style = csOwnerDrawFixed
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 0
+      OnChange = ComboBoxStatusChange
+      OnDrawItem = ComboBoxStatusDrawItem
+      OnMeasureItem = ComboBoxStatusMeasureItem
+    end
+    object LabelProgressCap: TLabel
+      Left = 22
+      Height = 20
+      Top = 208
+      Width = 180
+      Caption = '完成度'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 2758415
+      ParentColor = False
+      ParentFont = False
+    end
+    object LabelProgressPct: TLabel
+      Left = 294
+      Height = 22
+      Top = 206
+      Width = 80
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = '42%'
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      Font.Color = 16155195
+      ParentColor = False
+      ParentFont = False
+    end
+    object ProgressBarNode: TProgressBar
+      Left = 22
+      Height = 16
+      Top = 234
+      Width = 352
+      Step = 1
+    end
+    object LabelOwnerCap: TLabel
+      Left = 22
+      Height = 20
+      Top = 264
+      Width = 180
+      Caption = '负责人'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 2758415
+      ParentColor = False
+      ParentFont = False
+    end
+    object EditOwner: TEdit
+      Left = 22
+      Height = 32
+      Top = 288
+      Width = 352
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 1
+      OnChange = EditOwnerChange
+    end
+    object LabelLegendCap: TLabel
+      Left = 22
+      Height = 20
+      Top = 334
+      Width = 220
+      Caption = '状态图例 · 节点左侧图标'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 9139300
+      ParentColor = False
+      ParentFont = False
+    end
+    object ShapeLegend0: TShape
+      Left = 24
+      Height = 12
+      Top = 366
+      Width = 12
+      Brush.Color = 12100500
+      Pen.Style = psClear
+      Shape = stCircle
+    end
+    object LabelLegend0: TLabel
+      Left = 44
+      Height = 20
+      Top = 360
+      Width = 110
+      Caption = '待处理'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentColor = False
+      ParentFont = False
+    end
+    object ShapeLegend1: TShape
+      Left = 210
+      Height = 12
+      Top = 366
+      Width = 12
+      Brush.Color = 16155195
+      Pen.Style = psClear
+      Shape = stCircle
+    end
+    object LabelLegend1: TLabel
+      Left = 230
+      Height = 20
+      Top = 360
+      Width = 110
+      Caption = '运行中'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentColor = False
+      ParentFont = False
+    end
+    object ShapeLegend2: TShape
+      Left = 24
+      Height = 12
+      Top = 394
+      Width = 12
+      Brush.Color = 761589
+      Pen.Style = psClear
+      Shape = stCircle
+    end
+    object LabelLegend2: TLabel
+      Left = 44
+      Height = 20
+      Top = 388
+      Width = 110
+      Caption = '阻塞'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentColor = False
+      ParentFont = False
+    end
+    object ShapeLegend3: TShape
+      Left = 210
+      Height = 12
+      Top = 394
+      Width = 12
+      Brush.Color = 6210850
+      Pen.Style = psClear
+      Shape = stCircle
+    end
+    object LabelLegend3: TLabel
+      Left = 230
+      Height = 20
+      Top = 388
+      Width = 110
+      Caption = '已完成'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentColor = False
+      ParentFont = False
+    end
+    object MemoLog: TMemo
+      Left = 22
+      Height = 104
+      Top = 424
+      Width = 352
+      BorderStyle = bsNone
+      Color = 16579320
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 2
+      WordWrap = True
+    end
+    object LabelInspectorFoot: TLabel
+      Left = 22
+      Height = 18
+      Top = 534
+      Width = 352
+      Caption = '多选后修改状态，将对所选节点批量生效'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 9139300
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object ImageListState: TImageList
+    Width = 18
+    Height = 18
+    Left = 1200
+    Top = 742
+  end
+  object TimerState: TTimer
+    Enabled = False
+    Interval = 650
+    Left = 1150
+    Top = 742
+    OnTimer = TimerStateTimer
+  end
+end
