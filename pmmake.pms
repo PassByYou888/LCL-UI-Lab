@@ -190,3 +190,10 @@ project LCLAdv_26_CoolBar begin
   unit = 'demos\26_CoolBarEx\Unit1.pas';
   intdir = '..\..\Temp\dcu\26_CoolBarEx';
 end;
+
+project LCLAdv_27_LvlGraph begin
+  source = 'demos\27_LvlGraphEx\LCLAdv_27_LvlGraph.lpr';
+  unit = 'demos\27_LvlGraphEx\Unit1.pas';
+  requires = 'LazControls';
+  intdir = '..\..\Temp\dcu\27_LvlGraphEx';
+end;

@@ -1,0 +1,229 @@
+object Form1: TForm1
+  Left = 180
+  Top = 80
+  Width = 1240
+  Height = 760
+  Caption = 'LCL 高级控件实验 27 - TLvlGraphControl 自动布局依赖图'
+  ClientHeight = 760
+  ClientWidth = 1240
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PanelHeader: TPanel
+    Left = 0
+    Height = 64
+    Top = 0
+    Width = 1240
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 3877150
+    ParentBackground = False
+    TabOrder = 0
+    object LabelTitle: TLabel
+      Left = 20
+      Height = 28
+      Top = 10
+      Width = 680
+      Caption = 'LCL-UI-Lab 发布流水线 · TLvlGraphControl 依赖图'
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object LabelSub: TLabel
+      Left = 22
+      Height = 21
+      Top = 39
+      Width = 720
+      Caption = '自动分层布局 · 悬停高亮相邻边 · 鼠标点选节点 · 关键路径高亮'
+      Font.Height = -14
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 26
+    Top = 734
+    Width = 1240
+    Panels = <
+      item
+        Width = 420
+      end
+      item
+        Width = 500
+      end
+      item
+        Width = 200
+      end>
+    SimplePanel = False
+  end
+  object PanelLeft: TPanel
+    Left = 0
+    Height = 670
+    Top = 64
+    Width = 300
+    Align = alLeft
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    TabOrder = 1
+    object LabelPanelTitle: TLabel
+      Left = 18
+      Height = 24
+      Top = 14
+      Width = 180
+      Caption = '图谱控制台'
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object LabelSelected: TLabel
+      Left = 18
+      Height = 22
+      Top = 46
+      Width = 266
+      Caption = '当前节点：未选中'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object BtnLoad: TButton
+      Left = 18
+      Height = 36
+      Top = 82
+      Width = 264
+      Caption = '重新加载示例图'
+      TabOrder = 0
+      OnClick = BtnLoadClick
+    end
+    object BtnLayout: TButton
+      Left = 18
+      Height = 36
+      Top = 124
+      Width = 264
+      Caption = '重新自动布局'
+      TabOrder = 1
+      OnClick = BtnLayoutClick
+    end
+    object BtnHighlight: TButton
+      Left = 18
+      Height = 36
+      Top = 166
+      Width = 264
+      Caption = '高亮关键路径'
+      TabOrder = 2
+      OnClick = BtnHighlightClick
+    end
+    object LabelShape: TLabel
+      Left = 18
+      Height = 22
+      Top = 216
+      Width = 200
+      Caption = '节点形状（NodeStyle.Shape）'
+      ParentColor = False
+    end
+    object ComboShape: TComboBox
+      Left = 18
+      Height = 28
+      Top = 242
+      Width = 264
+      ItemIndex = 0
+      Items.Strings = (
+        '矩形 lgnsRectangle'
+        '椭圆 lgnsEllipse'
+        '无节点 lgnsNone')
+      OnChange = ComboShapeChange
+      Style = csDropDownList
+      TabOrder = 3
+    end
+    object ChkStraight: TCheckBox
+      Left = 18
+      Height = 24
+      Top = 284
+      Width = 264
+      Caption = '直线边（lgesStraight）'
+      TabOrder = 4
+      OnChange = OptionChange
+    end
+    object ChkHover: TCheckBox
+      Left = 18
+      Height = 24
+      Top = 316
+      Width = 264
+      Caption = '悬停高亮节点与相邻边'
+      Checked = True
+      State = cbChecked
+      TabOrder = 5
+      OnChange = OptionChange
+    end
+    object ChkBackEdges: TCheckBox
+      Left = 18
+      Height = 24
+      Top = 348
+      Width = 264
+      Caption = '减少回边（lgoReduceBackEdges）'
+      TabOrder = 6
+      OnChange = OptionChange
+    end
+    object BtnReset: TButton
+      Left = 18
+      Height = 36
+      Top = 388
+      Width = 264
+      Caption = '恢复默认选项'
+      TabOrder = 7
+      OnClick = BtnResetClick
+    end
+    object LabelLog: TLabel
+      Left = 18
+      Height = 22
+      Top = 440
+      Width = 160
+      Caption = '事件与布局日志'
+      ParentColor = False
+    end
+    object MemoLog: TMemo
+      Left = 18
+      Height = 180
+      Top = 468
+      Width = 264
+      Anchors = [akLeft, akTop, akBottom, akRight]
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 8
+    end
+  end
+  object Splitter1: TSplitter
+    Left = 300
+    Height = 670
+    Top = 64
+    Width = 6
+  end
+  object Graph1: TLvlGraphControl
+    Left = 306
+    Height = 670
+    Top = 64
+    Width = 874
+    Align = alClient
+    BorderStyle = bsSingle
+    Color = clWhite
+    ParentColor = False
+    TabOrder = 2
+    OnSelectionChanged = Graph1SelectionChanged
+  end
+  object Timer1: TTimer
+    Interval = 160
+    OnTimer = Timer1Timer
+    Left = 336
+    Top = 16
+  end
+end

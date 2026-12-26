@@ -1,6 +1,6 @@
 {
   "project": "LCL-UI-Lab",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "toolchain": "Lazarus 4.8 / FPC 3.2.2 Win64",
   "labs": [
     {
@@ -319,6 +319,20 @@
       "project": "LCLAdv_26_CoolBar",
       "exe": "LCLAdv_26_CoolBar.exe",
       "controls": "TCoolBar, TCoolBand, TToolBar, TToolButton, TPanel, TEdit, TComboBox, TListView, TSpinEdit, TSplitter, TStatusBar, TImageList, TTimer",
+      "state_args": [
+        "--state=1",
+        "--state=2",
+        "--state=3",
+        "--state=4",
+        "--state=5"
+      ]
+    },
+    {
+      "id": "27",
+      "dir": "27_LvlGraphEx",
+      "project": "LCLAdv_27_LvlGraph",
+      "exe": "LCLAdv_27_LvlGraph.exe",
+      "controls": "TLvlGraphControl, TLvlGraph, TLvlGraphNode, TLvlGraphEdge, TLvlGraphNodeStyle, TLvlGraphEdgeStyle, TLvlGraphCtrlOptions, TComboBox, TCheckBox, TButton, TMemo, TSplitter, TStatusBar, TTimer",
       "state_args": [
         "--state=1",
         "--state=2",
@@ -922,6 +936,36 @@
       "lab": "26",
       "caption_zh": "状态 5：类型筛选选择“视频”，任务列表过滤为 2 项且计数同步",
       "caption_en": "State 5: type filter set to Video, task list narrowed to 2 items with synchronized count"
+    },
+    {
+      "file": "docs/screenshots/27_LvlGraph_1.jpg",
+      "lab": "27",
+      "caption_zh": "状态 1：13 节点 / 19 边无环 DAG 自动分层，节点高度随度数缩放",
+      "caption_en": "State 1: 13-node / 19-edge acyclic DAG auto-layered, node height scaled by degree"
+    },
+    {
+      "file": "docs/screenshots/27_LvlGraph_2.jpg",
+      "lab": "27",
+      "caption_zh": "状态 2：程序化选中「构建」节点，标签与状态栏显示入/出边统计",
+      "caption_en": "State 2: programmatic selection of Build with in/out edge statistics"
+    },
+    {
+      "file": "docs/screenshots/27_LvlGraph_3.jpg",
+      "lab": "27",
+      "caption_zh": "状态 3：椭圆节点（lgnsEllipse）+ 直线边（lgesStraight），选中「截图目检」",
+      "caption_en": "State 3: ellipse nodes (lgnsEllipse) + straight edges (lgesStraight), Review selected"
+    },
+    {
+      "file": "docs/screenshots/27_LvlGraph_4.jpg",
+      "lab": "27",
+      "caption_zh": "状态 4：悬停「文档」节点，相邻入/出边以高亮色显示",
+      "caption_en": "State 4: hover on Docs node highlights connected incoming/outgoing edges"
+    },
+    {
+      "file": "docs/screenshots/27_LvlGraph_5.jpg",
+      "lab": "27",
+      "caption_zh": "状态 5：关键路径 10 条边高亮并选中发布节点「Gitee」",
+      "caption_en": "State 5: critical path of 10 edges highlighted with release node Gitee selected"
     }
   ]
 }
