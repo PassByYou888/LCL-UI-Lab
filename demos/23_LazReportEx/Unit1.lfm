@@ -1,0 +1,128 @@
+object Form1: TForm1
+  Left = 120
+  Top = 60
+  Width = 1200
+  Height = 840
+  Caption = 'LCL 控件实验 23 - LazReport 报表与内嵌预览'
+  ClientHeight = 840
+  ClientWidth = 1200
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PanelTop: TPanel
+    Left = 0
+    Height = 76
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 76
+    ClientWidth = 1200
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object LabelTitle: TLabel
+      Left = 16
+      Height = 28
+      Top = 8
+      Width = 720
+      AutoSize = False
+      Caption = 'LazReport 报表与内嵌预览（实验 23）'
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LabelHint: TLabel
+      Left = 16
+      Height = 22
+      Top = 42
+      Width = 720
+      AutoSize = False
+      Caption = 'TfrReport / TfrBandView / TfrMemoView / TfrDBDataSet / TfrPreview：报表模板 + 数据带 + 预览 + HTML 导出'
+      Font.Color = clGray
+      ParentFont = False
+    end
+    object BtnPreview: TButton
+      Left = 752
+      Height = 38
+      Top = 18
+      Width = 100
+      Caption = '生成预览'
+      TabOrder = 1
+      OnClick = BtnPreviewClick
+    end
+    object BtnReload: TButton
+      Left = 856
+      Height = 38
+      Top = 18
+      Width = 100
+      Caption = '刷新数据'
+      TabOrder = 2
+      OnClick = BtnReloadClick
+    end
+    object BtnExport: TButton
+      Left = 960
+      Height = 38
+      Top = 18
+      Width = 100
+      Caption = '导出 HTML'
+      TabOrder = 3
+      OnClick = BtnExportClick
+    end
+    object BtnFit: TButton
+      Left = 1064
+      Height = 38
+      Top = 18
+      Width = 112
+      Caption = '适合宽度'
+      TabOrder = 4
+      OnClick = BtnFitClick
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 812
+    Width = 1200
+    Align = alBottom
+    Panels = <
+      item
+        Width = 420
+      end
+      item
+        Width = 420
+      end
+      item
+        Width = 320
+      end>
+    SimplePanel = False
+    SizeGrip = True
+  end
+  object frPreview1: TfrPreview
+    Left = 0
+    Height = 736
+    Top = 76
+    Width = 1200
+    Align = alClient
+    BevelOuter = bvLowered
+    TabOrder = 2
+  end
+  object frDBDataSet1: TfrDBDataSet
+    left = 112
+    top = 104
+  end
+  object frReport1: TfrReport
+    InitialZoom = pzDefault
+    Options = []
+    PreviewButtons = [pbZoom, pbLoad, pbSave, pbPrint, pbFind, pbHelp, pbExit]
+    StoreInForm = False
+    DataType = dtDataSet
+    OnGetValue = frReport1GetValue
+    left = 192
+    top = 104
+  end
+end
