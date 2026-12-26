@@ -1,6 +1,6 @@
 # LCL-UI-Lab
 
-> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 27 compilable `.lfm + .pas` lab projects and 104 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
+> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 28 compilable `.lfm + .pas` lab projects and 110 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
 
 Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
@@ -11,19 +11,19 @@ Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
 
 ## What It Does
 
-- Gives Lazarus/FPC developers 26 compilable, editable and copyable LCL advanced-control labs.
-- Every lab pairs a real `.lfm` form design file with `.pas` event logic and ships 2-5 real runtime screenshots plus measured findings.
-- Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop; TTaskDialog and TChartToolset; TCoolBar multi-band toolbars with embedded controls.
+- Gives Lazarus/FPC developers 28 compilable, editable and copyable LCL advanced-control labs.
+- Every lab pairs a real `.lfm` form design file with `.pas` event logic and ships 2-6 real runtime screenshots plus measured findings.
+- Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop; TTaskDialog and TChartToolset; TCoolBar multi-band toolbars with embedded controls; tool-flow canvas with node palette, custom-drawn graph, inspector and run monitor.
 - For Lazarus/FPC desktop UI developers and teams who need UI examples that both humans and AI can pick up and maintain.
 
 ## Quick Start
 
 ```powershell
-# 1. Preview the 27 projects managed by PascalMake
+# 1. Preview the 28 projects managed by PascalMake
 pmmake pmmake.pms --dry-run
 # 2. Generate or correct .lpi files from pmmake.pms
 pmmake pmmake.pms
-# 3. Rebuild all 27 labs in Release mode
+# 3. Rebuild all 28 labs in Release mode
 pmmake pmmake.pms --build --mode=Release --rebuild
 # 4. Run a lab and switch its screenshot state
 .\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
@@ -33,13 +33,13 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 
 ## Repository Layout
 
-- `demos/` — 27 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
-- `docs/screenshots/` — 104 real runtime screenshots.
+- `demos/` — 28 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
+- `docs/screenshots/` — 110 real runtime screenshots.
 - `docs/UI_DESIGN.md` — lab method, purpose, click paths and design lessons.
-- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 27 labs.
+- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 28 labs.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platform boundaries.
 - `source-data/lab-manifest.json` — structured lab and screenshot metadata.
-- `pmmake.pms` — single build source of truth for all 27 projects.
+- `pmmake.pms` — single build source of truth for all 28 projects.
 - `llms.txt` — compact entry point for large language models.
 
 ## Labs at a Glance
@@ -73,12 +73,14 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 
 - **27 TLvlGraphControl auto-layout dependency graph: node/edge styles, selection and critical-path highlight**: A 13-node / 19-edge acyclic DAG models the LCL-UI-Lab release pipeline (requirements, selection, knowledge base, LFM design, coding, build, run, screenshot review, docs, publishing and archive) and is layered left-to-right by `TLvlGraphControl`. The left console reloads the graph, re-runs `AutoLayout`, highlights the 10-edge critical path, switches rectangle/ellipse/no-node shapes, curved/straight edges, hover highlight and `lgoReduceBackEdges`, while the status bar and event memo report selection and layout events. Controls: TLvlGraphControl, TLvlGraph, TLvlGraphNode, TLvlGraphEdge, TLvlGraphNodeStyle, TLvlGraphEdgeStyle, TLvlGraphCtrlOptions, TComboBox, TCheckBox, TButton, TMemo, TSplitter, TStatusBar, TTimer. Findings: `TLvlGraphControl` lives in LazControls (`LvlGraphCtrl` unit), so the project requires the `LazControls` package; create nodes/edges with `Graph.GetNode/GetEdge`, color nodes with `MakeFPColor` and keep `NodeStyle.Coloring=lgncNone`; `NodeStyle.Shape` supports `lgnsRectangle/lgnsEllipse/lgnsNone` and `EdgeStyle.Shape` supports `lgesCurved/lgesStraight`; `Options` toggles `lgoAutoLayout/lgoStraightenGraph/lgoMouseSelects/lgoHighlightNodeUnderMouse/lgoHighlightEdgeNearMouse/lgoReduceBackEdges` at runtime; node draw size scales with `Max(InWeight,OutWeight)`, and forcing all `Edge.Weight=1.0` yields uniform heights; `CreateTopologicalLevels` skips cycle-closing edges in DFS, so cyclic graphs produce unstable levels (a back-edge target can land in the leftmost level) — feed an acyclic DAG; `lgoReduceBackEdges` only lowers nodes that already have back edges; `UpdateScrollBars` unconditionally calls `ShowScrollBar(..., True)` so scrollbars stay visible; setting `Text` on an LFM `TComboBox` with default `csDropDown` triggers `OS Code 6: invalid handle` during `CreateWnd` — use `Style=csDropDownList`, `ItemIndex=0` and omit `Text`. Project: `demos/27_LvlGraphEx/LCLAdv_27_LvlGraph.lpr`.
 
+- **28 Tool-flow workbench: custom-drawn node canvas, palette drag-drop, inspector and run monitor**: A 7-node / 8-edge content-production workflow is shown with a custom-drawn 13-tool palette (search filter, drag or double-click to add), a `TPaintBox` canvas (world coordinates with pan/zoom, dot grid, rounded node cards, Bezier edges, status/progress sync, port-to-port linking, rubber-band/multi-select, grid snapping, minimap jump), a `TValueListEditor` inspector, a `TListView` run list, a `TMemo` log and a run/pause/stop/undo/redo toolbar. Controls: TPaintBox, TPanel, TListBox (lbOwnerDrawFixed + OnDrawItem), TValueListEditor, TListView, TProgressBar, TMemo, TEdit, TSplitter, TStatusBar, TButton, TTimer. Findings: `TPaintBox` paints only; bind `OnDragOver/OnDragDrop` on the covering host `TPanel`, set `Accept=True` and convert screen coordinates to world coordinates; `TValueListEditor` works as a dynamic property inspector via `Strings.Values[key]`, `ItemProps[key].ReadOnly/EditStyle`, `OnGetPickList` and `OnValidate` (reject invalid input and normalize the cell text); an owner-draw `TListBox` needs `Style=lbOwnerDrawFixed` and fixed `ItemHeight`, and `AddObject` must store `index+1` because 0 is treated as nil; render `TPaintBox.OnPaint` into a `TBitmap` and draw it once to avoid flicker; wheel zoom handlers (`OnMouseWheelUp/Down`) must set `Handled=True` and map `Mouse.CursorPos` with `ScreenToClient`; run order uses Kahn topological sort and undo/redo uses snapshot stacks. Project: `demos/28_ToolFlowCanvasEx/LCLAdv_28_ToolFlow.lpr`.
+
 ## Build and Verification
 
-- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=26 dproj=0 lpi=26 failed=0 warnings=0`, exit code 0.
-- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=26 buildfailed=0`, exit code 0.
-- UI compliance: all 27 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
-- Screenshots: 104 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=28 dproj=0 lpi=28 failed=0 warnings=0`, exit code 0.
+- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=28 buildfailed=0`, exit code 0.
+- UI compliance: all 28 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
+- Screenshots: 110 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
 - Not verified: Linux / macOS / Delphi, high-DPI and multi-monitor regression. See `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## License
@@ -95,24 +97,24 @@ MIT. See [`LICENSE`](LICENSE). Third-party LCL package notes: [`THIRD_PARTY_NOTI
 ## Technology Systems
 
 - Language and framework: Object Pascal (`{$mode objfpc}`), Lazarus 4.8 LCL, FPC 3.2.2.
-- Structure: 27 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
-- Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop; function plotting and expression parsing; TCoolBar multi-band toolbars with embedded controls.
+- Structure: 28 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
+- Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop; function plotting and expression parsing; TCoolBar multi-band toolbars with embedded controls; tool-flow canvas with node palette, custom-drawn graph, inspector and run monitor.
 - Notes: `docs/EXPERIMENTS.md`, `docs/UI_DESIGN.md`, `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## Code Statistics
 
-- Source and project files: 32 `.pas`, 26 `.lpr`, 32 `.lfm`, 26 `.lpi`, 1 `.pms`, plus the `.manifest`, `.rc` and `.res` resources for lab 24.
+- Source and project files: 34 `.pas`, 28 `.lpr`, 34 `.lfm`, 28 `.lpi`, 1 `.pms`, plus the `.manifest`, `.rc` and `.res` resources for lab 24.
 - Lines: about 9740 lines of Pascal code (`.pas` + `.lpr`), about 5920 lines of `.lfm` design files, about 20000 lines of controlled text in total.
-- Screenshots: 104 real runtime window JPGs under `docs/screenshots/`.
+- Screenshots: 110 real runtime window JPGs under `docs/screenshots/`.
 
 ## Hypothetical AI Regeneration Cost Estimate
 
-- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 104 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
+- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 110 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
 - This is a hypothetical estimate, not an actual incurred cost; the code is not guaranteed to be entirely AI-generated, and no cost commitment is made.
 
 ## Demo Screenshots
 
-All 104 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
+All 110 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
 
 ### Lab 01: TreeView / ListView / ToolBar / Splitter
 
@@ -639,6 +641,34 @@ State 4: hover on Docs highlights connected incoming/outgoing edges (`--state=4`
 State 5: critical path of 10 edges highlighted with release node Gitee selected (`--state=5`).
 
 ![State 5: critical path highlighted](docs/screenshots/27_LvlGraph_5.jpg)
+
+### Lab 28: Tool-flow workbench / custom-drawn node canvas / palette drag-drop / inspector / run monitor
+
+Project: `demos/28_ToolFlowCanvasEx/LCLAdv_28_ToolFlow.lpr`; executable `bin/LCLAdv_28_ToolFlow.exe`.
+
+State 1: default 7-node / 8-edge content-production workflow with LLM Summary selected and the inspector synchronized (`--state=1`).
+
+![State 1: default workflow with LLM Summary selected](docs/screenshots/28_ToolFlow_1.jpg)
+
+State 2: 125% zoom centered on Condition Branch with selection border and scaled node cards (`--state=2`).
+
+![State 2: 125% zoom focused on Condition Branch](docs/screenshots/28_ToolFlow_2.jpg)
+
+State 3: running: Manual Trigger and HTTP Request are done, LLM Summary is at 62%, active edge flow dot and progress bar update together (`--state=3`).
+
+![State 3: running state with progress sync](docs/screenshots/28_ToolFlow_3.jpg)
+
+State 4: finished: all 7 steps completed, Publish Site selected, run list filled and overall progress at 100% (`--state=4`).
+
+![State 4: run completed](docs/screenshots/28_ToolFlow_4.jpg)
+
+State 5: palette search for Notification returns 1 tool; adding Send Notification and connecting Publish Site to it yields 8 nodes / 9 edges (`--state=5`).
+
+![State 5: search and add Send Notification](docs/screenshots/28_ToolFlow_5.jpg)
+
+State 6: Ctrl multi-select of HTTP Request and LLM Summary shows both selection boxes and the multi-select summary inspector (`--state=6`).
+
+![State 6: multi-select nodes and summary inspector](docs/screenshots/28_ToolFlow_6.jpg)
 
 ## About the Author
 

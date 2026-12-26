@@ -1,7 +1,7 @@
 # LCL-UI-Lab
 
 ## Summary
-A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 26 standalone `.lfm + .pas` experiments and 99 real runtime screenshots. It documents advanced LCL controls, events, properties and pitfalls for Windows x64 desktop UI work.
+A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 28 standalone `.lfm + .pas` experiments and 110 real runtime screenshots. It documents advanced LCL controls, events, properties and pitfalls for Windows x64 desktop UI work.
 
 ## Key facts
 - Language: Object Pascal (Lazarus 4.8 / FPC 3.2.2, LCL, objfpc mode).
@@ -9,13 +9,13 @@ A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 26 standalone `.lfm
 - Mirror: https://gitee.com/passbyyou888/lcl-ui-lab
 - Project page: https://zpascal.net/project.html?id=lcl-ui-lab
 - License: MIT.
-- Verification: 26/26 LPI projects built on Windows x64 with pmmake; 99 runtime screenshots reviewed. Linux/macOS not verified.
+- Verification: 28/28 LPI projects built on Windows x64 with pmmake; 110 runtime screenshots reviewed. Linux/macOS not verified.
 
 ## Quick start
 1. Install Lazarus 4.8 or newer with the bundled packages SynEdit, LazControls, AnchorDocking, DateTimeCtrls, TAChart, lazreport, laz.virtualtreeview_package and lazplotfunction.
 2. Run `pmmake pmmake.pms --dry-run` and `pmmake pmmake.pms` to regenerate `.lpi` files.
 3. Run `pmmake pmmake.pms --build --mode=Release --rebuild`.
-4. Launch any `bin/LCLAdv_*.exe` with `--state=1`, `--state=2` or `--state=3` to switch visible states.
+4. Launch any `bin/LCLAdv_*.exe` with `--state=N` (labs usually support 1..3, lab 28 supports 1..6) to switch visible states.
 
 ## Experiments
 
@@ -46,14 +46,15 @@ A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 26 standalone `.lfm
 - 25 25_ChartToolsEx: TAChart interactive analysis toolset: datapoint click/hint, viewport zoom, legend series toggle and bitmap export (TChart, TLineSeries, TChartToolset, TDataPointClickTool, TDataPointHintTool, TZoomDragTool, TPanDragTool, TImage, TStatusBar)
 - 26 26_CoolBarEx: TCoolBar multi-band toolbar with embedded toolbar and search panel, ShowText/GrabStyle/GrabWidth/Themed switching and live band reflow (TCoolBar, TCoolBand, TToolBar, TToolButton, TPanel, TEdit, TComboBox, TListView, TSpinEdit, TStatusBar, TImageList, TTimer)
 - 27 27_LvlGraphEx: TLvlGraphControl auto-layout dependency graph: nodes/edges, shapes, selection, hover and critical-path highlight, DAG layering pitfalls (TLvlGraphControl, TLvlGraph, TLvlGraphNode, TLvlGraphEdge, TComboBox, TCheckBox, TButton, TMemo, TSplitter, TStatusBar, TTimer)
+- 28 28_ToolFlowCanvasEx: Tool-flow workbench: custom-drawn node canvas with pan/zoom, palette drag-drop, Bezier edges, selection/multi-select, port linking with cycle rejection, inspector, run monitor and 6 states (TPaintBox, TPanel, TListBox owner-draw, TValueListEditor, TListView, TProgressBar, TMemo, TEdit, TSplitter, TStatusBar, TButton, TTimer)
 
 ## Repository layout
-- `demos/` — 27 lab projects and SampleFiles.
-- `docs/screenshots/` — 104 runtime JPG screenshots.
+- `demos/` — 28 lab projects and SampleFiles.
+- `docs/screenshots/` — 110 runtime JPG screenshots.
 - `docs/UI_DESIGN.md` — design methodology, purpose and click paths.
 - `docs/EXPERIMENTS.md` — per-experiment controls and findings.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platforms.
-- `pmmake.pms` — PascalMake source of truth for all 27 projects.
+- `pmmake.pms` — PascalMake source of truth for all 28 projects.
 
 ## Limits
 - Windows x64 only was built and run; Linux/macOS and Delphi are not verified.
@@ -61,4 +62,4 @@ A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 26 standalone `.lfm
 - Third-party LCL packages are not bundled; see THIRD_PARTY_NOTICES.md.
 
 ## Keywords
-Lazarus, Free Pascal, FPC, LCL, Object Pascal, UI controls, SynEdit, VirtualTreeView, TAChart, AnchorDocking, custom draw, drag and drop, desktop UI
+Lazarus, Free Pascal, FPC, LCL, Object Pascal, UI controls, SynEdit, VirtualTreeView, TAChart, AnchorDocking, custom draw, drag and drop, tool-flow node canvas, desktop UI

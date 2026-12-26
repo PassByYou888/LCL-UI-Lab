@@ -230,6 +230,14 @@
 - 实测要点：`TLvlGraphControl` 在 LazControls 的 `LvlGraphCtrl` 单元；用 `Graph.GetNode/GetEdge` 建图、`MakeFPColor` 上色并设 `Coloring=lgncNone`；节点高度随度数缩放，统一 `Edge.Weight=1.0` 可稳定高度；含环图用 DFS 分层会错位，应使用无环 DAG；`UpdateScrollBars` 常显滚动条；LFM 的 `TComboBox` 不要写 `Text`（默认 `csDropDown` 会触发 OS Code 6），用 `csDropDownList + ItemIndex`。
 
 
+### 28 · 28_ToolFlowCanvasEx — 工具流工作台（自绘节点画布 / 工具面板 / 参数检查器 / 运行监视）
+
+- 工程入口：`demos/28_ToolFlowCanvasEx/LCLAdv_28_ToolFlow.lpr`；可执行文件：`bin/LCLAdv_28_ToolFlow.exe`。
+- 涉及的控件：TPaintBox、TPanel、TListBox（lbOwnerDrawFixed + OnDrawItem）、TValueListEditor、TListView、TProgressBar、TMemo、TEdit、TSplitter、TStatusBar、TButton、TTimer。
+- 界面用途：1400×860 工具流工作台。顶部深色页头 60px + 48px 工具栏（运行/暂停/停止/撤销/重做/删除/适应画布/缩小/缩放比例/放大/操作提示）；左 220px 工具面板（“工具面板”标题、计数、搜索框、13 个工具的自绘列表、拖放提示）；中间自绘画布（点阵网格、圆角节点卡、贝塞尔连线、运行状态进度、左上工作流标签、右下 184×114 小地图与视口框、左下操作提示）；右 310px 参数检查器（TValueListEditor 动态属性行）+ 运行监视（摘要、进度条、4 列执行列表）+ 日志 Memo；底部 3 段状态栏。
+- 点击路径：启动看 7 节点 / 8 连线“内容生产自动化”工作流与“LLM 摘要”选中态；从左栏拖工具到画布（或双击工具）添加节点；滚轮缩放、中键平移、点击“适应画布”复位；点节点选中、Ctrl+点击多选、空白拖框选、拖动节点（12px 吸附，Alt 自由）；拖动节点右侧端口到另一节点出线，成环/重复/自连会被拒绝并在日志提示；选中节点或连线后按“删除”/Del；工具栏“撤销/重做”或 Ctrl+Z/Ctrl+Y；右侧检查器可改节点名称、超时(秒)、重试次数（后两项点击出下拉候选）与参数摘要，非法值被 OnValidate 拦截并回写；点击“运行”开始 `TimerRun` 90ms 步进模拟，支持暂停/继续/停止；左栏搜索“通知”只剩 1 项，添加并连接“发布站点→发送通知”；点击小地图跳转视口。`--state=1..6` 自动复现对应截图。
+- 实测要点：工具流产品 UI 不必全自绘，标准侧栏 + `TPaintBox` 主画布即可；拖放宿主用覆盖画布的 `TPanel`，坐标先转世界坐标再吸附；`TListBox` 自绘固定 `ItemHeight`，`AddObject` 存 `idx+1`；`TValueListEditor` 作为检查器时用 `ItemProps.ReadOnly/EditStyle` + `OnGetPickList` + `OnValidate`，值列空间受键列自适应影响；`TPaintBox` 用 `TBitmap` 双缓冲；鼠标交互用状态机；连线用可达性判环 + Kahn 拓扑排序；撤销/重做快照栈；滚轮坐标用 `Mouse.CursorPos` + `ScreenToClient`；ListView 状态列需容纳“运行 62%”；日志 Memo 开 WordWrap；截图状态等 `Timer1` 拿真实尺寸后 FitView。
+
 ## 设计经验总结
 
 - **设计文件优先**：先在 `.lfm` 写完整控件树与事件名，再写 `.pas`；每个事件对象名必须在 `TForm1` 的 published 字段中同名声明。
@@ -242,3 +250,4 @@
 - **图表交互**：`TChart` 只用基础系列不够，交互分析优先在 `.lfm` 声明 `TChartToolset` 并挂 `TDataPointClickTool`（记得 `Shift=[ssLeft]`）、`TDataPointHintTool`、`TZoomDragTool`、`TPanDragTool`；程序化缩放用 `LogicalExtent := DoubleRect(...)`，导出用 `SaveToBitmapFile`；选中的点可用单独 `TLineSeries`（`ShowLines=False`、红色菱形、`ShowInLegend=False`）叠加显示。
 - **多带工具栏**：类迅雷/浏览器主窗的顶部工具区可用 `TCoolBar` + 多个 `TCoolBand` 混排工具条与内嵌搜索面板；务必在 `FormShow` 触发 `TCoolBar` 的文字度量刷新（`Canvas.Handle` + 轻调 `Font.Height` + 重设 Band.Text），并按可见 Band 总宽不超过客户宽来分配宽度，避免标题重叠与意外换行。
 - **报表与打印**：LazReport 用 `TfrReport` + `.lrf`（`TfrBandView` band + `TfrMemoView` 文本/字段）+ `TfrDBDataSet` 绑定数据集 + `TfrPreview` 内嵌预览，`ExportTo` 可导 HTML 等；本机注意 `TfrReport` 首次创建预热与 `TBufDataset` 字段运行时建。
+- **工具流/节点编辑器**：采用“标准 LCL 侧栏（自绘列表 + TValueListEditor 检查器 + TListView 执行表 + TMemo 日志）+ TPaintBox 自绘画布”的组合；画布用世界/屏幕坐标变换与 `TBitmap` 双缓冲，拖放挂宿主 `TPanel`，鼠标交互用状态机，连线用 BFS 判环 + Kahn 拓扑排序，撤销/重做用快照栈；这比纯自绘整窗更容易维护，也更贴近真实桌面工具。
