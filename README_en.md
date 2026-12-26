@@ -1,0 +1,436 @@
+# LCL-UI-Lab
+
+> A Lazarus 4.8 + FPC 3.2.2 (LCL) UI controls research lab: 19 compilable `.lfm + .pas` lab projects and 62 real runtime screenshots documenting advanced controls, properties, events and pitfalls.
+
+Chinese: [README.md](README.md) | English: [README_en.md](README_en.md)
+
+- Project page: <https://zpascal.net/project.html?id=lcl-ui-lab>
+- Source: <https://github.com/PassByYou888/LCL-UI-Lab> · Mirror: <https://gitee.com/passbyyou888/lcl-ui-lab>
+- Downloads: [zpascal.net project page](https://zpascal.net/project.html?id=lcl-ui-lab) · [GitHub Releases](https://github.com/PassByYou888/LCL-UI-Lab/releases) · [Gitee Releases](https://gitee.com/passbyyou888/lcl-ui-lab/releases)
+- Community: [Z-Series co-builder invite](https://zpascal.net/join.html) · [Invitation thread](https://zpascal.net/forum/t/12)
+
+## What It Does
+
+- Gives Lazarus/FPC developers 19 compilable, editable and copyable LCL advanced-control labs.
+- Every lab pairs a real `.lfm` form design file with `.pas` event logic and ships 2-5 real runtime screenshots plus measured findings.
+- Covers trees, lists and grids; VirtualTreeView and a 50,000-row owner-data list; TAChart charts; file filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom drawing; AnchorDocking and drag-and-drop.
+- For Lazarus/FPC desktop UI developers and teams who need UI examples that both humans and AI can pick up and maintain.
+
+## Quick Start
+
+```powershell
+# 1. Preview the 19 projects managed by PascalMake
+pmmake pmmake.pms --dry-run
+# 2. Generate or correct .lpi files from pmmake.pms
+pmmake pmmake.pms
+# 3. Rebuild all 19 labs in Release mode
+pmmake pmmake.pms --build --mode=Release --rebuild
+# 4. Run a lab and switch its screenshot state
+.\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
+```
+
+Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTimeCtrls, TAChart and laz.virtualtreeview_package, plus PascalMake.
+
+## Repository Layout
+
+- `demos/` — 19 standalone lab projects (`.lpr`, `.lfm`, `.pas`, pmmake-generated `.lpi`) and `SampleFiles/` for lab 07.
+- `docs/screenshots/` — 62 real runtime screenshots.
+- `docs/UI_DESIGN.md` — lab method, purpose, click paths and design lessons.
+- `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 19 labs.
+- `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platform boundaries.
+- `source-data/lab-manifest.json` — structured lab and screenshot metadata.
+- `pmmake.pms` — single build source of truth for all 19 projects.
+- `llms.txt` — compact entry point for large language models.
+
+## Labs at a Glance
+
+- **01 TreeView / ListView / ToolBar / Splitter**: A multi-column explorer skeleton: a category tree filters the list, with column sorting, checkboxes, toolbar and popup menu actions. Controls: TTreeView, TListView, TToolBar, TToolButton, TPopupMenu, TSplitter, TImageList, TStatusBar. Finding: LCL 4.8 TListView has no Groups/TListGroup; OnCompare must flip by SortDirection; setting Checked early in FormShow needs HandleNeeded first. Project: `demos/01_TreeListEx/LCLAdv_01_TreeList.lpr`.
+- **02 StringGrid custom draw / ValueListEditor / HeaderControl**: A task board grid: OnDrawCell paints progress bars and status chips, a value list editor changes settings, and header clicks refresh progress. Controls: TStringGrid, TValueListEditor, THeaderControl, TTrackBar, TProgressBar, TTimer. Finding: TValueListEditor must not set ColCount in LFM; adding multiple keys at runtime can raise OS Code 6, so predeclare Strings; do not confuse TTrackBar TickStyle with TickMarks. Project: `demos/02_GridsEx/LCLAdv_02_Grids.lpr`.
+- **03 Numeric / date / color / option group controls**: A settings form that exercises numeric, date, color, radio and check group controls through assignment, reading and change events. Controls: TSpinEdit, TFloatSpinEdit, TUpDown, TDateTimePicker, TCalendar, TDateEdit, TColorBox, TColorListBox, TRadioGroup, TCheckGroup. Finding: Date on TDateTimePicker/TDateEdit is public, not published, so assign it in code; multiline TLabel needs AutoSize=False; TUpDown binds an edit via Associate. Project: `demos/03_InputsEx/LCLAdv_03_Inputs.lpr`.
+- **04 PageControl / FlowPanel / TabControl + Notebook / ScrollBox + Splitter**: Four layout strategies in one form: pages, an auto-wrapping flow panel, manually synchronized TabControl and Notebook, and a scroll box with splitter. Controls: TPageControl, TTabSheet, TFlowPanel, TDividerBevel, TTabControl, TNotebook, TPage, TScrollBox, TSplitter. Finding: TNotebook uses TPage, not TTabSheet; refresh OnChange explicitly after switching ActivePageIndex; use VertScrollBar.Position to scroll TScrollBox. Project: `demos/04_LayoutEx/LCLAdv_04_Layout.lpr`.
+- **05 VirtualTreeView multi-column tree and checkboxes**: Four root groups with three child tasks each demonstrate virtual node data, per-column text, tri-state checkboxes and selection totals. Controls: TLazVirtualStringTree, virtual node data records, checkboxes and lazy child initialization. Finding: Lazarus 4.8 exposes TLazVirtualStringTree rather than TVirtualStringTree; node data must be plain records with CheckType=ctCheckBox; event handlers must include Sender. Project: `demos/05_VSTEx/LCLAdv_05_VST.lpr`.
+- **06 TAChart combo chart, pie chart and value labels**: Three operations-chart states: bar-plus-line combo, pie chart with percentage labels, and bars with numeric labels. Controls: TChart, TBarSeries, TLineSeries, TPieSeries, TAxis, TLegend, TChartTitle. Finding: Requires TAChartLazarusPkg with TAGraph/TASeries units; axes, legend and title can be declared in LFM, while series data updates via Clear/Add. Project: `demos/06_ChartEx/LCLAdv_06_Chart.lpr`.
+- **07 File browsing and live filter controls**: Demonstrates shell tree and file list synchronization, filter mask switching, and live filtering with three LazControls FilterEdit controls. Controls: TShellTreeView, TShellListView, TFilterComboBox, TListBox, TListFilterEdit, TTreeFilterEdit, TListViewFilterEdit. Finding: TFileListBox construction raised OS Code 6 locally, so a manually filled TListBox replaces it; the sample folder resolves relative to the executable, and showing the runtime path is expected. Project: `demos/07_FileFilterEx/LCLAdv_07_FileFilter.lpr`.
+- **08 Core input and display controls**: One page exercises text, masks, combos, checkboxes, radio buttons, progress and dialogs; a second page shows canvas drawing and image display. Controls: TEdit, TMaskEdit, TComboBox, TCheckBox, TRadioButton, TProgressBar, TTrackBar, TStringGrid, TColorDialog, TFontDialog, TOpenDialog, TImage. Finding: TComboBox uses Items.Strings and ItemIndex; TStringGrid suits a read-only parameter table; multi-line TLabel and TImage need AutoSize=False. Project: `demos/08_BasicsEx/LCLAdv_08_Basics.lpr`.
+- **09 SynEdit syntax highlighting and read-only pane**: Two side-by-side SynEdit controls: editable Python with line/character stats and a read-only XML pane, exercising highlighters and lifecycle events. Controls: TSynEdit, TSynPythonSyn, TSynXMLSyn, TSynGutterLineNumber, TSynGutterMarks. Finding: Uses the SynEdit package with TSynPythonSyn/TSynXMLSyn; TSynPasSyn.Create raised OS Code 6 locally, while Python/XML highlighters work; ReadOnly=True works. Project: `demos/09_SynEditEx/LCLAdv_09_SynEdit.lpr`.
+- **10 Menus, action list and status synchronization**: Uses TActionList to drive the main menu and toolbar: new, open, save and show-log actions share enabled state and history. Controls: TMainMenu, TMenuItem, TActionList, TAction, TToolBar, TSynEdit, TStatusBar. Finding: TAction.Execute updates every subscribed menu item and button; Caption/Hint/Enabled changes apply globally; the log pane shows action dispatch order. Project: `demos/10_MenuActionsEx/LCLAdv_10_MenuActions.lpr`.
+- **11 ListView view modes and TreeView navigation**: A document manager switches among report, checklist and large-icon views while keeping the tree and selection synchronized. Controls: TListView (vsReport / vsList / vsIcon / vsSmallIcon), TTreeView, TImageList, TSplitter. Finding: LCL adjusts columns and icon spacing when ViewStyle changes; vsIcon needs a large ImageList; checked state survives view switches. Project: `demos/11_ListViewTreeEx/LCLAdv_11_ListViewTree.lpr`.
+- **12 SynEdit search, bookmarks and read-only decorations**: Exercises case-insensitive search, replace-all, bookmark toggling and jumping, plus search highlights on 12 lines of Python. Controls: TSynEdit, TSynSearchEngine, TSynBookmarks, TSynGutterLineNumber. Finding: Configure SearchEngine.Options before searching; TSynBookmarks manages bookmark toggles and jumps; refresh stats after replacement. Project: `demos/12_SynEditAdvEx/LCLAdv_12_SynEditAdv.lpr`.
+- **13 ListBox and ListView custom-drawn task panel**: Custom-drawn task list and metric cards: ListBox paints priority bars and progress, while ListView subitems draw status chips. Controls: TListBox (lbOwnerDrawFixed), TListView (vsReport + OnCustomDrawItem / OnCustomDrawSubItem), TPaintBox, TTimer. Finding: FillRect the background before custom painting; set DefaultDraw=False in OnCustomDrawSubItem to draw text yourself; refresh with Invalidate. Project: `demos/13_CustomDrawEx/LCLAdv_13_CustomDraw.lpr`.
+- **14 AnchorDocking multi-pane workspace**: An IDE-like three-pane docking layout: tree, property inspector and code editor can take focus, with the active pane shown in the status bar. Controls: TAnchorDockPanel, TAnchorDockPage, four form units (main, tree, properties, editor). Finding: Requires the AnchorDocking package; each dock page lives in its own .lfm/.pas form; pane focus events synchronize status bar and toolbar. Project: `demos/14_AnchorDockEx/LCLAdv_14_AnchorDock.lpr`.
+- **15 ListBox and TreeView drag-drop reorder plus real mouse drag**: Three drag-drop cases: reorder todo items, move todo to done, and reparent tree nodes; supports scripted states and real mouse dragging. Controls: TListBox, TTreeView, TDragObject, BeginDrag, OnDragOver, OnDragDrop, MouseDown/MouseMove/MouseUp. Finding: OnDragOver must set Accept; after reparenting update Node.Data and the log; real dragging works best by calling BeginDrag(False) from MouseMove. Project: `demos/15_DragDropEx/LCLAdv_15_DragDrop.lpr`.
+- **16 TListView owner-data virtual list with 50,000 rows**: OwnerData mode holds 50,000 alert rows, fetching only visible items and supporting severity filtering, index jump and reverse order. Controls: TListView (OwnerData=True), OnData, OnDataFind, OnDataStateChange, TStatusBar. Finding: Do not call Items.Add with OwnerData=True; OnData maps Item.Index to the data source; use BeginUpdate/EndUpdate and keep TopItem visible after jumping. Project: `demos/16_VirtualListEx/LCLAdv_16_VirtualList.lpr`.
+- **17 SynEdit code folding**: JavaScript source exercises folding gutter expand/collapse, FoldAll, single-line folding, line jumps and FoldState readout. Controls: TSynEdit, TSynGutterCodeFolding, TSynJavaScriptSyn, CodeFold API. Finding: CodeFoldAction line indexing showed an off-by-one effect locally; verify the collapsed start line visually; folding gutter requires TSynGutterCodeFolding. Project: `demos/17_SynEditFoldEx/LCLAdv_17_SynEditFold.lpr`.
+- **18 SynEdit dual-pane multi-highlighter and independent folding**: Left pane shows an LFM form definition, right pane a unified diff: two highlighters with independent folding containers in one form. Controls: Two TSynMemo controls, TSynLFMSyn, TSynDiffSyn, TSplitter, independent TSynGutterCodeFolding. Finding: TSplitter has no Behavior property in LCL 4.8; each TSynMemo needs its own highlighter and folding gutter to avoid shared fold state. Project: `demos/18_SynEditMultiEx/LCLAdv_18_SynEditMulti.lpr`.
+- **19 TreeView advanced custom draw: progress bars, status chips and custom arrows**: Delivery plan tree: overlays progress bars and four-color status chips in cdPostPaint, and replaces default expand arrows with OnCustomDrawArrow. Controls: TTreeView (OnAdvancedCustomDrawItem / OnCustomDrawArrow), TTreeNode.DisplayRect, TStatusBar. Finding: OnCustomDrawItem only fires cdPrePaint, so overlay drawing belongs in OnAdvancedCustomDrawItem at cdPostPaint; avoid naming locals Canvas; TTreeView has no RowHeight; Graphics lacks RGB, so provide a helper. Project: `demos/19_TreeCustomDrawEx/LCLAdv_19_TreeCustomDraw.lpr`.
+
+## Build and Verification
+
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2: `pmmake pmmake.pms --dry-run` prints `projects=19 dproj=0 lpi=19 failed=0 warnings=0`, exit code 0.
+- `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=19 buildfailed=0`, exit code 0.
+- UI compliance: all 19 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
+- Screenshots: 62 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
+- Not verified: Linux / macOS / Delphi, high-DPI and multi-monitor regression. See `docs/PLATFORM_COMPATIBILITY.md`.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE). Third-party LCL package notes: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## Dependencies
+
+- Build tools: Lazarus 4.8 (with FPC 3.2.2) and PascalMake (`pmmake`, https://github.com/PassByYou888/Z-PasMake ).
+- Packages: LCL, SynEdit, LazControls, AnchorDocking, DateTimeCtrls, TAChart and laz.virtualtreeview_package, all bundled with the Lazarus distribution; this repository does not vendor them.
+- Runtime: Windows x64 desktop; Linux/macOS and Delphi are not verified. See `docs/PLATFORM_COMPATIBILITY.md`.
+- License and notices: MIT (`LICENSE`); third-party packages in `THIRD_PARTY_NOTICES.md`.
+
+## Technology Systems
+
+- Language and framework: Object Pascal (`{$mode objfpc}`), Lazarus 4.8 LCL, FPC 3.2.2.
+- Structure: 19 standalone `.lfm + .pas` labs; `pmmake.pms` is the single source of truth for `.lpi` generation and builds.
+- Topics: trees, lists and grids; inputs and layout; virtual tree and owner-data list; charts; files and filters; SynEdit highlighting/search/bookmarks/folding; menus and actions; custom draw; docking; drag and drop.
+- Notes: `docs/EXPERIMENTS.md`, `docs/UI_DESIGN.md`, `docs/PLATFORM_COMPATIBILITY.md`.
+
+## Code Statistics
+
+- Source and project files: 22 `.pas`, 19 `.lpr`, 22 `.lfm`, 19 `.lpi`, 1 `.pms`.
+- Lines: about 6708 lines of Pascal code (`.pas` + `.lpr`), about 4090 lines of `.lfm` design files, about 13587 lines of controlled text in total.
+- Screenshots: 62 real runtime window JPGs under `docs/screenshots/`.
+
+## Hypothetical AI Regeneration Cost Estimate
+
+- Hypothetical estimate: rebuilding an equivalent set of lab projects and documentation from scratch with AI, including review of 62 screenshots, is a medium-sized effort; actual token usage depends on model and iteration count.
+- This is a hypothetical estimate, not an actual incurred cost; the code is not guaranteed to be entirely AI-generated, and no cost commitment is made.
+
+## Demo Screenshots
+
+All 62 screenshots below were captured from real running demos in this repository, grouped by lab, with one line of purpose above each image.
+
+### Lab 01: TreeView / ListView / ToolBar / Splitter
+
+Project: `demos/01_TreeListEx/LCLAdv_01_TreeList.lpr`; launch `bin/LCLAdv_01_TreeList.exe`.
+
+Initial state: category tree, list view, toolbar and status bar (`01_TreeListEx`).
+
+![Initial state: category tree, list view, toolbar and status bar](docs/screenshots/01_TreeList_1.jpg)
+
+Select the UI Controls category and check two rows (`01_TreeListEx`).
+
+![Select the UI Controls category and check two rows](docs/screenshots/01_TreeList_2.jpg)
+
+Select the Network category and sort by status descending (`01_TreeListEx`).
+
+![Select the Network category and sort by status descending](docs/screenshots/01_TreeList_3.jpg)
+
+### Lab 02: StringGrid custom draw / ValueListEditor / HeaderControl
+
+Project: `demos/02_GridsEx/LCLAdv_02_Grids.lpr`; launch `bin/LCLAdv_02_Grids.exe`.
+
+Initial view: 60% threshold, custom-drawn progress bars and value list (`02_GridsEx`).
+
+![Initial view: 60% threshold, custom-drawn progress bars and value list](docs/screenshots/02_Grids_1.jpg)
+
+Raise the threshold to 85% and select the Code Generation row (`02_GridsEx`).
+
+![Raise the threshold to 85% and select the Code Generation row](docs/screenshots/02_Grids_2.jpg)
+
+Switch to Forest theme and Expert mode, with Code Generation completed (`02_GridsEx`).
+
+![Switch to Forest theme and Expert mode, with Code Generation completed](docs/screenshots/02_Grids_3.jpg)
+
+### Lab 03: Numeric / date / color / option group controls
+
+Project: `demos/03_InputsEx/LCLAdv_03_Inputs.lpr`; launch `bin/LCLAdv_03_Inputs.exe`.
+
+Initial view: default numeric, date, color and option values (`03_InputsEx`).
+
+![Initial view: default numeric, date, color and option values](docs/screenshots/03_Inputs_1.jpg)
+
+State 2: quantity 7, amount 80, score 66.50, date 2027-03-08, Expert mode (`03_InputsEx`).
+
+![State 2: quantity 7, amount 80, score 66.50, date 2027-03-08, Expert mode](docs/screenshots/03_Inputs_2.jpg)
+
+State 3: quantity 3, amount 40, score 3.25, date 2026-06-15, Debug mode (`03_InputsEx`).
+
+![State 3: quantity 3, amount 40, score 3.25, date 2026-06-15, Debug mode](docs/screenshots/03_Inputs_3.jpg)
+
+### Lab 04: PageControl / FlowPanel / TabControl + Notebook / ScrollBox + Splitter
+
+Project: `demos/04_LayoutEx/LCLAdv_04_Layout.lpr`; launch `bin/LCLAdv_04_Layout.exe`.
+
+PageControl page 1 with auto-wrapping FlowPanel and divider bevel (`04_LayoutEx`).
+
+![PageControl page 1 with auto-wrapping FlowPanel and divider bevel](docs/screenshots/04_Layout_1.jpg)
+
+Page 2: TabControl and Notebook synchronized to Parameters (`04_LayoutEx`).
+
+![Page 2: TabControl and Notebook synchronized to Parameters](docs/screenshots/04_Layout_2.jpg)
+
+Page 3: resized and scrolled ScrollBox with right-side split panel (`04_LayoutEx`).
+
+![Page 3: resized and scrolled ScrollBox with right-side split panel](docs/screenshots/04_Layout_3.jpg)
+
+### Lab 05: VirtualTreeView multi-column tree and checkboxes
+
+Project: `demos/05_VSTEx/LCLAdv_05_VST.lpr`; launch `bin/LCLAdv_05_VST.exe`.
+
+Initial view: four root nodes with three child nodes each (`05_VSTEx`).
+
+![Initial view: four root nodes with three child nodes each](docs/screenshots/05_VST_1.jpg)
+
+Check three tasks and move focus to the UI Controls Lab node (`05_VSTEx`).
+
+![Check three tasks and move focus to the UI Controls Lab node](docs/screenshots/05_VST_2.jpg)
+
+All 16 nodes checked (`05_VSTEx`).
+
+![All 16 nodes checked](docs/screenshots/05_VST_3.jpg)
+
+### Lab 06: TAChart combo chart, pie chart and value labels
+
+Project: `demos/06_ChartEx/LCLAdv_06_Chart.lpr`; launch `bin/LCLAdv_06_Chart.exe`.
+
+Quarterly trend shown as a bar and line combo chart (`06_ChartEx`).
+
+![Quarterly trend shown as a bar and line combo chart](docs/screenshots/06_Chart_1.jpg)
+
+Pie chart of channel share with percentage labels (`06_ChartEx`).
+
+![Pie chart of channel share with percentage labels](docs/screenshots/06_Chart_2.jpg)
+
+Bar-only chart with numeric value labels (`06_ChartEx`).
+
+![Bar-only chart with numeric value labels](docs/screenshots/06_Chart_3.jpg)
+
+### Lab 07: File browsing and live filter controls
+
+Project: `demos/07_FileFilterEx/LCLAdv_07_FileFilter.lpr`; launch `bin/LCLAdv_07_FileFilter.exe`.
+
+Files and Shell page: directory tree, file list, mask and manual list (`07_FileFilterEx`).
+
+![Files and Shell page: directory tree, file list, mask and manual list](docs/screenshots/07_FileFilter_1.jpg)
+
+LazControls live filter page with Grid / Chart / LCL (`07_FileFilterEx`).
+
+![LazControls live filter page with Grid / Chart / LCL](docs/screenshots/07_FileFilter_2.jpg)
+
+Another live filter condition: Controls / Filter / Laz (`07_FileFilterEx`).
+
+![Another live filter condition: Controls / Filter / Laz](docs/screenshots/07_FileFilter_3.jpg)
+
+### Lab 08: Core input and display controls
+
+Project: `demos/08_BasicsEx/LCLAdv_08_Basics.lpr`; launch `bin/LCLAdv_08_Basics.exe`.
+
+Page 1 initial state: text, mask, combo and readout fields (`08_BasicsEx`).
+
+![Page 1 initial state: text, mask, combo and readout fields](docs/screenshots/08_Basics_1.jpg)
+
+Refresh all readouts after applying state 2 values (`08_BasicsEx`).
+
+![Refresh all readouts after applying state 2 values](docs/screenshots/08_Basics_2.jpg)
+
+Page 2: canvas drawing and image preview (`08_BasicsEx`).
+
+![Page 2: canvas drawing and image preview](docs/screenshots/08_Basics_3.jpg)
+
+### Lab 09: SynEdit syntax highlighting and read-only pane
+
+Project: `demos/09_SynEditEx/LCLAdv_09_SynEdit.lpr`; launch `bin/LCLAdv_09_SynEdit.exe`.
+
+Initial state: highlighted Python and read-only XML (`09_SynEditEx`).
+
+![Initial state: highlighted Python and read-only XML](docs/screenshots/09_SynEdit_1.jpg)
+
+Append a comment and refresh line and character counts (`09_SynEditEx`).
+
+![Append a comment and refresh line and character counts](docs/screenshots/09_SynEdit_2.jpg)
+
+The read-only XML pane receives focus (`09_SynEditEx`).
+
+![The read-only XML pane receives focus](docs/screenshots/09_SynEdit_3.jpg)
+
+### Lab 10: Menus, action list and status synchronization
+
+Project: `demos/10_MenuActionsEx/LCLAdv_10_MenuActions.lpr`; launch `bin/LCLAdv_10_MenuActions.exe`.
+
+State 1: main menu, toolbar, document area and log pane (`10_MenuActionsEx`).
+
+![State 1: main menu, toolbar, document area and log pane](docs/screenshots/10_MenuActions_1.jpg)
+
+Document and history after executing the New action (`10_MenuActionsEx`).
+
+![Document and history after executing the New action](docs/screenshots/10_MenuActions_2.jpg)
+
+Execute Show Log and toggle its state (`10_MenuActionsEx`).
+
+![Execute Show Log and toggle its state](docs/screenshots/10_MenuActions_3.jpg)
+
+### Lab 11: ListView view modes and TreeView navigation
+
+Project: `demos/11_ListViewTreeEx/LCLAdv_11_ListViewTree.lpr`; launch `bin/LCLAdv_11_ListViewTree.exe`.
+
+State 1: report view of the document catalog (`11_ListViewTreeEx`).
+
+![State 1: report view of the document catalog](docs/screenshots/11_ListViewTree_1.jpg)
+
+State 2: data catalog as a checked multi-select list (`11_ListViewTreeEx`).
+
+![State 2: data catalog as a checked multi-select list](docs/screenshots/11_ListViewTree_2.jpg)
+
+State 3: image catalog in large-icon view (`11_ListViewTreeEx`).
+
+![State 3: image catalog in large-icon view](docs/screenshots/11_ListViewTree_3.jpg)
+
+### Lab 12: SynEdit search, bookmarks and read-only decorations
+
+Project: `demos/12_SynEditAdvEx/LCLAdv_12_SynEditAdv.lpr`; launch `bin/LCLAdv_12_SynEditAdv.exe`.
+
+Initial: 12 lines of Python with line-number gutter (`12_SynEditAdvEx`).
+
+![Initial: 12 lines of Python with line-number gutter](docs/screenshots/12_SynEditAdv_1.jpg)
+
+Search for sample and select the first match (`12_SynEditAdvEx`).
+
+![Search for sample and select the first match](docs/screenshots/12_SynEditAdv_2.jpg)
+
+Bookmark jump and highlighted state (`12_SynEditAdvEx`).
+
+![Bookmark jump and highlighted state](docs/screenshots/12_SynEditAdv_3.jpg)
+
+### Lab 13: ListBox and ListView custom-drawn task panel
+
+Project: `demos/13_CustomDrawEx/LCLAdv_13_CustomDraw.lpr`; launch `bin/LCLAdv_13_CustomDraw.exe`.
+
+State 1: custom-drawn task list and metric cards (`13_CustomDrawEx`).
+
+![State 1: custom-drawn task list and metric cards](docs/screenshots/13_CustomDraw_1.jpg)
+
+State 2: select another task and update metrics (`13_CustomDrawEx`).
+
+![State 2: select another task and update metrics](docs/screenshots/13_CustomDraw_2.jpg)
+
+State 3: filter and refresh the list (`13_CustomDrawEx`).
+
+![State 3: filter and refresh the list](docs/screenshots/13_CustomDraw_3.jpg)
+
+### Lab 14: AnchorDocking multi-pane workspace
+
+Project: `demos/14_AnchorDockEx/LCLAdv_14_AnchorDock.lpr`; launch `bin/LCLAdv_14_AnchorDock.exe`.
+
+State 1: three-pane docking with tree, properties and editor (`14_AnchorDockEx`).
+
+![State 1: three-pane docking with tree, properties and editor](docs/screenshots/14_AnchorDock_1.jpg)
+
+State 2: property pane focused and count row highlighted (`14_AnchorDockEx`).
+
+![State 2: property pane focused and count row highlighted](docs/screenshots/14_AnchorDock_2.jpg)
+
+State 3: code editor active and status bar showing the current pane (`14_AnchorDockEx`).
+
+![State 3: code editor active and status bar showing the current pane](docs/screenshots/14_AnchorDock_3.jpg)
+
+### Lab 15: ListBox and TreeView drag-drop reorder plus real mouse drag
+
+Project: `demos/15_DragDropEx/LCLAdv_15_DragDrop.lpr`; launch `bin/LCLAdv_15_DragDrop.exe`.
+
+State 1: initial UI for the three drag-drop cases (`15_DragDropEx`).
+
+![State 1: initial UI for the three drag-drop cases](docs/screenshots/15_DragDrop_1.jpg)
+
+State 2: scripted task reorder and move to Done (`15_DragDropEx`).
+
+![State 2: scripted task reorder and move to Done](docs/screenshots/15_DragDrop_2.jpg)
+
+State 3: reparent the Test group under R&D (`15_DragDropEx`).
+
+![State 3: reparent the Test group under R&D](docs/screenshots/15_DragDrop_3.jpg)
+
+Real mouse drag: all three drag-drop cases succeeded (`15_DragDropEx`).
+
+![Real mouse drag: all three drag-drop cases succeeded](docs/screenshots/15_DragDrop_4_real.jpg)
+
+Real mouse drag with the log scrolled to the top (`15_DragDropEx`).
+
+![Real mouse drag with the log scrolled to the top](docs/screenshots/15_DragDrop_5_real_logtop.jpg)
+
+### Lab 16: TListView owner-data virtual list with 50,000 rows
+
+Project: `demos/16_VirtualListEx/LCLAdv_16_VirtualList.lpr`; launch `bin/LCLAdv_16_VirtualList.exe`.
+
+State 1: initial 50,000-row virtual list (`16_VirtualListEx`).
+
+![State 1: initial 50,000-row virtual list](docs/screenshots/16_VirtualList_1.jpg)
+
+State 2: warnings only, 6,250 rows, row 24 selected (`16_VirtualListEx`).
+
+![State 2: warnings only, 6,250 rows, row 24 selected](docs/screenshots/16_VirtualList_2.jpg)
+
+State 3: jump to index 40000 and select it (`16_VirtualListEx`).
+
+![State 3: jump to index 40000 and select it](docs/screenshots/16_VirtualList_3.jpg)
+
+State 4: reverse order starting at 050000 (`16_VirtualListEx`).
+
+![State 4: reverse order starting at 050000](docs/screenshots/16_VirtualList_4.jpg)
+
+### Lab 17: SynEdit code folding
+
+Project: `demos/17_SynEditFoldEx/LCLAdv_17_SynEditFold.lpr`; launch `bin/LCLAdv_17_SynEditFold.exe`.
+
+State 1: fully expanded with JS folding gutter [-] (`17_SynEditFoldEx`).
+
+![State 1: fully expanded with JS folding gutter [-]](docs/screenshots/17_SynEditFold_1.jpg)
+
+State 2: FoldAll(0), everything folded, FoldState 13 (`17_SynEditFoldEx`).
+
+![State 2: FoldAll(0), everything folded, FoldState 13](docs/screenshots/17_SynEditFold_2.jpg)
+
+State 3: fold line 4 loadConfig, line numbers 4→15 (`17_SynEditFoldEx`).
+
+![State 3: fold line 4 loadConfig, line numbers 4→15](docs/screenshots/17_SynEditFold_3.jpg)
+
+State 4: fold line 17 for block, line numbers 17→24 (`17_SynEditFoldEx`).
+
+![State 4: fold line 17 for block, line numbers 17→24](docs/screenshots/17_SynEditFold_4.jpg)
+
+### Lab 18: SynEdit dual-pane multi-highlighter and independent folding
+
+Project: `demos/18_SynEditMultiEx/LCLAdv_18_SynEditMulti.lpr`; launch `bin/LCLAdv_18_SynEditMulti.exe`.
+
+State 1: LFM and Diff panes expanded with folding gutter visible (`18_SynEditMultiEx`).
+
+![State 1: LFM and Diff panes expanded with folding gutter visible](docs/screenshots/18_SynEditMulti_1.jpg)
+
+State 2: fold line 7 PanelTop in LFM, hiding lines 8-20 (`18_SynEditMultiEx`).
+
+![State 2: fold line 7 PanelTop in LFM, hiding lines 8-20](docs/screenshots/18_SynEditMulti_2.jpg)
+
+State 3: fold line 5 hunk in Diff, hiding lines 6-16 (`18_SynEditMultiEx`).
+
+![State 3: fold line 5 hunk in Diff, hiding lines 6-16](docs/screenshots/18_SynEditMulti_3.jpg)
+
+State 4: fold line 13 in LFM and line 3 in Diff together (`18_SynEditMultiEx`).
+
+![State 4: fold line 13 in LFM and line 3 in Diff together](docs/screenshots/18_SynEditMulti_4.jpg)
+
+### Lab 19: TreeView advanced custom draw: progress bars, status chips and custom arrows
+
+Project: `demos/19_TreeCustomDrawEx/LCLAdv_19_TreeCustomDraw.lpr`; launch `bin/LCLAdv_19_TreeCustomDraw.exe`.
+
+State 1: initial delivery plan tree at 49% with 13 nodes (`19_TreeCustomDrawEx`).
+
+![State 1: initial delivery plan tree at 49% with 13 nodes](docs/screenshots/19_TreeCustomDraw_1.jpg)
+
+State 2: after one advance, root 73% and architecture design 100% (`19_TreeCustomDrawEx`).
+
+![State 2: after one advance, root 73% and architecture design 100%](docs/screenshots/19_TreeCustomDraw_2.jpg)
+
+State 3: all tasks complete at 100% with full progress bars and green chips (`19_TreeCustomDrawEx`).
+
+![State 3: all tasks complete at 100% with full progress bars and green chips](docs/screenshots/19_TreeCustomDraw_3.jpg)
+
+## About the Author
+
+Lao Zhang (QQ: 600585), GitHub: [PassByYou888](https://github.com/PassByYou888).
+
+This repository records reproducible evidence for advanced Lazarus/FPC LCL controls. Issues and pull requests are welcome; please build and verify locally before use.

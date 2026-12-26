@@ -1,0 +1,56 @@
+# LCL-UI-Lab
+
+## Summary
+A Lazarus 4.8 / Free Pascal 3.2.2 (LCL) UI research lab with 19 standalone `.lfm + .pas` experiments and 62 real runtime screenshots. It documents advanced LCL controls, events, properties and pitfalls for Windows x64 desktop UI work.
+
+## Key facts
+- Language: Object Pascal (Lazarus 4.8 / FPC 3.2.2, LCL, objfpc mode).
+- Repository: https://github.com/PassByYou888/LCL-UI-Lab
+- Mirror: https://gitee.com/passbyyou888/lcl-ui-lab
+- Project page: https://zpascal.net/project.html?id=lcl-ui-lab
+- License: MIT.
+- Verification: 19/19 LPI projects built on Windows x64 with pmmake; 62 runtime screenshots reviewed. Linux/macOS not verified.
+
+## Quick start
+1. Install Lazarus 4.8 or newer with the bundled packages SynEdit, LazControls, AnchorDocking, DateTimeCtrls, TAChart and laz.virtualtreeview_package.
+2. Run `pmmake pmmake.pms --dry-run` and `pmmake pmmake.pms` to regenerate `.lpi` files.
+3. Run `pmmake pmmake.pms --build --mode=Release --rebuild`.
+4. Launch any `bin/LCLAdv_*.exe` with `--state=1`, `--state=2` or `--state=3` to switch visible states.
+
+## Experiments
+
+- 01 01_TreeListEx: TreeView / ListView / ToolBar / Splitter (TTreeView, TListView, TToolBar, TToolButton, TPopupMenu, TSplitter, TImageList, TStatusBar)
+- 02 02_GridsEx: StringGrid custom draw / ValueListEditor / HeaderControl (TStringGrid, TValueListEditor, THeaderControl, TTrackBar, TProgressBar, TTimer)
+- 03 03_InputsEx: Numeric / date / color / option group controls (TSpinEdit, TFloatSpinEdit, TUpDown, TDateTimePicker, TCalendar, TDateEdit, TColorBox, TColorListBox, TRadioGroup, TCheckGroup)
+- 04 04_LayoutEx: PageControl / FlowPanel / TabControl + Notebook / ScrollBox + Splitter (TPageControl, TTabSheet, TFlowPanel, TDividerBevel, TTabControl, TNotebook, TPage, TScrollBox, TSplitter)
+- 05 05_VSTEx: VirtualTreeView multi-column tree and checkboxes (TLazVirtualStringTree, virtual node data records, checkboxes and lazy child initialization)
+- 06 06_ChartEx: TAChart combo chart, pie chart and value labels (TChart, TBarSeries, TLineSeries, TPieSeries, TAxis, TLegend, TChartTitle)
+- 07 07_FileFilterEx: File browsing and live filter controls (TShellTreeView, TShellListView, TFilterComboBox, TListBox, TListFilterEdit, TTreeFilterEdit, TListViewFilterEdit)
+- 08 08_BasicsEx: Core input and display controls (TEdit, TMaskEdit, TComboBox, TCheckBox, TRadioButton, TProgressBar, TTrackBar, TStringGrid, TColorDialog, TFontDialog, TOpenDialog, TImage)
+- 09 09_SynEditEx: SynEdit syntax highlighting and read-only pane (TSynEdit, TSynPythonSyn, TSynXMLSyn, TSynGutterLineNumber, TSynGutterMarks)
+- 10 10_MenuActionsEx: Menus, action list and status synchronization (TMainMenu, TMenuItem, TActionList, TAction, TToolBar, TSynEdit, TStatusBar)
+- 11 11_ListViewTreeEx: ListView view modes and TreeView navigation (TListView (vsReport / vsList / vsIcon / vsSmallIcon), TTreeView, TImageList, TSplitter)
+- 12 12_SynEditAdvEx: SynEdit search, bookmarks and read-only decorations (TSynEdit, TSynSearchEngine, TSynBookmarks, TSynGutterLineNumber)
+- 13 13_CustomDrawEx: ListBox and ListView custom-drawn task panel (TListBox (lbOwnerDrawFixed), TListView (vsReport + OnCustomDrawItem / OnCustomDrawSubItem), TPaintBox, TTimer)
+- 14 14_AnchorDockEx: AnchorDocking multi-pane workspace (TAnchorDockPanel, TAnchorDockPage, four form units (main, tree, properties, editor))
+- 15 15_DragDropEx: ListBox and TreeView drag-drop reorder plus real mouse drag (TListBox, TTreeView, TDragObject, BeginDrag, OnDragOver, OnDragDrop, MouseDown/MouseMove/MouseUp)
+- 16 16_VirtualListEx: TListView owner-data virtual list with 50,000 rows (TListView (OwnerData=True), OnData, OnDataFind, OnDataStateChange, TStatusBar)
+- 17 17_SynEditFoldEx: SynEdit code folding (TSynEdit, TSynGutterCodeFolding, TSynJavaScriptSyn, CodeFold API)
+- 18 18_SynEditMultiEx: SynEdit dual-pane multi-highlighter and independent folding (Two TSynMemo controls, TSynLFMSyn, TSynDiffSyn, TSplitter, independent TSynGutterCodeFolding)
+- 19 19_TreeCustomDrawEx: TreeView advanced custom draw: progress bars, status chips and custom arrows (TTreeView (OnAdvancedCustomDrawItem / OnCustomDrawArrow), TTreeNode.DisplayRect, TStatusBar)
+
+## Repository layout
+- `demos/` — 19 lab projects and SampleFiles.
+- `docs/screenshots/` — 62 runtime JPG screenshots.
+- `docs/UI_DESIGN.md` — design methodology, purpose and click paths.
+- `docs/EXPERIMENTS.md` — per-experiment controls and findings.
+- `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platforms.
+- `pmmake.pms` — PascalMake source of truth for all 19 projects.
+
+## Limits
+- Windows x64 only was built and run; Linux/macOS and Delphi are not verified.
+- Screenshots show sample data; absolute runtime paths visible in lab 07 are resolved at runtime and are not stored in the repository.
+- Third-party LCL packages are not bundled; see THIRD_PARTY_NOTICES.md.
+
+## Keywords
+Lazarus, Free Pascal, FPC, LCL, Object Pascal, UI controls, SynEdit, VirtualTreeView, TAChart, AnchorDocking, custom draw, drag and drop, desktop UI

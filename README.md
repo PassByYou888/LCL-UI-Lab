@@ -1,0 +1,436 @@
+# LCL-UI-Lab
+
+> 面向 Lazarus 4.8 + FPC 3.2.2（LCL）的 UI 控件实证与研究型项目：19 个可编译的 `.lfm + .pas` 实验工程与 62 张实跑截图，沉淀高级控件的属性、事件、可复用写法与踩坑。
+
+中文版：[README.md](README.md) ｜ English: [README_en.md](README_en.md)
+
+- 展示与项目页：<https://zpascal.net/project.html?id=lcl-ui-lab>
+- 源码仓库：<https://github.com/PassByYou888/LCL-UI-Lab> · 镜像：<https://gitee.com/passbyyou888/lcl-ui-lab>
+- 下载入口：[zpascal.net 项目页](https://zpascal.net/project.html?id=lcl-ui-lab) · [GitHub Releases](https://github.com/PassByYou888/LCL-UI-Lab/releases) · [Gitee Releases](https://gitee.com/passbyyou888/lcl-ui-lab/releases)
+- 社区与共建：[Z 系共同用户邀请函](https://zpascal.net/join.html) · [邀请帖](https://zpascal.net/forum/t/12)
+
+## 它能做什么
+
+- 给 Lazarus/FPC 开发者提供 19 个直接可编译、可改、可复制的 LCL 高级控件实验工程。
+- 每个实验都用 `.lfm` 设计文件与 `.pas` 逻辑成对实现，并配 2~5 张真实运行截图和逐条实测结论。
+- 覆盖树/列表/表格、虚拟树与 5 万条虚拟列表、TAChart 图表、文件过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、AnchorDocking 停靠与拖放。
+- 适合谁：准备做 Lazarus/FPC 桌面 UI 的开发者、需要给 AI 或新人一套可接手 UI 范本的团队。
+
+## 快速开始
+
+```powershell
+# 1. 预览 PascalMake 将管理的 19 个工程
+pmmake pmmake.pms --dry-run
+# 2. 由 pmmake.pms 生成/矫正 .lpi 工程文件
+pmmake pmmake.pms
+# 3. Release 模式全量重建全部 19 个实验
+pmmake pmmake.pms --build --mode=Release --rebuild
+# 4. 运行任一实验并切换截图状态
+.\bin\LCLAdv_19_TreeCustomDraw.exe --state=1
+```
+
+要求本机安装 Lazarus 4.8 或更新版本（含 SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、laz.virtualtreeview_package 包）及 PascalMake。
+
+## 仓库结构
+
+- `demos/` — 19 个独立实验工程（`.lpr`、`.lfm`、`.pas`、由 pmmake 生成的 `.lpi`）与实验 07 使用的 `SampleFiles/`。
+- `docs/screenshots/` — 62 张真实运行截图。
+- `docs/UI_DESIGN.md` — 实验方法、界面用途、点击路径与设计经验。
+- `docs/EXPERIMENTS.md` — 19 个实验的控件、事件、属性与踩坑清单。
+- `docs/PLATFORM_COMPATIBILITY.md` — 已验证与未验证平台边界。
+- `source-data/lab-manifest.json` — 实验与截图说明的结构化清单。
+- `pmmake.pms` — 全部 19 个工程的唯一构建源头。
+- `llms.txt` — 面向大语言模型的项目速查入口。
+
+## 实验一览
+
+- **01 TreeView / ListView / ToolBar / Splitter**：多列资源管理器骨架：分类树驱动列表过滤，列点击排序、多选复选框、工具条与弹出菜单联动。 控件：TTreeView、TListView、TToolBar、TToolButton、TPopupMenu、TSplitter、TImageList、TStatusBar。实测要点：LCL 4.8 的 TListView 没有 Groups/TListGroup；OnCompare 需按 SortDirection 翻转结果；FormShow 早期设 Checked 要先 HandleNeeded。 工程：`demos/01_TreeListEx/LCLAdv_01_TreeList.lpr`。
+- **02 StringGrid 自绘 / ValueListEditor / HeaderControl**：任务看板表格：OnDrawCell 自绘进度条与状态色块，值列表编辑器联动参数，表头点击与进度条刷新。 控件：TStringGrid、TValueListEditor、THeaderControl、TTrackBar、TProgressBar、TTimer。实测要点：TValueListEditor 不可在 LFM 写 ColCount；运行时连续新增多个键会触发 OS Code 6，应在 LFM 预声明 Strings；TTrackBar 的 TickStyle 与 TickMarks 枚举不能混用。 工程：`demos/02_GridsEx/LCLAdv_02_Grids.lpr`。
+- **03 数字 / 日期 / 颜色 / 选项组控件**：参数配置表单：一个窗体集中验证数值、日期、颜色与单复选项的赋值、读取和变更事件。 控件：TSpinEdit、TFloatSpinEdit、TUpDown、TDateTimePicker、TCalendar、TDateEdit、TColorBox、TColorListBox、TRadioGroup、TCheckGroup。实测要点：TDateTimePicker/TDateEdit 的 Date 是 public 非 published，只能在代码赋值；TLabel 多行需 AutoSize=False；TUpDown 用 Associate 绑定编辑框。 工程：`demos/03_InputsEx/LCLAdv_03_Inputs.lpr`。
+- **04 PageControl / FlowPanel / TabControl + Notebook / ScrollBox + Splitter**：四种布局方案同窗对照：分页、自动换行流式面板、手工联动的 TabControl+Notebook、可滚动区域加分隔条。 控件：TPageControl、TTabSheet、TFlowPanel、TDividerBevel、TTabControl、TNotebook、TPage、TScrollBox、TSplitter。实测要点：TNotebook 使用 TPage 而非 TTabSheet；代码切换 ActivePageIndex 后要显式刷新 OnChange；ScrollBox 用 VertScrollBar.Position 控制滚动。 工程：`demos/04_LayoutEx/LCLAdv_04_Layout.lpr`。
+- **05 VirtualTreeView 多列树与复选框**：四类根节点各带三个子任务，演示虚拟节点数据、按列取文本、三态复选框与全选统计。 控件：TLazVirtualStringTree、TVirtualStringTree 数据结构、复选框与懒初始化。实测要点：Lazarus 4.8 使用 TLazVirtualStringTree 而非 TVirtualStringTree；节点数据必须是裸记录且显式设 CheckType=ctCheckBox；事件处理器必须带 Sender。 工程：`demos/05_VSTEx/LCLAdv_05_VST.lpr`。
+- **06 TAChart 组合图、饼图与数值标签**：三种运营图表状态：柱线组合、带百分比标签的饼图、带数值标签的纯柱状图。 控件：TChart、TBarSeries、TLineSeries、TPieSeries、TAxis、TLegend、TChartTitle。实测要点：需引用 TAChartLazarusPkg 与 TAGraph/TASeries 单元；TChart 的轴、图例与标题均可在 LFM 直接声明，系列数据用 Clear/Add 更新。 工程：`demos/06_ChartEx/LCLAdv_06_Chart.lpr`。
+- **07 文件浏览与实时过滤控件**：演示目录树与文件列表联动、过滤器掩码切换，以及 LazControls 三个 FilterEdit 在输入时实时过滤。 控件：TShellTreeView、TShellListView、TFilterComboBox、TListBox、TListFilterEdit、TTreeFilterEdit、TListViewFilterEdit。实测要点：TFileListBox 在本机构造曾报 OS Code 6，用 TListBox 手工填充替代；示例目录按可执行文件相对路径定位，运行时展示实际路径属正常行为。 工程：`demos/07_FileFilterEx/LCLAdv_07_FileFilter.lpr`。
+- **08 基础输入与显示控件全景**：一页集中验证文本、掩码、下拉、复选、单选、进度与对话框；第二页展示画布与图像显示。 控件：TEdit、TMaskEdit、TComboBox、TCheckBox、TRadioButton、TProgressBar、TTrackBar、TStringGrid、TColorDialog、TFontDialog、TOpenDialog、TImage。实测要点：TComboBox 用 Items.Strings 与 ItemIndex，TStringGrid 适合只读参数表；TLabel 与 TImage 的尺寸需配合 AutoSize=False。 工程：`demos/08_BasicsEx/LCLAdv_08_Basics.lpr`。
+- **09 SynEdit 语法高亮与只读面板**：并排两个 SynEdit：Python 可编辑并统计行/字符，XML 设为只读，验证高亮器与生命周期事件。 控件：TSynEdit、TSynPythonSyn、TSynXMLSyn、TSynGutterLineNumber、TSynGutterMarks。实测要点：使用 SynEdit 包与 TSynPythonSyn/TSynXMLSyn；TSynPasSyn.Create 本机曾报 OS Code 6，Python/XML 高亮器可用；只读属性 ReadOnly=True 生效。 工程：`demos/09_SynEditEx/LCLAdv_09_SynEdit.lpr`。
+- **10 菜单、动作列表与状态联动**：用 TActionList 驱动主菜单和工具条：新建、打开、保存、显示日志等动作统一启用状态与最近操作记录。 控件：TMainMenu、TMenuItem、TActionList、TAction、TToolBar、TSynEdit、TStatusBar。实测要点：TAction.Execute 会同步触发所有订阅的菜单项与按钮；动作的 Caption/Hint/Enabled 一处修改全局生效；日志面板便于观察动作派发顺序。 工程：`demos/10_MenuActionsEx/LCLAdv_10_MenuActions.lpr`。
+- **11 ListView 多视图与 TreeView 目录**：在同一文档管理器内切换报表、复选列表与大图标三种展示，并保持目录树与选中项联动。 控件：TListView（vsReport / vsList / vsIcon / vsSmallIcon）、TTreeView、TImageList、TSplitter。实测要点：切换 ViewStyle 时列头与图标间距由 LCL 自动处理；vsIcon 需要较大 ImageList；复选状态在切换视图后仍保留。 工程：`demos/11_ListViewTreeEx/LCLAdv_11_ListViewTree.lpr`。
+- **12 SynEdit 搜索、书签与只读装饰**：在 12 行 Python 文本上验证大小写不敏感搜索、全部替换、书签放置与跳转，以及搜索结果高亮。 控件：TSynEdit、TSynSearchEngine、TSynBookmarks、TSynGutterLineNumber。实测要点：搜索前设置 SearchEngine.Options；书签通过 TSynBookmarks 管理与跳转；替换后同步刷新统计信息。 工程：`demos/12_SynEditAdvEx/LCLAdv_12_SynEditAdv.lpr`。
+- **13 ListBox / ListView 自绘任务面板**：自绘任务清单与指标卡：ListBox 画优先级色条与进度，ListView 子项列用自绘绘制状态徽章。 控件：TListBox（lbOwnerDrawFixed）、TListView（vsReport + OnCustomDrawItem / OnCustomDrawSubItem）、TPaintBox、TTimer。实测要点：自绘前先 FillRect 清背景；ListView 的 OnCustomDrawSubItem 需设置 DefaultDraw=False 自行绘制文本；列表刷新用 Invalidate。 工程：`demos/13_CustomDrawEx/LCLAdv_13_CustomDraw.lpr`。
+- **14 AnchorDocking 多面板停靠工作区**：模拟 IDE 的三栏停靠布局：目录树、属性检查器与代码编辑器可切换焦点，状态栏显示当前激活面板。 控件：TAnchorDockPanel、TAnchorDockPage、四个窗体单元（主窗、目录树、属性、编辑器）。实测要点：需引入 AnchorDocking 包；每个停靠页由独立 .lfm/.pas 窗体承载；面板焦点事件可用于同步状态栏与工具栏。 工程：`demos/14_AnchorDockEx/LCLAdv_14_AnchorDock.lpr`。
+- **15 ListBox / TreeView 拖放重排与真实鼠标拖放**：待办列表重排、待办移入已完成、树节点改挂父节点三类拖放；支持程序化状态与真实鼠标拖拽。 控件：TListBox、TTreeView、TDragObject、BeginDrag、OnDragOver、OnDragDrop、MouseDown/MouseMove/MouseUp。实测要点：OnDragOver 必须设置 Accept；TreeView 改父节点后要同步 Node.Data 与日志；真实拖放用 MouseMove 触发 BeginDrag(False) 最稳定。 工程：`demos/15_DragDropEx/LCLAdv_15_DragDrop.lpr`。
+- **16 TListView 虚拟列表 5 万条**：OwnerData 模式承载 5 万条告警日志：只按可见行取数，支持按级别过滤、序号跳转与倒序浏览。 控件：TListView（OwnerData=True）、OnData、OnDataFind、OnDataStateChange、TStatusBar。实测要点：OwnerData=True 时不要手动 Items.Add；OnData 通过 Item.Index 从数据源取值；跳转选中后要保证 TopItem 可见并使用 BeginUpdate/EndUpdate。 工程：`demos/16_VirtualListEx/LCLAdv_16_VirtualList.lpr`。
+- **17 SynEdit 代码折叠**：JavaScript 源码演示代码折叠槽的展开/折叠、FoldAll、单行折叠与行号跳转，以及 FoldState 状态显示。 控件：TSynEdit、TSynGutterCodeFolding、TSynJavaScriptSyn、CodeFold 相关 API。实测要点：CodeFoldAction 行号存在 off-by-one 现象，按截图与状态验证实际折叠起始行；折叠槽需配合 TSynGutterCodeFolding。 工程：`demos/17_SynEditFoldEx/LCLAdv_17_SynEditFold.lpr`。
+- **18 SynEdit 双栏多高亮器与独立折叠**：左栏 LFM 窗体定义、右栏统一 Diff：同一窗体中两个不同高亮器协同多个独立代码折叠容器。 控件：两个 TSynMemo、TSynLFMSyn、TSynDiffSyn、TSplitter、独立 TSynGutterCodeFolding。实测要点：TSplitter 在 LCL 4.8 没有 Behavior 属性；双 SynMemo 需分别挂高亮器与折叠槽，避免共享折叠状态。 工程：`demos/18_SynEditMultiEx/LCLAdv_18_SynEditMulti.lpr`。
+- **19 TreeView 高级自绘：进度条、状态徽章与自定义箭头**：交付计划树：在 cdPostPaint 阶段叠加进度条与四色状态徽章，并用 OnCustomDrawArrow 替换默认展开箭头。 控件：TTreeView（OnAdvancedCustomDrawItem / OnCustomDrawArrow）、TTreeNode.DisplayRect、TStatusBar。实测要点：OnCustomDrawItem 只触发 cdPrePaint，叠加内容应在 OnAdvancedCustomDrawItem 的 cdPostPaint 绘制；方法内局部变量不要命名 Canvas；TTreeView 无 RowHeight；Graphics 无 RGB 函数需自建。 工程：`demos/19_TreeCustomDrawEx/LCLAdv_19_TreeCustomDraw.lpr`。
+
+## 构建与验证
+
+- Windows x64 + Lazarus 4.8 / FPC 3.2.2：`pmmake pmmake.pms --dry-run` 输出 `projects=19 dproj=0 lpi=19 failed=0 warnings=0`，退出码 0。
+- `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=19 buildfailed=0`，退出码 0。
+- UI 合规：19 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
+- 截图：62 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
+- 未验证：Linux / macOS / Delphi、高 DPI 与多显示器回归。详见 `docs/PLATFORM_COMPATIBILITY.md`。
+
+## 许可证
+
+MIT，详见 [`LICENSE`](LICENSE)。第三方 LCL 组件说明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+
+## 项目依赖关系
+
+- 构建工具：Lazarus 4.8（含 FPC 3.2.2）与 PascalMake（`pmmake`，仓库地址 https://github.com/PassByYou888/Z-PasMake ）。
+- 依赖包：LCL、SynEdit、LazControls、AnchorDocking、DateTimeCtrls、TAChart、laz.virtualtreeview_package，均为 Lazarus 发行版自带组件包，仓库不重复打包。
+- 运行环境：Windows x64 桌面；Linux/macOS 与 Delphi 未验证，详见 `docs/PLATFORM_COMPATIBILITY.md`。
+- 许可与第三方说明：MIT（`LICENSE`）；第三方组件见 `THIRD_PARTY_NOTICES.md`。
+
+## 技术体系构成
+
+- 语言与框架：Object Pascal（`{$mode objfpc}`）、Lazarus 4.8 LCL、FPC 3.2.2。
+- 组织形式：19 个独立 `.lfm + .pas` 实验工程，统一由 `pmmake.pms` 生成 `.lpi` 并驱动构建。
+- 覆盖主题：树/列表/表格、输入与布局、虚拟树与虚拟列表、图表、文件与过滤、SynEdit 高亮/搜索/书签/折叠、菜单动作、自绘、停靠、拖放。
+- 实验记录：`docs/EXPERIMENTS.md`、`docs/UI_DESIGN.md`、`docs/PLATFORM_COMPATIBILITY.md`。
+
+## 代码量统计
+
+- 源码与工程文件：22 个 `.pas`、19 个 `.lpr`、22 个 `.lfm`、19 个 `.lpi`、1 个 `.pms`。
+- 行数：Pascal 代码（`.pas` + `.lpr`）约 6708 行，`.lfm` 设计文件约 4090 行，全部受控文本约 13587 行。
+- 截图：62 张真实运行窗口 JPG（`docs/screenshots/`）。
+
+## AI 重生成成本假设估算
+
+- 假设性估算：若由 AI 从零重写同等规模实验工程与文档，按约 2 万行级文本与 62 张截图复核计，属于中等规模；实际 token 消耗取决于模型与迭代次数。
+- 以上为假设性估算，不代表实际发生费用，代码也不一定全部由 AI 生成；仓库不提供费用承诺。
+
+## Demo 截图
+
+以下 62 张截图均由本仓库实验程序实际运行产生，按实验分组排列，每张图上方一行说明其用途。
+
+### 实验 01：TreeView / ListView / ToolBar / Splitter
+
+工程：`demos/01_TreeListEx/LCLAdv_01_TreeList.lpr`，启动 `bin/LCLAdv_01_TreeList.exe`。
+
+初始状态：分类树、资源列表、工具栏与状态栏（`01_TreeListEx`）。
+
+![初始状态：分类树、资源列表、工具栏与状态栏](docs/screenshots/01_TreeList_1.jpg)
+
+选中“UI 控件”分类并勾选两行记录（`01_TreeListEx`）。
+
+![选中“UI 控件”分类并勾选两行记录](docs/screenshots/01_TreeList_2.jpg)
+
+选中“网络”分类并按状态降序排序（`01_TreeListEx`）。
+
+![选中“网络”分类并按状态降序排序](docs/screenshots/01_TreeList_3.jpg)
+
+### 实验 02：StringGrid 自绘 / ValueListEditor / HeaderControl
+
+工程：`demos/02_GridsEx/LCLAdv_02_Grids.lpr`，启动 `bin/LCLAdv_02_Grids.exe`。
+
+初始界面：60% 阈值、自绘进度条与配置值列表（`02_GridsEx`）。
+
+![初始界面：60% 阈值、自绘进度条与配置值列表](docs/screenshots/02_Grids_1.jpg)
+
+阈值调到 85% 并选中“代码生成”行（`02_GridsEx`）。
+
+![阈值调到 85% 并选中“代码生成”行](docs/screenshots/02_Grids_2.jpg)
+
+主题改为森林绿、模式改为专家并完成代码生成（`02_GridsEx`）。
+
+![主题改为森林绿、模式改为专家并完成代码生成](docs/screenshots/02_Grids_3.jpg)
+
+### 实验 03：数字 / 日期 / 颜色 / 选项组控件
+
+工程：`demos/03_InputsEx/LCLAdv_03_Inputs.lpr`，启动 `bin/LCLAdv_03_Inputs.exe`。
+
+初始界面：数值、日期、颜色与选项组默认值（`03_InputsEx`）。
+
+![初始界面：数值、日期、颜色与选项组默认值](docs/screenshots/03_Inputs_1.jpg)
+
+状态 2：数量 7、金额 80、评分 66.50、日期 2027-03-08、专家模式（`03_InputsEx`）。
+
+![状态 2：数量 7、金额 80、评分 66.50、日期 2027-03-08、专家模式](docs/screenshots/03_Inputs_2.jpg)
+
+状态 3：数量 3、金额 40、评分 3.25、日期 2026-06-15、调试模式（`03_InputsEx`）。
+
+![状态 3：数量 3、金额 40、评分 3.25、日期 2026-06-15、调试模式](docs/screenshots/03_Inputs_3.jpg)
+
+### 实验 04：PageControl / FlowPanel / TabControl + Notebook / ScrollBox + Splitter
+
+工程：`demos/04_LayoutEx/LCLAdv_04_Layout.lpr`，启动 `bin/LCLAdv_04_Layout.exe`。
+
+PageControl 第 1 页、FlowPanel 自动换行与分割标题（`04_LayoutEx`）。
+
+![PageControl 第 1 页、FlowPanel 自动换行与分割标题](docs/screenshots/04_Layout_1.jpg)
+
+第 2 页：TabControl 与 Notebook 同步到“参数”（`04_LayoutEx`）。
+
+![第 2 页：TabControl 与 Notebook 同步到“参数”](docs/screenshots/04_Layout_2.jpg)
+
+第 3 页：ScrollBox 缩小滚动并保留右侧分隔面板（`04_LayoutEx`）。
+
+![第 3 页：ScrollBox 缩小滚动并保留右侧分隔面板](docs/screenshots/04_Layout_3.jpg)
+
+### 实验 05：VirtualTreeView 多列树与复选框
+
+工程：`demos/05_VSTEx/LCLAdv_05_VST.lpr`，启动 `bin/LCLAdv_05_VST.exe`。
+
+初始界面：四组节点各展开三个子节点（`05_VSTEx`）。
+
+![初始界面：四组节点各展开三个子节点](docs/screenshots/05_VST_1.jpg)
+
+勾选 3 项任务并将焦点移到“UI 控件实验”（`05_VSTEx`）。
+
+![勾选 3 项任务并将焦点移到“UI 控件实验”](docs/screenshots/05_VST_2.jpg)
+
+全部 16 个节点均被勾选（`05_VSTEx`）。
+
+![全部 16 个节点均被勾选](docs/screenshots/05_VST_3.jpg)
+
+### 实验 06：TAChart 组合图、饼图与数值标签
+
+工程：`demos/06_ChartEx/LCLAdv_06_Chart.lpr`，启动 `bin/LCLAdv_06_Chart.exe`。
+
+柱状图与折线图组合的季度趋势（`06_ChartEx`）。
+
+![柱状图与折线图组合的季度趋势](docs/screenshots/06_Chart_1.jpg)
+
+饼图展示渠道占比并带百分比标签（`06_ChartEx`）。
+
+![饼图展示渠道占比并带百分比标签](docs/screenshots/06_Chart_2.jpg)
+
+仅柱状图并显示数值标签（`06_ChartEx`）。
+
+![仅柱状图并显示数值标签](docs/screenshots/06_Chart_3.jpg)
+
+### 实验 07：文件浏览与实时过滤控件
+
+工程：`demos/07_FileFilterEx/LCLAdv_07_FileFilter.lpr`，启动 `bin/LCLAdv_07_FileFilter.exe`。
+
+文件与 Shell 页：目录树、文件清单、掩码与手动列表（`07_FileFilterEx`）。
+
+![文件与 Shell 页：目录树、文件清单、掩码与手动列表](docs/screenshots/07_FileFilter_1.jpg)
+
+LazControls 实时过滤页：Grid / 图表 / LCL（`07_FileFilterEx`）。
+
+![LazControls 实时过滤页：Grid / 图表 / LCL](docs/screenshots/07_FileFilter_2.jpg)
+
+实时过滤页另一组条件：控件 / 过滤 / Laz（`07_FileFilterEx`）。
+
+![实时过滤页另一组条件：控件 / 过滤 / Laz](docs/screenshots/07_FileFilter_3.jpg)
+
+### 实验 08：基础输入与显示控件全景
+
+工程：`demos/08_BasicsEx/LCLAdv_08_Basics.lpr`，启动 `bin/LCLAdv_08_Basics.exe`。
+
+第 1 页初始状态：文本、掩码、下拉与读数区（`08_BasicsEx`）。
+
+![第 1 页初始状态：文本、掩码、下拉与读数区](docs/screenshots/08_Basics_1.jpg)
+
+全部输入控件改为状态 2 数值后刷新读数（`08_BasicsEx`）。
+
+![全部输入控件改为状态 2 数值后刷新读数](docs/screenshots/08_Basics_2.jpg)
+
+第 2 页：Canvas 图形绘制与图像预览（`08_BasicsEx`）。
+
+![第 2 页：Canvas 图形绘制与图像预览](docs/screenshots/08_Basics_3.jpg)
+
+### 实验 09：SynEdit 语法高亮与只读面板
+
+工程：`demos/09_SynEditEx/LCLAdv_09_SynEdit.lpr`，启动 `bin/LCLAdv_09_SynEdit.exe`。
+
+初始状态：Python 高亮与右侧只读 XML（`09_SynEditEx`）。
+
+![初始状态：Python 高亮与右侧只读 XML](docs/screenshots/09_SynEdit_1.jpg)
+
+追加注释后行数与字符统计刷新（`09_SynEditEx`）。
+
+![追加注释后行数与字符统计刷新](docs/screenshots/09_SynEdit_2.jpg)
+
+XML 只读面板获得焦点（`09_SynEditEx`）。
+
+![XML 只读面板获得焦点](docs/screenshots/09_SynEdit_3.jpg)
+
+### 实验 10：菜单、动作列表与状态联动
+
+工程：`demos/10_MenuActionsEx/LCLAdv_10_MenuActions.lpr`，启动 `bin/LCLAdv_10_MenuActions.exe`。
+
+状态 1：主菜单、工具条、文档区与日志面板（`10_MenuActionsEx`）。
+
+![状态 1：主菜单、工具条、文档区与日志面板](docs/screenshots/10_MenuActions_1.jpg)
+
+执行“新建”动作后的文档与历史记录（`10_MenuActionsEx`）。
+
+![执行“新建”动作后的文档与历史记录](docs/screenshots/10_MenuActions_2.jpg)
+
+执行“显示日志”动作并切换状态（`10_MenuActionsEx`）。
+
+![执行“显示日志”动作并切换状态](docs/screenshots/10_MenuActions_3.jpg)
+
+### 实验 11：ListView 多视图与 TreeView 目录
+
+工程：`demos/11_ListViewTreeEx/LCLAdv_11_ListViewTree.lpr`，启动 `bin/LCLAdv_11_ListViewTree.exe`。
+
+状态 1：文档目录的报表视图（`11_ListViewTreeEx`）。
+
+![状态 1：文档目录的报表视图](docs/screenshots/11_ListViewTree_1.jpg)
+
+状态 2：数据目录带复选框的多选列表（`11_ListViewTreeEx`）。
+
+![状态 2：数据目录带复选框的多选列表](docs/screenshots/11_ListViewTree_2.jpg)
+
+状态 3：图像目录的大图标视图（`11_ListViewTreeEx`）。
+
+![状态 3：图像目录的大图标视图](docs/screenshots/11_ListViewTree_3.jpg)
+
+### 实验 12：SynEdit 搜索、书签与只读装饰
+
+工程：`demos/12_SynEditAdvEx/LCLAdv_12_SynEditAdv.lpr`，启动 `bin/LCLAdv_12_SynEditAdv.exe`。
+
+初始：12 行 Python 代码与行号栏（`12_SynEditAdvEx`）。
+
+![初始：12 行 Python 代码与行号栏](docs/screenshots/12_SynEditAdv_1.jpg)
+
+搜索 sample 并选中第 1 处匹配（`12_SynEditAdvEx`）。
+
+![搜索 sample 并选中第 1 处匹配](docs/screenshots/12_SynEditAdv_2.jpg)
+
+书签跳转与高亮状态（`12_SynEditAdvEx`）。
+
+![书签跳转与高亮状态](docs/screenshots/12_SynEditAdv_3.jpg)
+
+### 实验 13：ListBox / ListView 自绘任务面板
+
+工程：`demos/13_CustomDrawEx/LCLAdv_13_CustomDraw.lpr`，启动 `bin/LCLAdv_13_CustomDraw.exe`。
+
+状态 1：自绘任务列表与指标卡（`13_CustomDrawEx`）。
+
+![状态 1：自绘任务列表与指标卡](docs/screenshots/13_CustomDraw_1.jpg)
+
+状态 2：切换任务选中并更新指标（`13_CustomDrawEx`）。
+
+![状态 2：切换任务选中并更新指标](docs/screenshots/13_CustomDraw_2.jpg)
+
+状态 3：筛选并刷新列表（`13_CustomDrawEx`）。
+
+![状态 3：筛选并刷新列表](docs/screenshots/13_CustomDraw_3.jpg)
+
+### 实验 14：AnchorDocking 多面板停靠工作区
+
+工程：`demos/14_AnchorDockEx/LCLAdv_14_AnchorDock.lpr`，启动 `bin/LCLAdv_14_AnchorDock.exe`。
+
+状态 1：目录树、属性与编辑器三栏停靠（`14_AnchorDockEx`）。
+
+![状态 1：目录树、属性与编辑器三栏停靠](docs/screenshots/14_AnchorDock_1.jpg)
+
+状态 2：属性面板获得焦点并高亮数量行（`14_AnchorDockEx`）。
+
+![状态 2：属性面板获得焦点并高亮数量行](docs/screenshots/14_AnchorDock_2.jpg)
+
+状态 3：代码编辑区激活，状态栏显示当前面板（`14_AnchorDockEx`）。
+
+![状态 3：代码编辑区激活，状态栏显示当前面板](docs/screenshots/14_AnchorDock_3.jpg)
+
+### 实验 15：ListBox / TreeView 拖放重排与真实鼠标拖放
+
+工程：`demos/15_DragDropEx/LCLAdv_15_DragDrop.lpr`，启动 `bin/LCLAdv_15_DragDrop.exe`。
+
+状态 1：三类拖放实验初始界面（`15_DragDropEx`）。
+
+![状态 1：三类拖放实验初始界面](docs/screenshots/15_DragDrop_1.jpg)
+
+状态 2：任务程序化重排并移入已完成（`15_DragDropEx`）。
+
+![状态 2：任务程序化重排并移入已完成](docs/screenshots/15_DragDrop_2.jpg)
+
+状态 3：测试组节点改挂到研发组下（`15_DragDropEx`）。
+
+![状态 3：测试组节点改挂到研发组下](docs/screenshots/15_DragDrop_3.jpg)
+
+真实鼠标拖放：三类拖放全部成功（`15_DragDropEx`）。
+
+![真实鼠标拖放：三类拖放全部成功](docs/screenshots/15_DragDrop_4_real.jpg)
+
+真实鼠标拖放后日志滚回顶部（`15_DragDropEx`）。
+
+![真实鼠标拖放后日志滚回顶部](docs/screenshots/15_DragDrop_5_real_logtop.jpg)
+
+### 实验 16：TListView 虚拟列表 5 万条
+
+工程：`demos/16_VirtualListEx/LCLAdv_16_VirtualList.lpr`，启动 `bin/LCLAdv_16_VirtualList.exe`。
+
+状态 1：初始 50000 条虚拟列表（`16_VirtualListEx`）。
+
+![状态 1：初始 50000 条虚拟列表](docs/screenshots/16_VirtualList_1.jpg)
+
+状态 2：仅看警告 6250 条，选中序号 24（`16_VirtualListEx`）。
+
+![状态 2：仅看警告 6250 条，选中序号 24](docs/screenshots/16_VirtualList_2.jpg)
+
+状态 3：跳转序号 40000 并选中（`16_VirtualListEx`）。
+
+![状态 3：跳转序号 40000 并选中](docs/screenshots/16_VirtualList_3.jpg)
+
+状态 4：倒序浏览首行 050000（`16_VirtualListEx`）。
+
+![状态 4：倒序浏览首行 050000](docs/screenshots/16_VirtualList_4.jpg)
+
+### 实验 17：SynEdit 代码折叠
+
+工程：`demos/17_SynEditFoldEx/LCLAdv_17_SynEditFold.lpr`，启动 `bin/LCLAdv_17_SynEditFold.exe`。
+
+状态 1：全部展开，JS 折叠槽显示 [-] （`17_SynEditFoldEx`）。
+
+![状态 1：全部展开，JS 折叠槽显示 [-] ](docs/screenshots/17_SynEditFold_1.jpg)
+
+状态 2：FoldAll(0) 全部折叠，FoldState 13（`17_SynEditFoldEx`）。
+
+![状态 2：FoldAll(0) 全部折叠，FoldState 13](docs/screenshots/17_SynEditFold_2.jpg)
+
+状态 3：折叠第 4 行 loadConfig，行号 4→15（`17_SynEditFoldEx`）。
+
+![状态 3：折叠第 4 行 loadConfig，行号 4→15](docs/screenshots/17_SynEditFold_3.jpg)
+
+状态 4：折叠第 17 行 for 块，行号 17→24（`17_SynEditFoldEx`）。
+
+![状态 4：折叠第 17 行 for 块，行号 17→24](docs/screenshots/17_SynEditFold_4.jpg)
+
+### 实验 18：SynEdit 双栏多高亮器与独立折叠
+
+工程：`demos/18_SynEditMultiEx/LCLAdv_18_SynEditMulti.lpr`，启动 `bin/LCLAdv_18_SynEditMulti.exe`。
+
+状态 1：LFM 与 Diff 双栏全展开，折叠槽可见（`18_SynEditMultiEx`）。
+
+![状态 1：LFM 与 Diff 双栏全展开，折叠槽可见](docs/screenshots/18_SynEditMulti_1.jpg)
+
+状态 2：LFM 第 7 行 PanelTop 折叠，隐藏 8-20 行（`18_SynEditMultiEx`）。
+
+![状态 2：LFM 第 7 行 PanelTop 折叠，隐藏 8-20 行](docs/screenshots/18_SynEditMulti_2.jpg)
+
+状态 3：Diff 第 5 行 hunk 折叠，隐藏 6-16 行（`18_SynEditMultiEx`）。
+
+![状态 3：Diff 第 5 行 hunk 折叠，隐藏 6-16 行](docs/screenshots/18_SynEditMulti_3.jpg)
+
+状态 4：LFM 内层第 13 行与 Diff 第 3 行同时折叠（`18_SynEditMultiEx`）。
+
+![状态 4：LFM 内层第 13 行与 Diff 第 3 行同时折叠](docs/screenshots/18_SynEditMulti_4.jpg)
+
+### 实验 19：TreeView 高级自绘：进度条、状态徽章与自定义箭头
+
+工程：`demos/19_TreeCustomDrawEx/LCLAdv_19_TreeCustomDraw.lpr`，启动 `bin/LCLAdv_19_TreeCustomDraw.exe`。
+
+状态 1：初始交付计划树，总进度 49%、13 个节点（`19_TreeCustomDrawEx`）。
+
+![状态 1：初始交付计划树，总进度 49%、13 个节点](docs/screenshots/19_TreeCustomDraw_1.jpg)
+
+状态 2：推进一轮，根节点 73%、架构设计 100%（`19_TreeCustomDrawEx`）。
+
+![状态 2：推进一轮，根节点 73%、架构设计 100%](docs/screenshots/19_TreeCustomDraw_2.jpg)
+
+状态 3：全部任务完成 100%，满进度条与绿色徽章（`19_TreeCustomDrawEx`）。
+
+![状态 3：全部任务完成 100%，满进度条与绿色徽章](docs/screenshots/19_TreeCustomDraw_3.jpg)
+
+## 关于作者
+
+老张（QQ: 600585），GitHub：[PassByYou888](https://github.com/PassByYou888)。
+
+本仓库用于沉淀 Lazarus/FPC LCL 高级控件的可复现实证经验；欢迎通过 Issue / PR 交流，使用前请在本机自行编译验证。

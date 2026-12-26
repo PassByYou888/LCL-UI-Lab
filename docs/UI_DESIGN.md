@@ -1,0 +1,174 @@
+# UI 设计与实验说明
+
+本文说明 `LCL-UI-Lab` 的实验方法、界面组织、控件选择与已验证边界。所有实验都遵循同一条原则：**UI 用 `.lfm` 设计文件 + `.pas` 事件/逻辑成对实现，禁止纯代码拼整页标准控件**。
+
+## 实验方法
+
+- 每个实验是一个独立 Lazarus 4.8/FPC 3.2.2 工程：`LCLAdv_<编号>_<名称>.lpr`、由 `pmmake.pms` 生成的 `.lpi`、`Unit1.lfm`（实验 14 另有三个子窗体）和 `Unit1.pas`。
+- 所有窗体都在 `.lfm` 中完整声明控件、布局、锚点、字号与事件名；`.pas` 只保留事件处理、数据绑定与状态切换。
+- 实验统一支持 `--state=N` 命令行开关（多数为 1~3，实验 15 含真实鼠标拖放扩展状态），用于无交互产出多种可见状态并截图。
+- 正文字号按独立 Demo 标准不低于 12pt（`Font.Height=-16`）；窗口支持拉伸的部分使用 `Anchors` / `Align`。
+- 截图由真实运行的程序窗口捕获，存放于 `docs/screenshots/`；README 逐张嵌入并附用途说明。
+
+## 工程与界面清单
+
+### 01 · 01_TreeListEx — TreeView / ListView / ToolBar / Splitter
+
+- 工程入口：`demos/01_TreeListEx/LCLAdv_01_TreeList.lpr`；可执行文件：`bin/LCLAdv_01_TreeList.exe`。
+- 涉及的控件：TTreeView、TListView、TToolBar、TToolButton、TPopupMenu、TSplitter、TImageList、TStatusBar。
+- 界面用途：多列资源管理器骨架：分类树驱动列表过滤，列点击排序、多选复选框、工具条与弹出菜单联动。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：LCL 4.8 的 TListView 没有 Groups/TListGroup；OnCompare 需按 SortDirection 翻转结果；FormShow 早期设 Checked 要先 HandleNeeded。
+
+### 02 · 02_GridsEx — StringGrid 自绘 / ValueListEditor / HeaderControl
+
+- 工程入口：`demos/02_GridsEx/LCLAdv_02_Grids.lpr`；可执行文件：`bin/LCLAdv_02_Grids.exe`。
+- 涉及的控件：TStringGrid、TValueListEditor、THeaderControl、TTrackBar、TProgressBar、TTimer。
+- 界面用途：任务看板表格：OnDrawCell 自绘进度条与状态色块，值列表编辑器联动参数，表头点击与进度条刷新。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：TValueListEditor 不可在 LFM 写 ColCount；运行时连续新增多个键会触发 OS Code 6，应在 LFM 预声明 Strings；TTrackBar 的 TickStyle 与 TickMarks 枚举不能混用。
+
+### 03 · 03_InputsEx — 数字 / 日期 / 颜色 / 选项组控件
+
+- 工程入口：`demos/03_InputsEx/LCLAdv_03_Inputs.lpr`；可执行文件：`bin/LCLAdv_03_Inputs.exe`。
+- 涉及的控件：TSpinEdit、TFloatSpinEdit、TUpDown、TDateTimePicker、TCalendar、TDateEdit、TColorBox、TColorListBox、TRadioGroup、TCheckGroup。
+- 界面用途：参数配置表单：一个窗体集中验证数值、日期、颜色与单复选项的赋值、读取和变更事件。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：TDateTimePicker/TDateEdit 的 Date 是 public 非 published，只能在代码赋值；TLabel 多行需 AutoSize=False；TUpDown 用 Associate 绑定编辑框。
+
+### 04 · 04_LayoutEx — PageControl / FlowPanel / TabControl + Notebook / ScrollBox + Splitter
+
+- 工程入口：`demos/04_LayoutEx/LCLAdv_04_Layout.lpr`；可执行文件：`bin/LCLAdv_04_Layout.exe`。
+- 涉及的控件：TPageControl、TTabSheet、TFlowPanel、TDividerBevel、TTabControl、TNotebook、TPage、TScrollBox、TSplitter。
+- 界面用途：四种布局方案同窗对照：分页、自动换行流式面板、手工联动的 TabControl+Notebook、可滚动区域加分隔条。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：TNotebook 使用 TPage 而非 TTabSheet；代码切换 ActivePageIndex 后要显式刷新 OnChange；ScrollBox 用 VertScrollBar.Position 控制滚动。
+
+### 05 · 05_VSTEx — VirtualTreeView 多列树与复选框
+
+- 工程入口：`demos/05_VSTEx/LCLAdv_05_VST.lpr`；可执行文件：`bin/LCLAdv_05_VST.exe`。
+- 涉及的控件：TLazVirtualStringTree、TVirtualStringTree 数据结构、复选框与懒初始化。
+- 界面用途：四类根节点各带三个子任务，演示虚拟节点数据、按列取文本、三态复选框与全选统计。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：Lazarus 4.8 使用 TLazVirtualStringTree 而非 TVirtualStringTree；节点数据必须是裸记录且显式设 CheckType=ctCheckBox；事件处理器必须带 Sender。
+
+### 06 · 06_ChartEx — TAChart 组合图、饼图与数值标签
+
+- 工程入口：`demos/06_ChartEx/LCLAdv_06_Chart.lpr`；可执行文件：`bin/LCLAdv_06_Chart.exe`。
+- 涉及的控件：TChart、TBarSeries、TLineSeries、TPieSeries、TAxis、TLegend、TChartTitle。
+- 界面用途：三种运营图表状态：柱线组合、带百分比标签的饼图、带数值标签的纯柱状图。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：需引用 TAChartLazarusPkg 与 TAGraph/TASeries 单元；TChart 的轴、图例与标题均可在 LFM 直接声明，系列数据用 Clear/Add 更新。
+
+### 07 · 07_FileFilterEx — 文件浏览与实时过滤控件
+
+- 工程入口：`demos/07_FileFilterEx/LCLAdv_07_FileFilter.lpr`；可执行文件：`bin/LCLAdv_07_FileFilter.exe`。
+- 涉及的控件：TShellTreeView、TShellListView、TFilterComboBox、TListBox、TListFilterEdit、TTreeFilterEdit、TListViewFilterEdit。
+- 界面用途：演示目录树与文件列表联动、过滤器掩码切换，以及 LazControls 三个 FilterEdit 在输入时实时过滤。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：TFileListBox 在本机构造曾报 OS Code 6，用 TListBox 手工填充替代；示例目录按可执行文件相对路径定位，运行时展示实际路径属正常行为。
+
+### 08 · 08_BasicsEx — 基础输入与显示控件全景
+
+- 工程入口：`demos/08_BasicsEx/LCLAdv_08_Basics.lpr`；可执行文件：`bin/LCLAdv_08_Basics.exe`。
+- 涉及的控件：TEdit、TMaskEdit、TComboBox、TCheckBox、TRadioButton、TProgressBar、TTrackBar、TStringGrid、TColorDialog、TFontDialog、TOpenDialog、TImage。
+- 界面用途：一页集中验证文本、掩码、下拉、复选、单选、进度与对话框；第二页展示画布与图像显示。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：TComboBox 用 Items.Strings 与 ItemIndex，TStringGrid 适合只读参数表；TLabel 与 TImage 的尺寸需配合 AutoSize=False。
+
+### 09 · 09_SynEditEx — SynEdit 语法高亮与只读面板
+
+- 工程入口：`demos/09_SynEditEx/LCLAdv_09_SynEdit.lpr`；可执行文件：`bin/LCLAdv_09_SynEdit.exe`。
+- 涉及的控件：TSynEdit、TSynPythonSyn、TSynXMLSyn、TSynGutterLineNumber、TSynGutterMarks。
+- 界面用途：并排两个 SynEdit：Python 可编辑并统计行/字符，XML 设为只读，验证高亮器与生命周期事件。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：使用 SynEdit 包与 TSynPythonSyn/TSynXMLSyn；TSynPasSyn.Create 本机曾报 OS Code 6，Python/XML 高亮器可用；只读属性 ReadOnly=True 生效。
+
+### 10 · 10_MenuActionsEx — 菜单、动作列表与状态联动
+
+- 工程入口：`demos/10_MenuActionsEx/LCLAdv_10_MenuActions.lpr`；可执行文件：`bin/LCLAdv_10_MenuActions.exe`。
+- 涉及的控件：TMainMenu、TMenuItem、TActionList、TAction、TToolBar、TSynEdit、TStatusBar。
+- 界面用途：用 TActionList 驱动主菜单和工具条：新建、打开、保存、显示日志等动作统一启用状态与最近操作记录。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：TAction.Execute 会同步触发所有订阅的菜单项与按钮；动作的 Caption/Hint/Enabled 一处修改全局生效；日志面板便于观察动作派发顺序。
+
+### 11 · 11_ListViewTreeEx — ListView 多视图与 TreeView 目录
+
+- 工程入口：`demos/11_ListViewTreeEx/LCLAdv_11_ListViewTree.lpr`；可执行文件：`bin/LCLAdv_11_ListViewTree.exe`。
+- 涉及的控件：TListView（vsReport / vsList / vsIcon / vsSmallIcon）、TTreeView、TImageList、TSplitter。
+- 界面用途：在同一文档管理器内切换报表、复选列表与大图标三种展示，并保持目录树与选中项联动。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：切换 ViewStyle 时列头与图标间距由 LCL 自动处理；vsIcon 需要较大 ImageList；复选状态在切换视图后仍保留。
+
+### 12 · 12_SynEditAdvEx — SynEdit 搜索、书签与只读装饰
+
+- 工程入口：`demos/12_SynEditAdvEx/LCLAdv_12_SynEditAdv.lpr`；可执行文件：`bin/LCLAdv_12_SynEditAdv.exe`。
+- 涉及的控件：TSynEdit、TSynSearchEngine、TSynBookmarks、TSynGutterLineNumber。
+- 界面用途：在 12 行 Python 文本上验证大小写不敏感搜索、全部替换、书签放置与跳转，以及搜索结果高亮。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：搜索前设置 SearchEngine.Options；书签通过 TSynBookmarks 管理与跳转；替换后同步刷新统计信息。
+
+### 13 · 13_CustomDrawEx — ListBox / ListView 自绘任务面板
+
+- 工程入口：`demos/13_CustomDrawEx/LCLAdv_13_CustomDraw.lpr`；可执行文件：`bin/LCLAdv_13_CustomDraw.exe`。
+- 涉及的控件：TListBox（lbOwnerDrawFixed）、TListView（vsReport + OnCustomDrawItem / OnCustomDrawSubItem）、TPaintBox、TTimer。
+- 界面用途：自绘任务清单与指标卡：ListBox 画优先级色条与进度，ListView 子项列用自绘绘制状态徽章。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：自绘前先 FillRect 清背景；ListView 的 OnCustomDrawSubItem 需设置 DefaultDraw=False 自行绘制文本；列表刷新用 Invalidate。
+
+### 14 · 14_AnchorDockEx — AnchorDocking 多面板停靠工作区
+
+- 工程入口：`demos/14_AnchorDockEx/LCLAdv_14_AnchorDock.lpr`；可执行文件：`bin/LCLAdv_14_AnchorDock.exe`。
+- 涉及的控件：TAnchorDockPanel、TAnchorDockPage、四个窗体单元（主窗、目录树、属性、编辑器）。
+- 界面用途：模拟 IDE 的三栏停靠布局：目录树、属性检查器与代码编辑器可切换焦点，状态栏显示当前激活面板。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：需引入 AnchorDocking 包；每个停靠页由独立 .lfm/.pas 窗体承载；面板焦点事件可用于同步状态栏与工具栏。
+
+### 15 · 15_DragDropEx — ListBox / TreeView 拖放重排与真实鼠标拖放
+
+- 工程入口：`demos/15_DragDropEx/LCLAdv_15_DragDrop.lpr`；可执行文件：`bin/LCLAdv_15_DragDrop.exe`。
+- 涉及的控件：TListBox、TTreeView、TDragObject、BeginDrag、OnDragOver、OnDragDrop、MouseDown/MouseMove/MouseUp。
+- 界面用途：待办列表重排、待办移入已完成、树节点改挂父节点三类拖放；支持程序化状态与真实鼠标拖拽。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：OnDragOver 必须设置 Accept；TreeView 改父节点后要同步 Node.Data 与日志；真实拖放用 MouseMove 触发 BeginDrag(False) 最稳定。
+
+### 16 · 16_VirtualListEx — TListView 虚拟列表 5 万条
+
+- 工程入口：`demos/16_VirtualListEx/LCLAdv_16_VirtualList.lpr`；可执行文件：`bin/LCLAdv_16_VirtualList.exe`。
+- 涉及的控件：TListView（OwnerData=True）、OnData、OnDataFind、OnDataStateChange、TStatusBar。
+- 界面用途：OwnerData 模式承载 5 万条告警日志：只按可见行取数，支持按级别过滤、序号跳转与倒序浏览。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：OwnerData=True 时不要手动 Items.Add；OnData 通过 Item.Index 从数据源取值；跳转选中后要保证 TopItem 可见并使用 BeginUpdate/EndUpdate。
+
+### 17 · 17_SynEditFoldEx — SynEdit 代码折叠
+
+- 工程入口：`demos/17_SynEditFoldEx/LCLAdv_17_SynEditFold.lpr`；可执行文件：`bin/LCLAdv_17_SynEditFold.exe`。
+- 涉及的控件：TSynEdit、TSynGutterCodeFolding、TSynJavaScriptSyn、CodeFold 相关 API。
+- 界面用途：JavaScript 源码演示代码折叠槽的展开/折叠、FoldAll、单行折叠与行号跳转，以及 FoldState 状态显示。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：CodeFoldAction 行号存在 off-by-one 现象，按截图与状态验证实际折叠起始行；折叠槽需配合 TSynGutterCodeFolding。
+
+### 18 · 18_SynEditMultiEx — SynEdit 双栏多高亮器与独立折叠
+
+- 工程入口：`demos/18_SynEditMultiEx/LCLAdv_18_SynEditMulti.lpr`；可执行文件：`bin/LCLAdv_18_SynEditMulti.exe`。
+- 涉及的控件：两个 TSynMemo、TSynLFMSyn、TSynDiffSyn、TSplitter、独立 TSynGutterCodeFolding。
+- 界面用途：左栏 LFM 窗体定义、右栏统一 Diff：同一窗体中两个不同高亮器协同多个独立代码折叠容器。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：TSplitter 在 LCL 4.8 没有 Behavior 属性；双 SynMemo 需分别挂高亮器与折叠槽，避免共享折叠状态。
+
+### 19 · 19_TreeCustomDrawEx — TreeView 高级自绘：进度条、状态徽章与自定义箭头
+
+- 工程入口：`demos/19_TreeCustomDrawEx/LCLAdv_19_TreeCustomDraw.lpr`；可执行文件：`bin/LCLAdv_19_TreeCustomDraw.exe`。
+- 涉及的控件：TTreeView（OnAdvancedCustomDrawItem / OnCustomDrawArrow）、TTreeNode.DisplayRect、TStatusBar。
+- 界面用途：交付计划树：在 cdPostPaint 阶段叠加进度条与四色状态徽章，并用 OnCustomDrawArrow 替换默认展开箭头。
+- 点击路径：启动后在主窗体中切换页签/按钮/列表项，或用 `--state=1|2|3` 重现截图状态。
+- 实测要点：OnCustomDrawItem 只触发 cdPrePaint，叠加内容应在 OnAdvancedCustomDrawItem 的 cdPostPaint 绘制；方法内局部变量不要命名 Canvas；TTreeView 无 RowHeight；Graphics 无 RGB 函数需自建。
+
+## 设计经验总结
+
+- **设计文件优先**：先在 `.lfm` 写完整控件树与事件名，再写 `.pas`；每个事件对象名必须在 `TForm1` 的 published 字段中同名声明。
+- **控件能力边界要实测**：LCL 与 Delphi VCL 存在大量细节差异（如 `TListView` 无 Groups、`TSplitter` 无 Behavior、`TTreeView` 无 RowHeight、`TLazVirtualStringTree` 命名不同），不能照搬 Delphi 代码。
+- **复杂列表优先 OwnerData / 虚拟树**：实验 16 证明 `TListView.OwnerData=True` 可流畅承载 5 万条记录；实验 05 的 VirtualTreeView 适合多列、复选框和懒加载子节点。
+- **自绘要选对事件阶段**：ListBox/ListView 用 `OnDrawItem` / `OnCustomDraw*`；TreeView 的叠加内容必须在 `OnAdvancedCustomDrawItem` 的 `cdPostPaint` 阶段绘制。
+- **编辑器组合**：SynEdit 的高亮器、搜索、书签、代码折叠可组合；多栏时应使用两个 TSynMemo 与独立折叠槽。
+- **布局与停靠**：常规页面用 `TPageControl` / `TFlowPanel` / `TScrollBox`；类 IDE 工作区用 `AnchorDocking`。

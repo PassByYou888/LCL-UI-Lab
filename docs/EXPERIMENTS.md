@@ -1,0 +1,273 @@
+# 实验清单与实测结论 / Experiments and Findings
+
+> 中文在前，English below.
+
+## 中文
+
+### 01 TreeView / ListView / ToolBar / Splitter
+
+- 目录：`demos/01_TreeListEx`；工程入口：`LCLAdv_01_TreeList.lpr`；可执行文件 `bin/LCLAdv_01_TreeList.exe`。
+- 控件：TTreeView、TListView、TToolBar、TToolButton、TPopupMenu、TSplitter、TImageList、TStatusBar
+- 展示内容：多列资源管理器骨架：分类树驱动列表过滤，列点击排序、多选复选框、工具条与弹出菜单联动。
+- 实测结论：LCL 4.8 的 TListView 没有 Groups/TListGroup；OnCompare 需按 SortDirection 翻转结果；FormShow 早期设 Checked 要先 HandleNeeded。
+
+### 02 StringGrid 自绘 / ValueListEditor / HeaderControl
+
+- 目录：`demos/02_GridsEx`；工程入口：`LCLAdv_02_Grids.lpr`；可执行文件 `bin/LCLAdv_02_Grids.exe`。
+- 控件：TStringGrid、TValueListEditor、THeaderControl、TTrackBar、TProgressBar、TTimer
+- 展示内容：任务看板表格：OnDrawCell 自绘进度条与状态色块，值列表编辑器联动参数，表头点击与进度条刷新。
+- 实测结论：TValueListEditor 不可在 LFM 写 ColCount；运行时连续新增多个键会触发 OS Code 6，应在 LFM 预声明 Strings；TTrackBar 的 TickStyle 与 TickMarks 枚举不能混用。
+
+### 03 数字 / 日期 / 颜色 / 选项组控件
+
+- 目录：`demos/03_InputsEx`；工程入口：`LCLAdv_03_Inputs.lpr`；可执行文件 `bin/LCLAdv_03_Inputs.exe`。
+- 控件：TSpinEdit、TFloatSpinEdit、TUpDown、TDateTimePicker、TCalendar、TDateEdit、TColorBox、TColorListBox、TRadioGroup、TCheckGroup
+- 展示内容：参数配置表单：一个窗体集中验证数值、日期、颜色与单复选项的赋值、读取和变更事件。
+- 实测结论：TDateTimePicker/TDateEdit 的 Date 是 public 非 published，只能在代码赋值；TLabel 多行需 AutoSize=False；TUpDown 用 Associate 绑定编辑框。
+
+### 04 PageControl / FlowPanel / TabControl + Notebook / ScrollBox + Splitter
+
+- 目录：`demos/04_LayoutEx`；工程入口：`LCLAdv_04_Layout.lpr`；可执行文件 `bin/LCLAdv_04_Layout.exe`。
+- 控件：TPageControl、TTabSheet、TFlowPanel、TDividerBevel、TTabControl、TNotebook、TPage、TScrollBox、TSplitter
+- 展示内容：四种布局方案同窗对照：分页、自动换行流式面板、手工联动的 TabControl+Notebook、可滚动区域加分隔条。
+- 实测结论：TNotebook 使用 TPage 而非 TTabSheet；代码切换 ActivePageIndex 后要显式刷新 OnChange；ScrollBox 用 VertScrollBar.Position 控制滚动。
+
+### 05 VirtualTreeView 多列树与复选框
+
+- 目录：`demos/05_VSTEx`；工程入口：`LCLAdv_05_VST.lpr`；可执行文件 `bin/LCLAdv_05_VST.exe`。
+- 控件：TLazVirtualStringTree、TVirtualStringTree 数据结构、复选框与懒初始化
+- 展示内容：四类根节点各带三个子任务，演示虚拟节点数据、按列取文本、三态复选框与全选统计。
+- 实测结论：Lazarus 4.8 使用 TLazVirtualStringTree 而非 TVirtualStringTree；节点数据必须是裸记录且显式设 CheckType=ctCheckBox；事件处理器必须带 Sender。
+
+### 06 TAChart 组合图、饼图与数值标签
+
+- 目录：`demos/06_ChartEx`；工程入口：`LCLAdv_06_Chart.lpr`；可执行文件 `bin/LCLAdv_06_Chart.exe`。
+- 控件：TChart、TBarSeries、TLineSeries、TPieSeries、TAxis、TLegend、TChartTitle
+- 展示内容：三种运营图表状态：柱线组合、带百分比标签的饼图、带数值标签的纯柱状图。
+- 实测结论：需引用 TAChartLazarusPkg 与 TAGraph/TASeries 单元；TChart 的轴、图例与标题均可在 LFM 直接声明，系列数据用 Clear/Add 更新。
+
+### 07 文件浏览与实时过滤控件
+
+- 目录：`demos/07_FileFilterEx`；工程入口：`LCLAdv_07_FileFilter.lpr`；可执行文件 `bin/LCLAdv_07_FileFilter.exe`。
+- 控件：TShellTreeView、TShellListView、TFilterComboBox、TListBox、TListFilterEdit、TTreeFilterEdit、TListViewFilterEdit
+- 展示内容：演示目录树与文件列表联动、过滤器掩码切换，以及 LazControls 三个 FilterEdit 在输入时实时过滤。
+- 实测结论：TFileListBox 在本机构造曾报 OS Code 6，用 TListBox 手工填充替代；示例目录按可执行文件相对路径定位，运行时展示实际路径属正常行为。
+
+### 08 基础输入与显示控件全景
+
+- 目录：`demos/08_BasicsEx`；工程入口：`LCLAdv_08_Basics.lpr`；可执行文件 `bin/LCLAdv_08_Basics.exe`。
+- 控件：TEdit、TMaskEdit、TComboBox、TCheckBox、TRadioButton、TProgressBar、TTrackBar、TStringGrid、TColorDialog、TFontDialog、TOpenDialog、TImage
+- 展示内容：一页集中验证文本、掩码、下拉、复选、单选、进度与对话框；第二页展示画布与图像显示。
+- 实测结论：TComboBox 用 Items.Strings 与 ItemIndex，TStringGrid 适合只读参数表；TLabel 与 TImage 的尺寸需配合 AutoSize=False。
+
+### 09 SynEdit 语法高亮与只读面板
+
+- 目录：`demos/09_SynEditEx`；工程入口：`LCLAdv_09_SynEdit.lpr`；可执行文件 `bin/LCLAdv_09_SynEdit.exe`。
+- 控件：TSynEdit、TSynPythonSyn、TSynXMLSyn、TSynGutterLineNumber、TSynGutterMarks
+- 展示内容：并排两个 SynEdit：Python 可编辑并统计行/字符，XML 设为只读，验证高亮器与生命周期事件。
+- 实测结论：使用 SynEdit 包与 TSynPythonSyn/TSynXMLSyn；TSynPasSyn.Create 本机曾报 OS Code 6，Python/XML 高亮器可用；只读属性 ReadOnly=True 生效。
+
+### 10 菜单、动作列表与状态联动
+
+- 目录：`demos/10_MenuActionsEx`；工程入口：`LCLAdv_10_MenuActions.lpr`；可执行文件 `bin/LCLAdv_10_MenuActions.exe`。
+- 控件：TMainMenu、TMenuItem、TActionList、TAction、TToolBar、TSynEdit、TStatusBar
+- 展示内容：用 TActionList 驱动主菜单和工具条：新建、打开、保存、显示日志等动作统一启用状态与最近操作记录。
+- 实测结论：TAction.Execute 会同步触发所有订阅的菜单项与按钮；动作的 Caption/Hint/Enabled 一处修改全局生效；日志面板便于观察动作派发顺序。
+
+### 11 ListView 多视图与 TreeView 目录
+
+- 目录：`demos/11_ListViewTreeEx`；工程入口：`LCLAdv_11_ListViewTree.lpr`；可执行文件 `bin/LCLAdv_11_ListViewTree.exe`。
+- 控件：TListView（vsReport / vsList / vsIcon / vsSmallIcon）、TTreeView、TImageList、TSplitter
+- 展示内容：在同一文档管理器内切换报表、复选列表与大图标三种展示，并保持目录树与选中项联动。
+- 实测结论：切换 ViewStyle 时列头与图标间距由 LCL 自动处理；vsIcon 需要较大 ImageList；复选状态在切换视图后仍保留。
+
+### 12 SynEdit 搜索、书签与只读装饰
+
+- 目录：`demos/12_SynEditAdvEx`；工程入口：`LCLAdv_12_SynEditAdv.lpr`；可执行文件 `bin/LCLAdv_12_SynEditAdv.exe`。
+- 控件：TSynEdit、TSynSearchEngine、TSynBookmarks、TSynGutterLineNumber
+- 展示内容：在 12 行 Python 文本上验证大小写不敏感搜索、全部替换、书签放置与跳转，以及搜索结果高亮。
+- 实测结论：搜索前设置 SearchEngine.Options；书签通过 TSynBookmarks 管理与跳转；替换后同步刷新统计信息。
+
+### 13 ListBox / ListView 自绘任务面板
+
+- 目录：`demos/13_CustomDrawEx`；工程入口：`LCLAdv_13_CustomDraw.lpr`；可执行文件 `bin/LCLAdv_13_CustomDraw.exe`。
+- 控件：TListBox（lbOwnerDrawFixed）、TListView（vsReport + OnCustomDrawItem / OnCustomDrawSubItem）、TPaintBox、TTimer
+- 展示内容：自绘任务清单与指标卡：ListBox 画优先级色条与进度，ListView 子项列用自绘绘制状态徽章。
+- 实测结论：自绘前先 FillRect 清背景；ListView 的 OnCustomDrawSubItem 需设置 DefaultDraw=False 自行绘制文本；列表刷新用 Invalidate。
+
+### 14 AnchorDocking 多面板停靠工作区
+
+- 目录：`demos/14_AnchorDockEx`；工程入口：`LCLAdv_14_AnchorDock.lpr`；可执行文件 `bin/LCLAdv_14_AnchorDock.exe`。
+- 控件：TAnchorDockPanel、TAnchorDockPage、四个窗体单元（主窗、目录树、属性、编辑器）
+- 展示内容：模拟 IDE 的三栏停靠布局：目录树、属性检查器与代码编辑器可切换焦点，状态栏显示当前激活面板。
+- 实测结论：需引入 AnchorDocking 包；每个停靠页由独立 .lfm/.pas 窗体承载；面板焦点事件可用于同步状态栏与工具栏。
+
+### 15 ListBox / TreeView 拖放重排与真实鼠标拖放
+
+- 目录：`demos/15_DragDropEx`；工程入口：`LCLAdv_15_DragDrop.lpr`；可执行文件 `bin/LCLAdv_15_DragDrop.exe`。
+- 控件：TListBox、TTreeView、TDragObject、BeginDrag、OnDragOver、OnDragDrop、MouseDown/MouseMove/MouseUp
+- 展示内容：待办列表重排、待办移入已完成、树节点改挂父节点三类拖放；支持程序化状态与真实鼠标拖拽。
+- 实测结论：OnDragOver 必须设置 Accept；TreeView 改父节点后要同步 Node.Data 与日志；真实拖放用 MouseMove 触发 BeginDrag(False) 最稳定。
+
+### 16 TListView 虚拟列表 5 万条
+
+- 目录：`demos/16_VirtualListEx`；工程入口：`LCLAdv_16_VirtualList.lpr`；可执行文件 `bin/LCLAdv_16_VirtualList.exe`。
+- 控件：TListView（OwnerData=True）、OnData、OnDataFind、OnDataStateChange、TStatusBar
+- 展示内容：OwnerData 模式承载 5 万条告警日志：只按可见行取数，支持按级别过滤、序号跳转与倒序浏览。
+- 实测结论：OwnerData=True 时不要手动 Items.Add；OnData 通过 Item.Index 从数据源取值；跳转选中后要保证 TopItem 可见并使用 BeginUpdate/EndUpdate。
+
+### 17 SynEdit 代码折叠
+
+- 目录：`demos/17_SynEditFoldEx`；工程入口：`LCLAdv_17_SynEditFold.lpr`；可执行文件 `bin/LCLAdv_17_SynEditFold.exe`。
+- 控件：TSynEdit、TSynGutterCodeFolding、TSynJavaScriptSyn、CodeFold 相关 API
+- 展示内容：JavaScript 源码演示代码折叠槽的展开/折叠、FoldAll、单行折叠与行号跳转，以及 FoldState 状态显示。
+- 实测结论：CodeFoldAction 行号存在 off-by-one 现象，按截图与状态验证实际折叠起始行；折叠槽需配合 TSynGutterCodeFolding。
+
+### 18 SynEdit 双栏多高亮器与独立折叠
+
+- 目录：`demos/18_SynEditMultiEx`；工程入口：`LCLAdv_18_SynEditMulti.lpr`；可执行文件 `bin/LCLAdv_18_SynEditMulti.exe`。
+- 控件：两个 TSynMemo、TSynLFMSyn、TSynDiffSyn、TSplitter、独立 TSynGutterCodeFolding
+- 展示内容：左栏 LFM 窗体定义、右栏统一 Diff：同一窗体中两个不同高亮器协同多个独立代码折叠容器。
+- 实测结论：TSplitter 在 LCL 4.8 没有 Behavior 属性；双 SynMemo 需分别挂高亮器与折叠槽，避免共享折叠状态。
+
+### 19 TreeView 高级自绘：进度条、状态徽章与自定义箭头
+
+- 目录：`demos/19_TreeCustomDrawEx`；工程入口：`LCLAdv_19_TreeCustomDraw.lpr`；可执行文件 `bin/LCLAdv_19_TreeCustomDraw.exe`。
+- 控件：TTreeView（OnAdvancedCustomDrawItem / OnCustomDrawArrow）、TTreeNode.DisplayRect、TStatusBar
+- 展示内容：交付计划树：在 cdPostPaint 阶段叠加进度条与四色状态徽章，并用 OnCustomDrawArrow 替换默认展开箭头。
+- 实测结论：OnCustomDrawItem 只触发 cdPrePaint，叠加内容应在 OnAdvancedCustomDrawItem 的 cdPostPaint 绘制；方法内局部变量不要命名 Canvas；TTreeView 无 RowHeight；Graphics 无 RGB 函数需自建。
+
+## English
+
+### 01 TreeView / ListView / ToolBar / Splitter
+
+- Folder: `demos/01_TreeListEx`; project entry: `LCLAdv_01_TreeList.lpr`; executable: `bin/LCLAdv_01_TreeList.exe`.
+- Controls: TTreeView, TListView, TToolBar, TToolButton, TPopupMenu, TSplitter, TImageList, TStatusBar
+- What it shows: A multi-column explorer skeleton: a category tree filters the list, with column sorting, checkboxes, toolbar and popup menu actions.
+- Findings: LCL 4.8 TListView has no Groups/TListGroup; OnCompare must flip by SortDirection; setting Checked early in FormShow needs HandleNeeded first.
+
+### 02 StringGrid custom draw / ValueListEditor / HeaderControl
+
+- Folder: `demos/02_GridsEx`; project entry: `LCLAdv_02_Grids.lpr`; executable: `bin/LCLAdv_02_Grids.exe`.
+- Controls: TStringGrid, TValueListEditor, THeaderControl, TTrackBar, TProgressBar, TTimer
+- What it shows: A task board grid: OnDrawCell paints progress bars and status chips, a value list editor changes settings, and header clicks refresh progress.
+- Findings: TValueListEditor must not set ColCount in LFM; adding multiple keys at runtime can raise OS Code 6, so predeclare Strings; do not confuse TTrackBar TickStyle with TickMarks.
+
+### 03 Numeric / date / color / option group controls
+
+- Folder: `demos/03_InputsEx`; project entry: `LCLAdv_03_Inputs.lpr`; executable: `bin/LCLAdv_03_Inputs.exe`.
+- Controls: TSpinEdit, TFloatSpinEdit, TUpDown, TDateTimePicker, TCalendar, TDateEdit, TColorBox, TColorListBox, TRadioGroup, TCheckGroup
+- What it shows: A settings form that exercises numeric, date, color, radio and check group controls through assignment, reading and change events.
+- Findings: Date on TDateTimePicker/TDateEdit is public, not published, so assign it in code; multiline TLabel needs AutoSize=False; TUpDown binds an edit via Associate.
+
+### 04 PageControl / FlowPanel / TabControl + Notebook / ScrollBox + Splitter
+
+- Folder: `demos/04_LayoutEx`; project entry: `LCLAdv_04_Layout.lpr`; executable: `bin/LCLAdv_04_Layout.exe`.
+- Controls: TPageControl, TTabSheet, TFlowPanel, TDividerBevel, TTabControl, TNotebook, TPage, TScrollBox, TSplitter
+- What it shows: Four layout strategies in one form: pages, an auto-wrapping flow panel, manually synchronized TabControl and Notebook, and a scroll box with splitter.
+- Findings: TNotebook uses TPage, not TTabSheet; refresh OnChange explicitly after switching ActivePageIndex; use VertScrollBar.Position to scroll TScrollBox.
+
+### 05 VirtualTreeView multi-column tree and checkboxes
+
+- Folder: `demos/05_VSTEx`; project entry: `LCLAdv_05_VST.lpr`; executable: `bin/LCLAdv_05_VST.exe`.
+- Controls: TLazVirtualStringTree, virtual node data records, checkboxes and lazy child initialization
+- What it shows: Four root groups with three child tasks each demonstrate virtual node data, per-column text, tri-state checkboxes and selection totals.
+- Findings: Lazarus 4.8 exposes TLazVirtualStringTree rather than TVirtualStringTree; node data must be plain records with CheckType=ctCheckBox; event handlers must include Sender.
+
+### 06 TAChart combo chart, pie chart and value labels
+
+- Folder: `demos/06_ChartEx`; project entry: `LCLAdv_06_Chart.lpr`; executable: `bin/LCLAdv_06_Chart.exe`.
+- Controls: TChart, TBarSeries, TLineSeries, TPieSeries, TAxis, TLegend, TChartTitle
+- What it shows: Three operations-chart states: bar-plus-line combo, pie chart with percentage labels, and bars with numeric labels.
+- Findings: Requires TAChartLazarusPkg with TAGraph/TASeries units; axes, legend and title can be declared in LFM, while series data updates via Clear/Add.
+
+### 07 File browsing and live filter controls
+
+- Folder: `demos/07_FileFilterEx`; project entry: `LCLAdv_07_FileFilter.lpr`; executable: `bin/LCLAdv_07_FileFilter.exe`.
+- Controls: TShellTreeView, TShellListView, TFilterComboBox, TListBox, TListFilterEdit, TTreeFilterEdit, TListViewFilterEdit
+- What it shows: Demonstrates shell tree and file list synchronization, filter mask switching, and live filtering with three LazControls FilterEdit controls.
+- Findings: TFileListBox construction raised OS Code 6 locally, so a manually filled TListBox replaces it; the sample folder resolves relative to the executable, and showing the runtime path is expected.
+
+### 08 Core input and display controls
+
+- Folder: `demos/08_BasicsEx`; project entry: `LCLAdv_08_Basics.lpr`; executable: `bin/LCLAdv_08_Basics.exe`.
+- Controls: TEdit, TMaskEdit, TComboBox, TCheckBox, TRadioButton, TProgressBar, TTrackBar, TStringGrid, TColorDialog, TFontDialog, TOpenDialog, TImage
+- What it shows: One page exercises text, masks, combos, checkboxes, radio buttons, progress and dialogs; a second page shows canvas drawing and image display.
+- Findings: TComboBox uses Items.Strings and ItemIndex; TStringGrid suits a read-only parameter table; multi-line TLabel and TImage need AutoSize=False.
+
+### 09 SynEdit syntax highlighting and read-only pane
+
+- Folder: `demos/09_SynEditEx`; project entry: `LCLAdv_09_SynEdit.lpr`; executable: `bin/LCLAdv_09_SynEdit.exe`.
+- Controls: TSynEdit, TSynPythonSyn, TSynXMLSyn, TSynGutterLineNumber, TSynGutterMarks
+- What it shows: Two side-by-side SynEdit controls: editable Python with line/character stats and a read-only XML pane, exercising highlighters and lifecycle events.
+- Findings: Uses the SynEdit package with TSynPythonSyn/TSynXMLSyn; TSynPasSyn.Create raised OS Code 6 locally, while Python/XML highlighters work; ReadOnly=True works.
+
+### 10 Menus, action list and status synchronization
+
+- Folder: `demos/10_MenuActionsEx`; project entry: `LCLAdv_10_MenuActions.lpr`; executable: `bin/LCLAdv_10_MenuActions.exe`.
+- Controls: TMainMenu, TMenuItem, TActionList, TAction, TToolBar, TSynEdit, TStatusBar
+- What it shows: Uses TActionList to drive the main menu and toolbar: new, open, save and show-log actions share enabled state and history.
+- Findings: TAction.Execute updates every subscribed menu item and button; Caption/Hint/Enabled changes apply globally; the log pane shows action dispatch order.
+
+### 11 ListView view modes and TreeView navigation
+
+- Folder: `demos/11_ListViewTreeEx`; project entry: `LCLAdv_11_ListViewTree.lpr`; executable: `bin/LCLAdv_11_ListViewTree.exe`.
+- Controls: TListView (vsReport / vsList / vsIcon / vsSmallIcon), TTreeView, TImageList, TSplitter
+- What it shows: A document manager switches among report, checklist and large-icon views while keeping the tree and selection synchronized.
+- Findings: LCL adjusts columns and icon spacing when ViewStyle changes; vsIcon needs a large ImageList; checked state survives view switches.
+
+### 12 SynEdit search, bookmarks and read-only decorations
+
+- Folder: `demos/12_SynEditAdvEx`; project entry: `LCLAdv_12_SynEditAdv.lpr`; executable: `bin/LCLAdv_12_SynEditAdv.exe`.
+- Controls: TSynEdit, TSynSearchEngine, TSynBookmarks, TSynGutterLineNumber
+- What it shows: Exercises case-insensitive search, replace-all, bookmark toggling and jumping, plus search highlights on 12 lines of Python.
+- Findings: Configure SearchEngine.Options before searching; TSynBookmarks manages bookmark toggles and jumps; refresh stats after replacement.
+
+### 13 ListBox and ListView custom-drawn task panel
+
+- Folder: `demos/13_CustomDrawEx`; project entry: `LCLAdv_13_CustomDraw.lpr`; executable: `bin/LCLAdv_13_CustomDraw.exe`.
+- Controls: TListBox (lbOwnerDrawFixed), TListView (vsReport + OnCustomDrawItem / OnCustomDrawSubItem), TPaintBox, TTimer
+- What it shows: Custom-drawn task list and metric cards: ListBox paints priority bars and progress, while ListView subitems draw status chips.
+- Findings: FillRect the background before custom painting; set DefaultDraw=False in OnCustomDrawSubItem to draw text yourself; refresh with Invalidate.
+
+### 14 AnchorDocking multi-pane workspace
+
+- Folder: `demos/14_AnchorDockEx`; project entry: `LCLAdv_14_AnchorDock.lpr`; executable: `bin/LCLAdv_14_AnchorDock.exe`.
+- Controls: TAnchorDockPanel, TAnchorDockPage, four form units (main, tree, properties, editor)
+- What it shows: An IDE-like three-pane docking layout: tree, property inspector and code editor can take focus, with the active pane shown in the status bar.
+- Findings: Requires the AnchorDocking package; each dock page lives in its own .lfm/.pas form; pane focus events synchronize status bar and toolbar.
+
+### 15 ListBox and TreeView drag-drop reorder plus real mouse drag
+
+- Folder: `demos/15_DragDropEx`; project entry: `LCLAdv_15_DragDrop.lpr`; executable: `bin/LCLAdv_15_DragDrop.exe`.
+- Controls: TListBox, TTreeView, TDragObject, BeginDrag, OnDragOver, OnDragDrop, MouseDown/MouseMove/MouseUp
+- What it shows: Three drag-drop cases: reorder todo items, move todo to done, and reparent tree nodes; supports scripted states and real mouse dragging.
+- Findings: OnDragOver must set Accept; after reparenting update Node.Data and the log; real dragging works best by calling BeginDrag(False) from MouseMove.
+
+### 16 TListView owner-data virtual list with 50,000 rows
+
+- Folder: `demos/16_VirtualListEx`; project entry: `LCLAdv_16_VirtualList.lpr`; executable: `bin/LCLAdv_16_VirtualList.exe`.
+- Controls: TListView (OwnerData=True), OnData, OnDataFind, OnDataStateChange, TStatusBar
+- What it shows: OwnerData mode holds 50,000 alert rows, fetching only visible items and supporting severity filtering, index jump and reverse order.
+- Findings: Do not call Items.Add with OwnerData=True; OnData maps Item.Index to the data source; use BeginUpdate/EndUpdate and keep TopItem visible after jumping.
+
+### 17 SynEdit code folding
+
+- Folder: `demos/17_SynEditFoldEx`; project entry: `LCLAdv_17_SynEditFold.lpr`; executable: `bin/LCLAdv_17_SynEditFold.exe`.
+- Controls: TSynEdit, TSynGutterCodeFolding, TSynJavaScriptSyn, CodeFold API
+- What it shows: JavaScript source exercises folding gutter expand/collapse, FoldAll, single-line folding, line jumps and FoldState readout.
+- Findings: CodeFoldAction line indexing showed an off-by-one effect locally; verify the collapsed start line visually; folding gutter requires TSynGutterCodeFolding.
+
+### 18 SynEdit dual-pane multi-highlighter and independent folding
+
+- Folder: `demos/18_SynEditMultiEx`; project entry: `LCLAdv_18_SynEditMulti.lpr`; executable: `bin/LCLAdv_18_SynEditMulti.exe`.
+- Controls: Two TSynMemo controls, TSynLFMSyn, TSynDiffSyn, TSplitter, independent TSynGutterCodeFolding
+- What it shows: Left pane shows an LFM form definition, right pane a unified diff: two highlighters with independent folding containers in one form.
+- Findings: TSplitter has no Behavior property in LCL 4.8; each TSynMemo needs its own highlighter and folding gutter to avoid shared fold state.
+
+### 19 TreeView advanced custom draw: progress bars, status chips and custom arrows
+
+- Folder: `demos/19_TreeCustomDrawEx`; project entry: `LCLAdv_19_TreeCustomDraw.lpr`; executable: `bin/LCLAdv_19_TreeCustomDraw.exe`.
+- Controls: TTreeView (OnAdvancedCustomDrawItem / OnCustomDrawArrow), TTreeNode.DisplayRect, TStatusBar
+- What it shows: Delivery plan tree: overlays progress bars and four-color status chips in cdPostPaint, and replaces default expand arrows with OnCustomDrawArrow.
+- Findings: OnCustomDrawItem only fires cdPrePaint, so overlay drawing belongs in OnAdvancedCustomDrawItem at cdPostPaint; avoid naming locals Canvas; TTreeView has no RowHeight; Graphics lacks RGB, so provide a helper.
