@@ -203,3 +203,9 @@ project LCLAdv_28_ToolFlow begin
   unit = 'demos\28_ToolFlowCanvasEx\Unit1.pas';
   intdir = '..\..\Temp\dcu\28_ToolFlowCanvasEx';
 end;
+
+project LCLAdv_29_CommandPalette begin
+  source = 'demos\29_CommandPaletteEx\LCLAdv_29_CommandPalette.lpr';
+  unit = 'demos\29_CommandPaletteEx\Unit1.pas';
+  intdir = '..\..\Temp\dcu\29_CommandPaletteEx';
+end;

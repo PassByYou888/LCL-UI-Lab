@@ -1,0 +1,642 @@
+object Form1: TForm1
+  Left = 4
+  Top = 4
+  Width = 1280
+  Height = 800
+  Caption = 'LCL 高级控件实验 29 - 命令面板与通知中心（Ctrl+K / 模糊搜索 / 通知队列）'
+  ClientHeight = 800
+  ClientWidth = 1280
+  Color = 15790320
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1080
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  KeyPreview = True
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnResize = FormResize
+  OnShow = FormShow
+  LCLVersion = '4.8.0.0'
+  object PanelHeader: TPanel
+    Left = 0
+    Height = 68
+    Top = 0
+    Width = 1280
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 1118481
+    ParentBackground = False
+    TabOrder = 0
+    object LabelBrand: TLabel
+      Left = 20
+      Height = 32
+      Top = 7
+      Width = 620
+      AutoSize = False
+      Caption = '命令面板与快捷操作中心'
+      Font.Height = -23
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object LabelBrandSub: TLabel
+      Left = 22
+      Height = 20
+      Top = 42
+      Width = 820
+      AutoSize = False
+      Caption = 'Ctrl+K 模糊搜索 · 键盘导航 · 最近命令 · 通知队列 · 29 个可执行命令模板'
+      Font.Height = -14
+      Font.Name = 'Microsoft YaHei'
+      ParentColor = False
+      ParentFont = False
+    end
+    object PanelHotkey: TPanel
+      Left = 1080
+      Height = 34
+      Top = 17
+      Width = 180
+      Anchors = [akTop, akRight]
+      BevelOuter = bvNone
+      Caption = 'Ctrl + K  唤出命令面板'
+      Color = 12749718
+      Alignment = taCenter
+      Font.Height = -14
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentBackground = False
+      ParentFont = False
+      TabOrder = 0
+    end
+  end
+  object PanelToolbar: TPanel
+    Left = 0
+    Height = 52
+    Top = 68
+    Width = 1280
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    object BtnOpenPalette: TButton
+      Left = 14
+      Height = 36
+      Top = 8
+      Width = 206
+      Caption = '⌘ 打开命令面板  Ctrl+K'
+      Font.Height = -14
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 0
+      OnClick = BtnOpenPaletteClick
+    end
+    object BtnToastDemo: TButton
+      Left = 230
+      Height = 36
+      Top = 8
+      Width = 168
+      Caption = '◉ 通知队列演示'
+      Font.Height = -14
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = BtnToastDemoClick
+    end
+    object LabelFilter: TLabel
+      Left = 422
+      Height = 20
+      Top = 17
+      Width = 64
+      Caption = '分类筛选'
+      Font.Height = -14
+      Font.Name = 'Microsoft YaHei'
+      ParentColor = False
+      ParentFont = False
+    end
+    object ComboBoxCategory: TComboBox
+      Left = 492
+      Height = 30
+      Top = 11
+      Width = 160
+      Style = csDropDownList
+      Font.Height = -14
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 2
+      OnChange = ComboBoxCategoryChange
+    end
+    object BtnReset: TButton
+      Left = 668
+      Height = 36
+      Top = 8
+      Width = 100
+      Caption = '重置工作区'
+      Font.Height = -14
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 3
+      OnClick = BtnResetClick
+    end
+    object LabelToolbarHint: TLabel
+      Left = 790
+      Height = 20
+      Top = 17
+      Width = 430
+      Anchors = [akTop, akLeft, akRight]
+      Caption = '试试按 Ctrl+K，或在下方速查表双击任意命令'
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 8421504
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 772
+    Width = 1280
+    SimplePanel = False
+    Panels = <
+      item
+        Width = 520
+      end
+      item
+        Width = 300
+      end
+      item
+        Width = 180
+      end>
+  end
+  object PanelBody: TPanel
+    Left = 0
+    Height = 652
+    Top = 120
+    Width = 1280
+    Align = alClient
+    BevelOuter = bvNone
+    Color = 15790320
+    ParentBackground = False
+    TabOrder = 2
+    object PanelLeft: TPanel
+      Left = 0
+      Height = 652
+      Top = 0
+      Width = 300
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 0
+      object PanelStats: TPanel
+        Left = 14
+        Height = 148
+        Top = 14
+        Width = 272
+        BevelOuter = bvNone
+        Color = 15788800
+        ParentBackground = False
+        TabOrder = 0
+        object LabelStatsTitle: TLabel
+          Left = 14
+          Height = 22
+          Top = 9
+          Width = 180
+          Caption = '工作台概览'
+          Font.Height = -15
+          Font.Name = 'Microsoft YaHei'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object LabelStatRunCap: TLabel
+          Left = 14
+          Height = 18
+          Top = 40
+          Width = 76
+          Caption = '今日执行'
+          Font.Height = -12
+          Font.Name = 'Microsoft YaHei'
+          ParentColor = False
+          ParentFont = False
+        end
+        object LabelStatRunVal: TLabel
+          Left = 14
+          Height = 34
+          Top = 58
+          Width = 76
+          Caption = '12'
+          Font.Height = -28
+          Font.Name = 'Microsoft YaHei'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object LabelStatCmdCap: TLabel
+          Left = 98
+          Height = 18
+          Top = 40
+          Width = 76
+          Caption = '可用命令'
+          Font.Height = -12
+          Font.Name = 'Microsoft YaHei'
+          ParentColor = False
+          ParentFont = False
+        end
+        object LabelStatCmdVal: TLabel
+          Left = 98
+          Height = 34
+          Top = 58
+          Width = 76
+          Caption = '29'
+          Font.Height = -28
+          Font.Name = 'Microsoft YaHei'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object LabelStatRecentCap: TLabel
+          Left = 178
+          Height = 18
+          Top = 40
+          Width = 76
+          Caption = '最近命令'
+          Font.Height = -12
+          Font.Name = 'Microsoft YaHei'
+          ParentColor = False
+          ParentFont = False
+        end
+        object LabelStatRecentVal: TLabel
+          Left = 178
+          Height = 34
+          Top = 58
+          Width = 76
+          Caption = '4'
+          Font.Height = -28
+          Font.Name = 'Microsoft YaHei'
+          Font.Style = [fsBold]
+          ParentColor = False
+          ParentFont = False
+        end
+        object LabelStatsFoot: TLabel
+          Left = 14
+          Height = 20
+          Top = 112
+          Width = 248
+          AutoSize = False
+          Caption = '最近一次：发布到站点 · 2 分钟前'
+          Font.Height = -12
+          Font.Name = 'Microsoft YaHei'
+          ParentColor = False
+          ParentFont = False
+        end
+      end
+      object LabelRecentTitle: TLabel
+        Left = 14
+        Height = 24
+        Top = 178
+        Width = 200
+        Caption = '最近执行'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object ListViewRecent: TListView
+        Left = 14
+        Height = 184
+        Top = 206
+        Width = 272
+        Columns = <
+          item
+            Caption = '命令'
+            Width = 178
+          end
+          item
+            Caption = '时间'
+            Width = 70
+          end>
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        GridLines = False
+        ReadOnly = True
+        RowSelect = True
+        ShowColumnHeaders = True
+        ViewStyle = vsReport
+        OnDblClick = ListViewRecentDblClick
+        ParentFont = False
+        TabOrder = 1
+      end
+      object LabelQuickTitle: TLabel
+        Left = 14
+        Height = 24
+        Top = 406
+        Width = 200
+        Caption = '快捷操作'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object BtnQuickRun: TButton
+        Left = 14
+        Height = 38
+        Top = 434
+        Width = 272
+        Caption = '▶  运行工作流  (F5)'
+        Font.Height = -14
+        Font.Name = 'Microsoft YaHei'
+        ParentFont = False
+        TabOrder = 2
+        OnClick = BtnQuickRunClick
+      end
+      object BtnQuickBuild: TButton
+        Left = 14
+        Height = 38
+        Top = 478
+        Width = 272
+        Caption = '▣  构建发布包  (Ctrl+Shift+B)'
+        Font.Height = -14
+        Font.Name = 'Microsoft YaHei'
+        ParentFont = False
+        TabOrder = 3
+        OnClick = BtnQuickBuildClick
+      end
+      object BtnQuickPublish: TButton
+        Left = 14
+        Height = 38
+        Top = 522
+        Width = 272
+        Caption = '↗  发布到站点  (Ctrl+Shift+P)'
+        Font.Height = -14
+        Font.Name = 'Microsoft YaHei'
+        ParentFont = False
+        TabOrder = 4
+        OnClick = BtnQuickPublishClick
+      end
+      object LabelLeftFoot: TLabel
+        Left = 14
+        Height = 42
+        Top = 582
+        Width = 272
+        AutoSize = False
+        Caption = '所有命令均可从命令面板或速查表触发，最近执行会自动置顶，通知以队列方式依次展示。'
+        Font.Height = -12
+        Font.Name = 'Microsoft YaHei'
+        Font.Color = 8421504
+        ParentColor = False
+        ParentFont = False
+        WordWrap = True
+      end
+    end
+    object PanelCenter: TPanel
+      Left = 300
+      Height = 652
+      Top = 0
+      Width = 980
+      Align = alClient
+      BevelOuter = bvNone
+      Color = 15790320
+      ParentBackground = False
+      TabOrder = 1
+      object LabelSheetTitle: TLabel
+        Left = 18
+        Height = 28
+        Top = 12
+        Width = 260
+        Caption = '命令速查表'
+        Font.Height = -18
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object LabelSheetSub: TLabel
+        Left = 18
+        Height = 20
+        Top = 44
+        Width = 760
+        Caption = '双击任意行立即执行 · 共 29 条命令 · 支持分类筛选与命令面板模糊搜索'
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Color = 8421504
+        ParentColor = False
+        ParentFont = False
+      end
+      object ListViewCheat: TListView
+        Left = 16
+        Height = 560
+        Top = 72
+        Width = 944
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        Columns = <
+          item
+            Caption = '快捷键'
+            Width = 130
+          end
+          item
+            Caption = '命令'
+            Width = 300
+          end
+          item
+            Caption = '分类'
+            Width = 130
+          end
+          item
+            Caption = '说明'
+            Width = 360
+          end>
+        Font.Height = -14
+        Font.Name = 'Microsoft YaHei'
+        GridLines = True
+        HideSelection = False
+        ReadOnly = True
+        RowSelect = True
+        ShowColumnHeaders = True
+        ViewStyle = vsReport
+        OnDblClick = ListViewCheatDblClick
+        OnSelectItem = ListViewCheatSelectItem
+        ParentFont = False
+        TabOrder = 0
+      end
+    end
+  end
+  object PanelToast: TPanel
+    Left = 900
+    Height = 96
+    Top = 84
+    Width = 360
+    Anchors = [akTop, akRight]
+    BorderStyle = bsSingle
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    Visible = False
+    object PanelToastBar: TPanel
+      Left = 0
+      Width = 6
+      Height = 92
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = 12749718
+      ParentBackground = False
+      TabOrder = 0
+    end
+    object LabelToastTitle: TLabel
+      Left = 20
+      Height = 24
+      Top = 10
+      Width = 326
+      AutoSize = False
+      Caption = '已执行 · 发布到站点'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object LabelToastMsg: TLabel
+      Left = 20
+      Height = 38
+      Top = 36
+      Width = 326
+      AutoSize = False
+      Caption = '工作流已发布到站点，耗时 1.8 秒'
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 8421504
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object ProgressBarToast: TProgressBar
+      Left = 20
+      Height = 6
+      Top = 78
+      Width = 326
+      Max = 100
+      Min = 0
+      Position = 100
+      Smooth = True
+    end
+  end
+  object PanelPalette: TPanel
+    Left = 290
+    Height = 470
+    Top = 112
+    Width = 700
+    BorderStyle = bsSingle
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    Visible = False
+    object PanelPaletteHeader: TPanel
+      Left = 0
+      Height = 58
+      Top = 0
+      Width = 696
+      Align = alTop
+      BevelOuter = bvNone
+      Color = 1118481
+      ParentBackground = False
+      TabOrder = 0
+      object LabelPaletteTitle: TLabel
+        Left = 18
+        Height = 28
+        Top = 12
+        Width = 220
+        Caption = '命令面板'
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object LabelPaletteKeys: TLabel
+        Left = 360
+        Height = 20
+        Top = 20
+        Width = 320
+        Caption = '↑↓ 选择  ·  Enter 执行  ·  Esc 关闭'
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+    object EditPaletteSearch: TEdit
+      Left = 18
+      Height = 44
+      Top = 72
+      Width = 660
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei'
+      ParentFont = False
+      TabOrder = 1
+      TextHint = '输入命令、分类或快捷键…'
+      OnChange = EditPaletteSearchChange
+      OnKeyDown = EditPaletteSearchKeyDown
+    end
+    object LabelPaletteCount: TLabel
+      Left = 20
+      Height = 20
+      Top = 124
+      Width = 560
+      Caption = '共 29 条命令 · 最近命令优先'
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 8421504
+      ParentColor = False
+      ParentFont = False
+    end
+    object ListBoxPalette: TListBox
+      Left = 12
+      Height = 280
+      Top = 146
+      Width = 672
+      BorderStyle = bsNone
+      Font.Height = -14
+      Font.Name = 'Microsoft YaHei'
+      IntegralHeight = False
+      ItemHeight = 46
+      Style = lbOwnerDrawFixed
+      OnDblClick = ListBoxPaletteDblClick
+      OnDrawItem = ListBoxPaletteDrawItem
+      ParentFont = False
+      TabOrder = 2
+    end
+    object LabelPaletteFooter: TLabel
+      Left = 0
+      Height = 34
+      Top = 432
+      Width = 696
+      Align = alBottom
+      Alignment = taCenter
+      Caption = 'Enter 执行 · Esc 关闭 · 支持标题 / 分类 / 快捷键 / 关键词 / 中文首字匹配'
+      Color = 16448250
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei'
+      Font.Color = 8421504
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object Timer1: TTimer
+    Interval = 160
+    OnTimer = Timer1Timer
+    Left = 640
+    Top = 424
+  end
+  object TimerToast: TTimer
+    Enabled = False
+    Interval = 100
+    OnTimer = TimerToastTimer
+    Left = 716
+    Top = 424
+  end
+end
