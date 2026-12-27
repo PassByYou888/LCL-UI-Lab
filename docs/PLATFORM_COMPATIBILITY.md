@@ -13,5 +13,5 @@
 
 - Linux / macOS / FreeBSD：本实验室使用 LCL 原生控件，但部分实验依赖 Windows 风格的 Shell 控件与本地文件对话框行为；未在非 Windows 平台编译与运行，不宣称跨平台已验证。
 - Delphi：源码使用 `{$mode objfpc}` 与 Lazarus 专用包（如 `Laz.VirtualTrees`、LazControls），不面向 Delphi 编译。
-- 高 DPI 缩放（125% / 150%）、多显示器与不同桌面主题：96 DPI 已完成抽样验证，缩放与多显示器视觉回归仍待专项复验。
+- 高 DPI 缩放（125% / 150%）：已用 `WM_DPICHANGED` 探针验证 5 个代表性窗体的布局缩放路径（96 DPI 宿主；125% 适配 1080p，150% 字体清晰但 1280x800 固定大窗体因缩放后的最小约束超过 1080p 工作区）；物理高 DPI 显示器实机与多显示器移动窗口回归仍待专项复验。
 

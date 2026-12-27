@@ -88,7 +88,7 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 - `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=30 buildfailed=0`, exit code 0.
 - UI compliance: all 30 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
 - Screenshots: 122 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
-- DPI / fonts: projects now use PM_V2 and ClearType, validated by a sampled 96 DPI build-and-run pass (see `docs/validation/20261228-lcl-font-dpi-fix/`); visual regression at 125%/150% scaling and on multi-monitor setups still needs a follow-up check. Linux / macOS / Delphi are not verified; see `docs/PLATFORM_COMPATIBILITY.md`.
+- DPI / fonts: projects now use PM_V2 and ClearType, validated by a sampled 96 DPI build-and-run pass plus a 125%/150% layout-scaling probe (see `docs/validation/20261228-lcl-font-dpi-fix/`); at 125% layouts fit a 1080p desktop, while at 150% text stays crisp but several 1280x800 forms with large scaled minimum constraints exceed a 1080p work area and need scroll/adaptive layout. A physical high-DPI display and multi-monitor pass still needs a follow-up check. Linux / macOS / Delphi are not verified; see `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## License
 

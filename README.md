@@ -88,7 +88,7 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 - `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=30 buildfailed=0`，退出码 0。
 - UI 合规：30 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
 - 截图：122 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
-- DPI / 字体：已按 PM_V2 与 ClearType 统一修正工程，并完成 96 DPI 抽样编译实跑（见 `docs/validation/20261228-lcl-font-dpi-fix/`）；125%/150% 缩放桌面与多显示器视觉回归仍待复验。Linux / macOS / Delphi 未验证，详见 `docs/PLATFORM_COMPATIBILITY.md`。
+- DPI / 字体：已按 PM_V2 与 ClearType 统一修正工程，并完成 96 DPI 抽样编译实跑与 125%/150% 布局缩放探针（见 `docs/validation/20261228-lcl-font-dpi-fix/`）；实测 125% 布局适配 1080p，150% 字体仍清晰但 1280x800 固定大窗体受缩放后最小约束影响会超过 1080p 工作区，需滚动/自适应；物理高 DPI 显示器与多显示器回归仍待复验。Linux / macOS / Delphi 未验证，详见 `docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 许可证
 

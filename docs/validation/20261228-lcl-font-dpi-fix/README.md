@@ -18,7 +18,9 @@ This report records a sampled build-and-run validation after applying a Windows 
 | DPI awareness = 2 (`PER_MONITOR_AWARE`, `PM_V2`) | 33 |
 | Main window visually crisp | 32 |
 
-All 33 projects that built reported DPI awareness 2. Thirty-two opened a normal main window with crisp text and controls, with no fuzzy or bitmap-stretched glyphs. The remaining project opened only its own unrelated bitmap warning dialog. Visual behavior at 125% / 150% scaling on physical displays remains worth a follow-up check; the 96 DPI validation target is fully met.
+All 33 projects that built reported DPI awareness 2. Thirty-two opened a normal main window with crisp text and controls, with no fuzzy or bitmap-stretched glyphs. The remaining project opened only its own unrelated bitmap warning dialog. The 96 DPI validation target is fully met.
+
+A follow-up layout-scaling probe at 125% (120 PPI) and 150% (144 PPI) covered five representative forms via the `WM_DPICHANGED` / `AutoAdjustLayout` path; see [`dpi-scaling-layout-validation.md`](dpi-scaling-layout-validation.md). Typography stayed crisp at both scales and the 125% layouts fit a 1080p desktop, while several 1280x800 lab forms with large scaled minimum constraints exceed a 1080p work area at 150% (a screen-fit/layout constraint issue to address separately). A physical high-DPI display pass and multi-monitor move test are still recommended before release.
 
 ## Validation sample (part 1 of 2)
 
