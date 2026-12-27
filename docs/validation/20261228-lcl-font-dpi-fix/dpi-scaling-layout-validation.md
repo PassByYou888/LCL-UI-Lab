@@ -60,3 +60,27 @@ This is not a defect count: whether a form actually overflows depends on runtime
 ### TransferQueue at 150% (1920x1140, exceeds 1080p work area)
 
 ![TransferQueue 150%](screenshots/dpi_scaling/lab41_transfer_150.png)
+## Work-area fit pilot (2026-12-28 follow-up)
+
+Two forms were updated as a targeted pilot for the 150% overflow finding:
+
+- **Helper:** a persistent `Application.OnIdle` check compares the form size with `Screen.WorkAreaWidth` / `Screen.WorkAreaHeight`. If the form exceeds the work area, it clears any scaled `Constraints.MinWidth` / `MinHeight` larger than the work area, enables `AutoScroll`, then clamps the window to the work area.
+- **Forms:** `40_PrintStudioEx` and `46_IconAssetBrowser` (`.lfm` minimum height 760 -> 600 design px; main program adds the helper; both rebuilt with `lazbuild --build-all`).
+- **Result at simulated 150%:** both settle at a 1903x1032 client area inside the 1920x1032 work area. Top view is readable; after scrolling to the bottom, the lower-right hint/status bar (40) and the fifth tile row/status bar (46) are fully reachable with crisp text.
+- **Caution:** `31_DocTabsEx` and `41_TransferQueueEx` have bottom-anchored sidebar labels; height clamping makes those labels move up and overlap nearby content. Form `AutoScroll` alone does not fix anchor collisions, so those two forms were restored and need per-form layout changes. Do not apply this helper blindly to every fixed form.
+
+### PrintStudio at 150% (top, 1903x1032)
+
+![PrintStudio 150% top](screenshots/dpi_scaling/lab40_print_150_top.png)
+
+### PrintStudio at 150% (scrolled bottom)
+
+![PrintStudio 150% bottom](screenshots/dpi_scaling/lab40_print_150_bottom.png)
+
+### IconAssetBrowser at 150% (top, 1903x1032)
+
+![IconAssetBrowser 150% top](screenshots/dpi_scaling/lab46_icons_150_top.png)
+
+### IconAssetBrowser at 150% (scrolled bottom)
+
+![IconAssetBrowser 150% bottom](screenshots/dpi_scaling/lab46_icons_150_bottom.png)
