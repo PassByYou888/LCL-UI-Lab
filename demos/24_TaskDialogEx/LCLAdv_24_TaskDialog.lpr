@@ -4,10 +4,11 @@ program LCLAdv_24_TaskDialog;
 
 uses
   Interfaces, Forms, Unit1;
-
-{$R 'LCLAdv_24_TaskDialog.res'}
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'LCL Advanced Controls Lab 24 - TTaskDialog';
   Application.CreateForm(TForm1, Form1);

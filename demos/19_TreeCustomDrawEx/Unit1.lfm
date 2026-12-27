@@ -8,6 +8,7 @@ object Form1: TForm1
   ClientWidth = 1180
   Color = clBtnFace
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Position = poScreenCenter
   Visible = True
@@ -31,6 +32,7 @@ object Form1: TForm1
       Height = 32
       Caption = 'TTreeView 高级自绘：进度条 / 状态徽章 / 自定义箭头'
       Font.Height = -21
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -79,6 +81,7 @@ object Form1: TForm1
       Height = 20
       Caption = '运行日志'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -90,6 +93,7 @@ object Form1: TForm1
       Height = 112
       Anchors = [akLeft, akTop, akRight, akBottom]
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       ParentFont = False
       ReadOnly = True
@@ -121,6 +125,7 @@ object Form1: TForm1
     Align = alClient
     Color = clWhite
     Font.Height = -19
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Microsoft YaHei UI'
     HideSelection = False
     Indent = 30

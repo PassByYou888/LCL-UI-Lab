@@ -8,6 +8,7 @@ object Form1: TForm1
   ClientWidth = 1080
   Color = clBtnFace
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   OnCreate = FormCreate
   OnShow = FormShow
   Position = poScreenCenter
@@ -47,6 +48,7 @@ object Form1: TForm1
         Width = 640
         Caption = 'TFlowPanel：子控件按顺序流动排列，宽度变化时自动换行'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -158,6 +160,7 @@ object Form1: TForm1
         Width = 1024
         Caption = 'TDividerBevel — LazControls 包提供的标题分割线'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -169,6 +172,7 @@ object Form1: TForm1
         AutoSize = False
         Caption = '本页验证 TPageControl 的页面切换事件与 TFlowPanel 的自动布局。'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         WordWrap = True
       end
@@ -205,6 +209,7 @@ object Form1: TForm1
             Width = 500
             Caption = 'Notebook 第 1 页：概览'
             Font.Height = -20
+            Font.Quality = fqCleartypeNatural
             Font.Style = [fsBold]
             ParentFont = False
           end
@@ -228,6 +233,7 @@ object Form1: TForm1
             Width = 500
             Caption = 'Notebook 第 2 页：参数'
             Font.Height = -20
+            Font.Quality = fqCleartypeNatural
             Font.Style = [fsBold]
             ParentFont = False
           end
@@ -251,6 +257,7 @@ object Form1: TForm1
             Width = 500
             Caption = 'Notebook 第 3 页：日志'
             Font.Height = -20
+            Font.Quality = fqCleartypeNatural
             Font.Style = [fsBold]
             ParentFont = False
           end
@@ -295,6 +302,7 @@ object Form1: TForm1
             Width = 480
             Caption = 'TScrollBox：内容高于视口时自动出现滚动条'
             Font.Height = -18
+            Font.Quality = fqCleartypeNatural
             Font.Style = [fsBold]
             ParentFont = False
           end
@@ -450,6 +458,7 @@ object Form1: TForm1
             AutoSize = False
             Caption = '拖动左侧分隔条可以调整 ScrollBox 与右侧面板的宽度。'
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             ParentFont = False
             WordWrap = True
           end

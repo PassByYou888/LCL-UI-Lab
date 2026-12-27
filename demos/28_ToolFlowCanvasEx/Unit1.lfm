@@ -10,6 +10,7 @@ object Form1: TForm1
   Constraints.MinHeight = 720
   Constraints.MinWidth = 1180
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei'
   KeyPreview = True
   OnCreate = FormCreate
@@ -35,6 +36,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = '工具流工作台 · 节点画布与运行监视'
       Font.Height = -22
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       ParentColor = False
@@ -48,6 +50,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = '工具面板拖放 · 节点画布缩放/平移/框选 · 参数检查器 · 执行状态与进度联动'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentColor = False
       ParentFont = False
@@ -144,6 +147,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = '91%'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       ParentFont = False
@@ -166,6 +170,7 @@ object Form1: TForm1
       Caption = '工作流：内容生产自动化 · 双击工具快速添加 · Ctrl+Z 撤销'
       Font.Color = 9139300
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
     end
@@ -213,6 +218,7 @@ object Form1: TForm1
         AutoSize = False
         Caption = '工具面板'
         Font.Height = -18
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         ParentFont = False
@@ -226,6 +232,7 @@ object Form1: TForm1
         Caption = '13 个工具'
         Font.Color = 9139300
         Font.Height = -14
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         ParentFont = False
       end
@@ -264,6 +271,7 @@ object Form1: TForm1
         Caption = '拖到画布放置 · 双击快速添加'
         Font.Color = 9139300
         Font.Height = -14
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         ParentFont = False
       end
@@ -295,6 +303,7 @@ object Form1: TForm1
         AutoSize = False
         Caption = '参数检查器'
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         ParentFont = False
@@ -308,6 +317,7 @@ object Form1: TForm1
         Caption = '未选择节点'
         Font.Color = 9139300
         Font.Height = -14
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         ParentFont = False
       end
@@ -338,6 +348,7 @@ object Form1: TForm1
         AutoSize = False
         Caption = '运行监视'
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         ParentFont = False
@@ -351,6 +362,7 @@ object Form1: TForm1
         Caption = '○ 空闲 · 0 / 7 步'
         Font.Color = 9139300
         Font.Height = -14
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         ParentFont = False
       end
@@ -387,6 +399,7 @@ object Form1: TForm1
             Width = 54
           end>
         Font.Height = -14
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         GridLines = True
         ReadOnly = True
@@ -404,6 +417,7 @@ object Form1: TForm1
         Anchors = [akTop, akLeft, akRight, akBottom]
         Color = clWhite
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Consolas'
         ParentFont = False
         ReadOnly = True

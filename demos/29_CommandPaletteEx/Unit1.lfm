@@ -10,6 +10,7 @@ object Form1: TForm1
   Constraints.MinHeight = 700
   Constraints.MinWidth = 1080
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei'
   KeyPreview = True
   OnCreate = FormCreate
@@ -36,6 +37,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = '命令面板与快捷操作中心'
       Font.Height = -23
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       ParentColor = False
@@ -49,6 +51,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = 'Ctrl+K 模糊搜索 · 键盘导航 · 最近命令 · 通知队列 · 29 个可执行命令模板'
       Font.Height = -14
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentColor = False
       ParentFont = False
@@ -64,6 +67,7 @@ object Form1: TForm1
       Color = 12749718
       Alignment = taCenter
       Font.Height = -14
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       ParentBackground = False
@@ -88,6 +92,7 @@ object Form1: TForm1
       Width = 206
       Caption = '⌘ 打开命令面板  Ctrl+K'
       Font.Height = -14
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 0
@@ -100,6 +105,7 @@ object Form1: TForm1
       Width = 168
       Caption = '◉ 通知队列演示'
       Font.Height = -14
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 1
@@ -112,6 +118,7 @@ object Form1: TForm1
       Width = 64
       Caption = '分类筛选'
       Font.Height = -14
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentColor = False
       ParentFont = False
@@ -123,6 +130,7 @@ object Form1: TForm1
       Width = 160
       Style = csDropDownList
       Font.Height = -14
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 2
@@ -135,6 +143,7 @@ object Form1: TForm1
       Width = 100
       Caption = '重置工作区'
       Font.Height = -14
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 3
@@ -148,6 +157,7 @@ object Form1: TForm1
       Anchors = [akTop, akLeft, akRight]
       Caption = '试试按 Ctrl+K，或在下方速查表双击任意命令'
       Font.Height = -13
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 8421504
       ParentColor = False
@@ -207,6 +217,7 @@ object Form1: TForm1
           Width = 180
           Caption = '工作台概览'
           Font.Height = -15
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei'
           Font.Style = [fsBold]
           ParentColor = False
@@ -219,6 +230,7 @@ object Form1: TForm1
           Width = 76
           Caption = '今日执行'
           Font.Height = -12
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei'
           ParentColor = False
           ParentFont = False
@@ -230,6 +242,7 @@ object Form1: TForm1
           Width = 76
           Caption = '12'
           Font.Height = -28
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei'
           Font.Style = [fsBold]
           ParentColor = False
@@ -242,6 +255,7 @@ object Form1: TForm1
           Width = 76
           Caption = '可用命令'
           Font.Height = -12
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei'
           ParentColor = False
           ParentFont = False
@@ -253,6 +267,7 @@ object Form1: TForm1
           Width = 76
           Caption = '29'
           Font.Height = -28
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei'
           Font.Style = [fsBold]
           ParentColor = False
@@ -265,6 +280,7 @@ object Form1: TForm1
           Width = 76
           Caption = '最近命令'
           Font.Height = -12
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei'
           ParentColor = False
           ParentFont = False
@@ -276,6 +292,7 @@ object Form1: TForm1
           Width = 76
           Caption = '4'
           Font.Height = -28
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei'
           Font.Style = [fsBold]
           ParentColor = False
@@ -289,6 +306,7 @@ object Form1: TForm1
           AutoSize = False
           Caption = '最近一次：发布到站点 · 2 分钟前'
           Font.Height = -12
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei'
           ParentColor = False
           ParentFont = False
@@ -301,6 +319,7 @@ object Form1: TForm1
         Width = 200
         Caption = '最近执行'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         ParentColor = False
@@ -321,6 +340,7 @@ object Form1: TForm1
             Width = 70
           end>
         Font.Height = -13
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         GridLines = False
         ReadOnly = True
@@ -338,6 +358,7 @@ object Form1: TForm1
         Width = 200
         Caption = '快捷操作'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         ParentColor = False
@@ -350,6 +371,7 @@ object Form1: TForm1
         Width = 272
         Caption = '▶  运行工作流  (F5)'
         Font.Height = -14
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         ParentFont = False
         TabOrder = 2
@@ -362,6 +384,7 @@ object Form1: TForm1
         Width = 272
         Caption = '▣  构建发布包  (Ctrl+Shift+B)'
         Font.Height = -14
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         ParentFont = False
         TabOrder = 3
@@ -374,6 +397,7 @@ object Form1: TForm1
         Width = 272
         Caption = '↗  发布到站点  (Ctrl+Shift+P)'
         Font.Height = -14
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         ParentFont = False
         TabOrder = 4
@@ -387,6 +411,7 @@ object Form1: TForm1
         AutoSize = False
         Caption = '所有命令均可从命令面板或速查表触发，最近执行会自动置顶，通知以队列方式依次展示。'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Color = 8421504
         ParentColor = False
@@ -411,6 +436,7 @@ object Form1: TForm1
         Width = 260
         Caption = '命令速查表'
         Font.Height = -18
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         ParentColor = False
@@ -423,6 +449,7 @@ object Form1: TForm1
         Width = 760
         Caption = '双击任意行立即执行 · 共 29 条命令 · 支持分类筛选与命令面板模糊搜索'
         Font.Height = -13
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Color = 8421504
         ParentColor = False
@@ -452,6 +479,7 @@ object Form1: TForm1
             Width = 360
           end>
         Font.Height = -14
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         GridLines = True
         HideSelection = False
@@ -495,6 +523,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = '已执行 · 发布到站点'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       ParentColor = False
@@ -508,6 +537,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = '工作流已发布到站点，耗时 1.8 秒'
       Font.Height = -13
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 8421504
       ParentColor = False
@@ -552,6 +582,7 @@ object Form1: TForm1
         Width = 220
         Caption = '命令面板'
         Font.Height = -19
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         ParentColor = False
@@ -564,6 +595,7 @@ object Form1: TForm1
         Width = 320
         Caption = '↑↓ 选择  ·  Enter 执行  ·  Esc 关闭'
         Font.Height = -13
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         ParentColor = False
         ParentFont = False
@@ -575,6 +607,7 @@ object Form1: TForm1
       Top = 72
       Width = 660
       Font.Height = -19
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 1
@@ -589,6 +622,7 @@ object Form1: TForm1
       Width = 560
       Caption = '共 29 条命令 · 最近命令优先'
       Font.Height = -12
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 8421504
       ParentColor = False
@@ -601,6 +635,7 @@ object Form1: TForm1
       Width = 672
       BorderStyle = bsNone
       Font.Height = -14
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       IntegralHeight = False
       ItemHeight = 46
@@ -620,6 +655,7 @@ object Form1: TForm1
       Caption = 'Enter 执行 · Esc 关闭 · 支持标题 / 分类 / 快捷键 / 关键词 / 中文首字匹配'
       Color = 16448250
       Font.Height = -12
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 8421504
       ParentColor = False

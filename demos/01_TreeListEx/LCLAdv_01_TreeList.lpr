@@ -4,8 +4,11 @@ program LCLAdv_01_TreeList;
 
 uses
   Interfaces, Forms, Unit1;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'LCL Advanced Controls Lab 01';
   Application.CreateForm(TForm1, Form1);

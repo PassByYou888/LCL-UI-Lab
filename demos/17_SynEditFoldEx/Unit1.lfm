@@ -8,6 +8,7 @@ object Form1: TForm1
   ClientWidth = 1180
   Color = clBtnFace
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei'
   OnCreate = FormCreate
   OnShow = FormShow
@@ -32,6 +33,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = 'TSynMemo + TSynJScriptSyn + TSynGutterCodeFolding 代码折叠实验'
       Font.Height = -21
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       ParentFont = False
@@ -168,6 +170,7 @@ object Form1: TForm1
       Width = 818
       Align = alClient
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       Font.Pitch = fpFixed
       HideSelection = False

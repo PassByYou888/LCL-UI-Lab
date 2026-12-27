@@ -8,6 +8,7 @@ object Form1: TForm1
   ClientWidth = 1120
   Color = clBtnFace
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   OnCreate = FormCreate
   OnShow = FormShow
   Position = poScreenCenter
@@ -125,6 +126,7 @@ object Form1: TForm1
       Width = 496
       Caption = '数值摘要'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
       WordWrap = True
@@ -209,6 +211,7 @@ object Form1: TForm1
       Width = 512
       Caption = '日期摘要'
       Font.Height = -14
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
       WordWrap = True
@@ -273,6 +276,7 @@ object Form1: TForm1
       Width = 230
       Caption = '颜色信息'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
       WordWrap = True
@@ -323,6 +327,7 @@ object Form1: TForm1
       Width = 504
       Caption = '选项摘要'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
       WordWrap = True

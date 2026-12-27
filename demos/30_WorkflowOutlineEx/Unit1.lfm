@@ -10,6 +10,7 @@ object Form1: TForm1
   Constraints.MinHeight = 720
   Constraints.MinWidth = 1100
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei'
   KeyPreview = True
   OnCreate = FormCreate
@@ -35,6 +36,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = '流程大纲与状态编辑器'
       Font.Height = -24
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       ParentColor = False
@@ -48,6 +50,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = 'TreeView 自定义节点类 · 多选 · 就地重命名 · 状态图标 · OwnerDraw 下拉 · 阶段汇总'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 12100500
       ParentColor = False
@@ -64,6 +67,7 @@ object Form1: TForm1
       Color = 16155195
       Alignment = taCenter
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       ParentBackground = False
@@ -88,6 +92,7 @@ object Form1: TForm1
       Width = 138
       Caption = '✎ 重命名  F2'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 0
@@ -100,6 +105,7 @@ object Form1: TForm1
       Width = 132
       Caption = '● 切换状态'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 1
@@ -112,6 +118,7 @@ object Form1: TForm1
       Width = 120
       Caption = '✓ 标记完成'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 2
@@ -124,6 +131,7 @@ object Form1: TForm1
       Width = 100
       Caption = '展开全部'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 3
@@ -136,6 +144,7 @@ object Form1: TForm1
       Width = 100
       Caption = '折叠全部'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 4
@@ -148,6 +157,7 @@ object Form1: TForm1
       Width = 88
       Caption = '重置'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 5
@@ -163,6 +173,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = 'Ctrl / Shift 多选 · 批量修改状态与进度'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 9139300
       ParentColor = False
@@ -195,6 +206,7 @@ object Form1: TForm1
         Width = 60
         Caption = '10'
         Font.Height = -26
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         Font.Color = 2758415
@@ -208,6 +220,7 @@ object Form1: TForm1
         Width = 220
         Caption = '任务节点 · 4 个阶段'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Color = 9139300
         ParentColor = False
@@ -230,6 +243,7 @@ object Form1: TForm1
         Width = 60
         Caption = '2'
         Font.Height = -26
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         Font.Color = 16155195
@@ -243,6 +257,7 @@ object Form1: TForm1
         Width = 220
         Caption = '运行中'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Color = 9139300
         ParentColor = False
@@ -265,6 +280,7 @@ object Form1: TForm1
         Width = 60
         Caption = '2'
         Font.Height = -26
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         Font.Color = 761589
@@ -278,6 +294,7 @@ object Form1: TForm1
         Width = 220
         Caption = '阻塞'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Color = 9139300
         ParentColor = False
@@ -300,6 +317,7 @@ object Form1: TForm1
         Width = 60
         Caption = '1'
         Font.Height = -26
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         Font.Color = 6210850
@@ -313,6 +331,7 @@ object Form1: TForm1
         Width = 220
         Caption = '已完成'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Color = 9139300
         ParentColor = False
@@ -326,6 +345,7 @@ object Form1: TForm1
     Top = 772
     Width = 1280
     Font.Height = -15
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Microsoft YaHei'
     ParentFont = False
     SimplePanel = False
@@ -367,6 +387,7 @@ object Form1: TForm1
         Width = 260
         Caption = '发布流水线大纲'
         Font.Height = -18
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Style = [fsBold]
         Font.Color = 2758415
@@ -383,6 +404,7 @@ object Form1: TForm1
         AutoSize = False
         Caption = '15 个节点 / 10 个任务'
         Font.Height = -15
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei'
         Font.Color = 9139300
         ParentColor = False
@@ -412,6 +434,7 @@ object Form1: TForm1
       ExpandSignSize = 18
       ExpandSignType = tvestArrowFill
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       HotTrack = True
       HotTrackColor = 16706267
@@ -458,6 +481,7 @@ object Form1: TForm1
       Width = 260
       Caption = '节点检查器'
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       Font.Color = 2758415
@@ -472,6 +496,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = '实现实验 30 控件'
       Font.Height = -20
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       Font.Color = 2758415
@@ -487,6 +512,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = '已选 1 项 · 单选'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 9139300
       ParentColor = False
@@ -507,6 +533,7 @@ object Form1: TForm1
       Width = 180
       Caption = '状态（自绘下拉）'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 2758415
       ParentColor = False
@@ -520,6 +547,7 @@ object Form1: TForm1
       ItemHeight = 46
       Style = csOwnerDrawFixed
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 0
@@ -534,6 +562,7 @@ object Form1: TForm1
       Width = 180
       Caption = '完成度'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 2758415
       ParentColor = False
@@ -548,6 +577,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = '42%'
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       Font.Color = 16155195
@@ -568,6 +598,7 @@ object Form1: TForm1
       Width = 180
       Caption = '负责人'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 2758415
       ParentColor = False
@@ -579,6 +610,7 @@ object Form1: TForm1
       Top = 288
       Width = 352
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       TabOrder = 1
@@ -591,6 +623,7 @@ object Form1: TForm1
       Width = 220
       Caption = '状态图例 · 节点左侧图标'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 9139300
       ParentColor = False
@@ -612,6 +645,7 @@ object Form1: TForm1
       Width = 110
       Caption = '待处理'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentColor = False
       ParentFont = False
@@ -632,6 +666,7 @@ object Form1: TForm1
       Width = 110
       Caption = '运行中'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentColor = False
       ParentFont = False
@@ -652,6 +687,7 @@ object Form1: TForm1
       Width = 110
       Caption = '阻塞'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentColor = False
       ParentFont = False
@@ -672,6 +708,7 @@ object Form1: TForm1
       Width = 110
       Caption = '已完成'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentColor = False
       ParentFont = False
@@ -684,6 +721,7 @@ object Form1: TForm1
       BorderStyle = bsNone
       Color = 16579320
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       ParentFont = False
       ReadOnly = True
@@ -698,6 +736,7 @@ object Form1: TForm1
       Width = 352
       Caption = '多选后修改状态，将对所选节点批量生效'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Color = 9139300
       ParentColor = False

@@ -6,6 +6,7 @@ object Form1: TForm1
   ClientWidth = 1120
   Color = clWhite
   Font.Height = -19
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   OnShow = FormShow
   Position = poScreenCenter
@@ -26,6 +27,7 @@ object Form1: TForm1
       Height = 34
       Caption = 'TTaskDialog · 原生任务对话框'
       Font.Height = -25
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
     end
@@ -36,6 +38,7 @@ object Form1: TForm1
       Height = 24
       Caption = '实验 24｜命令链接、验证复选框、单选任务、查询输入、进度条与页脚信息'
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Color = 7303023
       ParentFont = False
     end
@@ -57,6 +60,7 @@ object Form1: TForm1
       Height = 22
       Caption = '选择任务对话框场景'
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
     end
@@ -122,6 +126,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = '提示：每个场景都是模态 Assistant 对话框，关闭后返回 ModalResult；可在右侧日志查看结果与复选/单选状态。'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Color = 8289918
       ParentFont = False
       WordWrap = True
@@ -142,6 +147,7 @@ object Form1: TForm1
       Height = 24
       Caption = '运行日志 / 返回结果'
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
     end
@@ -151,6 +157,7 @@ object Form1: TForm1
       Width = 742
       Height = 545
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       ParentFont = False
       ReadOnly = True

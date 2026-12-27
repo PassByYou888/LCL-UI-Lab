@@ -8,6 +8,7 @@ object Form1: TForm1
   ClientWidth = 1100
   Color = clBtnFace
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   OnCreate = FormCreate
   OnShow = FormShow
   Position = poScreenCenter
@@ -142,6 +143,7 @@ object Form1: TForm1
         Width = 380
         Caption = '当前阈值 60%，进度条同步显示 60%'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end

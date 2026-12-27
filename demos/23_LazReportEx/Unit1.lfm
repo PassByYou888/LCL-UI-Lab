@@ -8,6 +8,7 @@ object Form1: TForm1
   ClientWidth = 1200
   Color = clBtnFace
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei'
   OnCreate = FormCreate
   OnShow = FormShow
@@ -32,6 +33,7 @@ object Form1: TForm1
       AutoSize = False
       Caption = 'LazReport 报表与内嵌预览（实验 23）'
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei'
       Font.Style = [fsBold]
       ParentFont = False

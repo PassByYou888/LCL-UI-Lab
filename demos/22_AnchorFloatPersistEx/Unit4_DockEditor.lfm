@@ -8,6 +8,7 @@ object DockEditorForm: TDockEditorForm
   ClientWidth = 600
   Color = clBtnFace
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Consolas'
   OnCreate = FormCreate
   LCLVersion = '4.8.0.0'
