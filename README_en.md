@@ -38,6 +38,7 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 - `docs/UI_DESIGN.md` — lab method, purpose, click paths and design lessons.
 - `docs/EXPERIMENTS.md` — controls, events, properties and pitfalls for all 30 labs.
 - `docs/PLATFORM_COMPATIBILITY.md` — verified and unverified platform boundaries.
+- `docs/validation/20261228-lcl-font-dpi-fix/` — sampled build-and-run report for the LCL font/DPI fix (43 projects, 33 built, 32 visually reviewed windows) with 32 clean single-window screenshots.
 - `source-data/lab-manifest.json` — structured lab and screenshot metadata.
 - `pmmake.pms` — single build source of truth for all 30 projects.
 - `llms.txt` — compact entry point for large language models.
@@ -87,7 +88,7 @@ Requires Lazarus 4.8 or newer with SynEdit, LazControls, AnchorDocking, DateTime
 - `pmmake pmmake.pms --build --mode=Release --rebuild` prints `builds=30 buildfailed=0`, exit code 0.
 - UI compliance: all 30 labs have real `.lfm` files paired with `.pas`; no pure-code standard-control UI.
 - Screenshots: 122 JPGs from real runtime windows, reviewed one by one; lab 07 resolves its sample folder relative to the executable.
-- Not verified: Linux / macOS / Delphi, high-DPI and multi-monitor regression. See `docs/PLATFORM_COMPATIBILITY.md`.
+- DPI / fonts: projects now use PM_V2 and ClearType, validated by a sampled 96 DPI build-and-run pass (see `docs/validation/20261228-lcl-font-dpi-fix/`); visual regression at 125%/150% scaling and on multi-monitor setups still needs a follow-up check. Linux / macOS / Delphi are not verified; see `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## License
 

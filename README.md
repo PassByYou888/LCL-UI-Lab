@@ -38,6 +38,7 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 - `docs/UI_DESIGN.md` — 实验方法、界面用途、点击路径与设计经验。
 - `docs/EXPERIMENTS.md` — 30 个实验的控件、事件、属性与踩坑清单。
 - `docs/PLATFORM_COMPATIBILITY.md` — 已验证与未验证平台边界。
+- `docs/validation/20261228-lcl-font-dpi-fix/` — LCL 字体与 DPI 修复后的抽样编译实跑报告（43 个工程 / 33 个编译通过 / 32 个窗口目检）及 32 张单窗口截图。
 - `source-data/lab-manifest.json` — 实验与截图说明的结构化清单。
 - `pmmake.pms` — 全部 30 个工程的唯一构建源头。
 - `llms.txt` — 面向大语言模型的项目速查入口。
@@ -87,7 +88,7 @@ pmmake pmmake.pms --build --mode=Release --rebuild
 - `pmmake pmmake.pms --build --mode=Release --rebuild` 输出 `builds=30 buildfailed=0`，退出码 0。
 - UI 合规：30 个实验均提供真实 `.lfm` 并与其 `.pas` 成对，无纯代码堆标准控件的工程。
 - 截图：122 张 JPG 均为真实运行窗口，全部逐张目检；实验 07 的示例目录改为按可执行文件相对路径定位。
-- 未验证：Linux / macOS / Delphi、高 DPI 与多显示器回归。详见 `docs/PLATFORM_COMPATIBILITY.md`。
+- DPI / 字体：已按 PM_V2 与 ClearType 统一修正工程，并完成 96 DPI 抽样编译实跑（见 `docs/validation/20261228-lcl-font-dpi-fix/`）；125%/150% 缩放桌面与多显示器视觉回归仍待复验。Linux / macOS / Delphi 未验证，详见 `docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 许可证
 
